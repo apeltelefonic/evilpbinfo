@@ -333,6 +333,7 @@ const routes = [
   [/^\/detalii-evaluare\/(\d+)$/, pageSub],
   [/^\/clasament\/?$/, pageRanking],
   [/^\/sala-rusinii\/?$/, pageShame],
+  [/^\/pluginuri\/?$/, () => John.page()],
   [/^\/profil\/([A-Za-z0-9_.\-]+)$/, pageProfile],
   [/^\/despre\/?$/, pageAbout],
 ];

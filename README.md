@@ -65,6 +65,20 @@ Site-ul are aspectul lui propriu (nu copiază pbinfo): `evilpbinfo.iad`, temă i
 
 Animațiile (jar, ploaia de la 666, clipitul) se opresc dacă sistemul cere „reduce motion”.
 
+## Plugin: Talking John Dog
+
+Din **Pluginuri** (bara de sus) se „descarcă” Talking John Dog, un câine vorbitor care îți ține companie cât programezi. Totul rulează în browser (`public/john.js`, `public/john.css`), iar starea stă în `localStorage` (cheile `evilpb_john*`). Nu se descarcă nimic de fapt.
+
+| Ce face John | Detalii |
+|---|---|
+| Apel video în colț | după descărcare te sună; dacă refuzi de două ori, răspunde singur. Fereastra se poate muta, micșora și închide (te sună iar după 30 s) |
+| „Give full access of your device to Talking John Dog?” | o dată pe minut; blochează tot site-ul până alegi. „Don't allow” se micșorează la fiecare refuz, butoanele își schimbă locul la întâmplare, iar după 5 refuzuri trebuie să aștepți ca să-l poți apăsa |
+| Linii ajutătoare | când apeși Enter în editor, uneori îți adaugă cod „util” (`#define true false`, `#define int long long`, `cerr << "woof\n";` …), marcat cu 🐶 |
+| Evenimente la întâmplare (la 35–70 s) | latră și cutremură pagina, mănâncă o bucată de text, îngroapă un buton, linge ecranul, scrie pe tastatură, schimbă tema, face un selfie cu blitz, aleargă după minge, comandă pizza pe numele tău, îi „mestecă routerul”, sapă (derulează pagina), redenumește titlul în „Woof woof woof” |
+| Comentarii | comentează pagina pe care intri și scorul primit |
+| Voce | vorbește cu vocea sintetică a browserului; se oprește din pagina Pluginuri |
+| Dezinstalare | merge, dar abia din a doua încercare, iar bara de progres dă înapoi |
+
 ## Limitări
 
 - Memoria nu este limitată.
