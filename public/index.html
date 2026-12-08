@@ -1,57 +1,62 @@
 <!DOCTYPE html>
-<html lang="ro" data-bs-theme="light">
+<html lang="ro" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Probleme de informatică | www.evilpbinfo</title>
+  <title>Arhiva de probleme care te urăște · evilpbinfo.iad</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😈</text></svg>">
   <script>
-    // tema se aplică înainte de randare, ca să nu clipească pagina
-    if (localStorage.getItem('evilpb_theme') === 'iad') {
-      document.documentElement.setAttribute('data-bs-theme', 'dark');
-      document.documentElement.setAttribute('data-iad', '');
-    }
+    // tema se aplică înainte de randare, ca să nu clipească pagina (implicit: Iad; alternativ: Purgatoriu)
+    if (localStorage.getItem('evilpb_theme') === 'purgatoriu') document.documentElement.setAttribute('data-bs-theme', 'light');
   </script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Pirata+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+  <nav class="navbar navbar-expand-lg ev-nav fixed-top" data-bs-theme="dark">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="#/"><span class="brand-evil">evil</span>pbInfo.ro</a>
+      <a class="navbar-brand ev-brand" href="#/" title="evilpbinfo.iad">
+        <svg class="ev-sigil" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3c1 5 3 8 6 9-3 2-5 5-5 9 0 5 4 9 9 9s9-4 9-9c0-4-2-7-5-9 3-1 5-4 6-9-3 3-6 4-10 4S9 6 6 3z"/><circle cx="12.5" cy="20" r="1.6"/><circle cx="19.5" cy="20" r="1.6"/></svg>
+        <span>evil<b>pb</b>info</span><small>.iad</small>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Meniu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="nav">
-        <form class="d-flex me-3 my-2 my-lg-0" id="search" role="search">
-          <div class="input-group input-group-sm">
-            <button class="btn btn-secondary" type="submit" aria-label="Caută"><i class="bi bi-search"></i></button>
-            <input class="form-control bg-dark text-light border-secondary" type="search" id="searchq" placeholder="Caută problema...">
-          </div>
-        </form>
         <ul class="navbar-nav me-auto">
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Probleme</a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><i class="bi bi-journal-code me-1"></i>Arhiva</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#/probleme-categorii/9">Probleme - clasa a IX-a</a></li>
-              <li><a class="dropdown-item" href="#/probleme-categorii/10">Probleme - clasa a X-a</a></li>
-              <li><a class="dropdown-item" href="#/probleme-categorii/11">Probleme - clasa a XI-a</a></li>
+              <li><h6 class="dropdown-header">Alege-ți cercul</h6></li>
+              <li><a class="dropdown-item" href="#/probleme-categorii/9">Clasa a IX-a</a></li>
+              <li><a class="dropdown-item" href="#/probleme-categorii/10">Clasa a X-a</a></li>
+              <li><a class="dropdown-item" href="#/probleme-categorii/11">Clasa a XI-a</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="#/probleme">Toate problemele</a></li>
-              <li><a class="dropdown-item" href="#/problema-zilei">Problema zilei <span class="small text-body-secondary">(n-o rezolvi)</span></a></li>
+              <li><a class="dropdown-item" href="#/probleme"><i class="bi bi-collection me-2"></i>Toată arhiva</a></li>
+              <li><a class="dropdown-item" href="#/problema-zilei"><i class="bi bi-fire me-2"></i>Problema zilei <span class="small text-body-secondary">(n-o rezolvi)</span></a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Resurse</a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><i class="bi bi-fire me-1"></i>Infern</a>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="#/evaluari"><i class="bi bi-list-check me-2"></i>Evaluări</a></li>
-              <li><a class="dropdown-item" href="#/clasament"><i class="bi bi-trophy me-2"></i>Clasament</a></li>
+              <li><a class="dropdown-item" href="#/clasament"><i class="bi bi-trophy me-2"></i>Clasamentul damnaților</a></li>
+              <li><a class="dropdown-item" href="#/sala-rusinii"><i class="bi bi-emoji-dizzy me-2"></i>Sala rușinii</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="#/despre"><i class="bi bi-info-circle me-2"></i>Despre și regulament</a></li>
+              <li><a class="dropdown-item" href="#/despre"><i class="bi bi-file-earmark-ruled me-2"></i>Regulament și pact</a></li>
             </ul>
           </li>
         </ul>
+        <form class="d-flex me-lg-3 my-2 my-lg-0" id="search" role="search">
+          <div class="input-group input-group-sm ev-search">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input class="form-control" type="search" id="searchq" placeholder="Caută-ți osânda... (nume sau #id)" aria-label="Caută">
+          </div>
+        </form>
         <ul class="navbar-nav" id="navuser"></ul>
       </div>
     </div>
@@ -59,16 +64,27 @@
 
   <main id="app"></main>
 
-  <footer class="border-top py-3 mt-5 text-center small">
-    <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
-      <a href="javascript:void 0" class="badge text-bg-danger text-decoration-none" id="contact"><i class="bi bi-envelope"></i> Contact</a>
-      <span class="badge text-bg-secondary" title="Da, știm unde stai.">666.666.666.666</span>
-      <div class="form-check form-switch m-0 ms-2">
-        <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch">
-        <label class="form-check-label" for="themeSwitch">Temă Iad</label>
+  <footer class="ev-footer mt-5">
+    <div class="container py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <div class="ev-brand ev-brand-foot"><span>evil<b>pb</b>info</span><small>.iad</small></div>
+          <div class="small text-body-secondary">Probleme originale, evaluator C++ adevărat, empatie falsă.</div>
+        </div>
+        <div class="col-md-4 small text-md-center">
+          <div>Suflete înregistrate: <b id="fsouls">—</b> · Evaluări: <b id="fevals">—</b></div>
+          <div class="text-body-secondary">Server: <code>localhost</code>, adică iadul tău personal.</div>
+        </div>
+        <div class="col-md-4 d-flex justify-content-md-end align-items-center gap-3 small flex-wrap">
+          <a href="javascript:void 0" id="contact" class="text-decoration-none"><i class="bi bi-envelope-paper"></i> Contact</a>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch">
+            <label class="form-check-label" for="themeSwitch" title="tema luminoasă">Purgatoriu</label>
+          </div>
+        </div>
       </div>
+      <div class="text-body-secondary small text-center mt-3 pt-3 border-top">evilpbinfo — parodie făcută din drag. Nu are nicio legătură cu pbinfo.ro, care e un site cumsecade și nu ți-a făcut nimic.</div>
     </div>
-    <div class="text-body-secondary mt-2">evil pbinfo — parodie făcută din drag. Nu are nicio legătură cu pbinfo.ro, care e un site cumsecade și nu ți-a făcut nimic.</div>
   </footer>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>

@@ -1,5 +1,5 @@
 'use strict';
-/* evil pbinfo — frontend (Bootstrap 5) */
+/* evilpbinfo.iad — frontend (Bootstrap 5, identitate vizuală proprie în style.css) */
 
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -39,20 +39,33 @@ function renderNavUser() {
   const nav = document.getElementById('navuser');
   if (user) {
     nav.innerHTML = `<li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><span class="avatar me-1">${esc(user[0].toUpperCase())}</span> ${esc(user)}</a>
+      <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown"><span class="avatar">${esc(user[0].toUpperCase())}</span> ${esc(user)} <span class="soul-chip" title="Suflet rămas"><i class="bi bi-fire"></i> <span id="navsoul">…</span></span></a>
       <ul class="dropdown-menu dropdown-menu-end">
+        <li><h6 class="dropdown-header">Suflet rămas: <span id="navsoul2">…</span></h6></li>
         <li><a class="dropdown-item" href="#/profil/${encodeURIComponent(user)}"><i class="bi bi-person me-2"></i>Profilul meu</a></li>
         <li><a class="dropdown-item" href="#/evaluari?user=${encodeURIComponent(user)}"><i class="bi bi-list-check me-2"></i>Evaluările mele</a></li>
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="javascript:void 0" id="logout"><i class="bi bi-box-arrow-right me-2"></i>Evadează</a></li>
       </ul></li>`;
     nav.querySelector('#logout').onclick = () => { setUser(''); toast('Ai evadat. Temporar.'); route(); };
+    updateNavSoul();
   } else {
-    nav.innerHTML = `<li class="nav-item"><a class="nav-link" href="javascript:void 0" id="nlogin"><i class="bi bi-box-arrow-in-right"></i> Autentificare</a></li>
-      <li class="nav-item"><a class="nav-link" href="javascript:void 0" id="nreg"><i class="bi bi-person-fill"></i> Înregistrare</a></li>`;
+    nav.innerHTML = `<li class="nav-item"><a class="btn btn-primary btn-sm px-3" href="javascript:void 0" id="nlogin"><i class="bi bi-pen"></i> Semnează pactul</a></li>`;
     nav.querySelector('#nlogin').onclick = () => loginModal();
-    nav.querySelector('#nreg').onclick = () => loginModal(null, true);
   }
+}
+
+/* suflet rămas = opusul nivelului de suferință (aceeași formulă ca în profil) */
+const sufferOf = prof => Math.min(100, (prof?.evaluari ?? 0) * 4 + ((prof?.incercate ?? 0) - (prof?.rezolvate ?? 0)) * 10);
+// fiecare indiciu cerut costă 2% din suflet (ținut local, în dosarul tău din browser)
+const hintsUsed = () => Object.keys(localStorage).filter(k => k.startsWith('evilpb_hints_')).reduce((s, k) => s + (parseInt(localStorage.getItem(k), 10) || 0), 0);
+const soulOf = prof => Math.max(0, 100 - sufferOf(prof) - (prof && prof.user === user ? hintsUsed() * 2 : 0));
+async function updateNavSoul() {
+  if (!user) return;
+  try {
+    const s = soulOf(await me()) + '%';
+    for (const id of ['navsoul', 'navsoul2']) { const el = document.getElementById(id); if (el) el.textContent = s; }
+  } catch { /* serverul doarme */ }
 }
 
 function modal(html, opts = {}) {
@@ -73,13 +86,16 @@ function loginForm(idp) {
       <input class="form-control" id="${idp}u" maxlength="24" autocomplete="off" placeholder="2–24 caractere: litere, cifre, _ . -"></div>
     <div class="mb-2"><label class="form-label">Parola</label>
       <div class="form-control bg-body-tertiary text-body-secondary fst-italic">nu e nevoie, o știm deja</div></div>
+    <div class="mb-2"><label class="form-label small text-body-secondary mb-0">Semnătura</label><div class="signature" id="${idp}s"></div></div>
     <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="${idp}t">
       <label class="form-check-label small" for="${idp}t">Accept să-mi vând sufletul conform termenilor pe care nu i-am citit.</label></div>
     <div class="text-danger small mb-2" id="${idp}e"></div>
-    <button class="btn btn-primary w-100" type="submit">Autentificare</button>
+    <button class="btn btn-primary w-100" type="submit"><i class="bi bi-pen"></i> Semnez</button>
   </form>`;
 }
 function bindLoginForm(root, idp, after) {
+  const inp = root.querySelector(`#${idp}u`), sig = root.querySelector(`#${idp}s`);
+  inp.addEventListener('input', () => { sig.textContent = inp.value.trim(); });
   root.querySelector(`#${idp}f`).onsubmit = e => {
     e.preventDefault();
     const u = root.querySelector(`#${idp}u`).value.trim();
@@ -91,10 +107,10 @@ function bindLoginForm(root, idp, after) {
     if (after) after(); else route();
   };
 }
-function loginModal(after, register) {
-  const m = modal(`<div class="modal-header"><h5 class="modal-title">${register ? 'Înregistrare' : 'Autentificare'}</h5>
+function loginModal(after) {
+  const m = modal(`<div class="modal-header"><h5 class="modal-title ev-title">Pactul</h5>
       <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-    <div class="modal-body">${register ? '<p class="small text-body-secondary">Înregistrarea și autentificarea sunt același lucru. Intrarea e gratuită. Ieșirea, nu.</p>' : ''}${loginForm('m')}</div>`);
+    <div class="modal-body"><p class="small text-body-secondary">Cont nou sau cont vechi, e același pact. Intrarea e gratuită. Ieșirea, nu.</p>${loginForm('m')}</div>`);
   m.el.addEventListener('shown.bs.modal', () => m.el.querySelector('#mu').focus());
   bindLoginForm(m.el, 'm', () => { m.close(); if (after) after(); else route(); });
 }
@@ -114,32 +130,39 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { savedTitle = document.title; document.title = 'Unde fugi? Problemele nu se rezolvă singure 👀'; }
   else document.title = savedTitle;
 });
-function setTitle(t) { document.title = t + ' | www.evilpbinfo'; savedTitle = document.title; }
+function setTitle(t) { document.title = t + ' · evilpbinfo.iad'; savedTitle = document.title; }
 
+/* pactul de cookies: „Refuz” fuge de cursor, iar refuzul e oricum ignorat */
 function cookieBar() {
   if (localStorage.getItem('evilpb_cookie')) return;
   const c = document.createElement('div');
-  c.className = 'cookie-bar';
-  c.innerHTML = `<span>Acest site folosește cookies. Și sufletul tău. Navigând în continuare, vă exprimați acordul asupra folosirii ambelor.</span>
-    <button class="btn btn-sm btn-light" id="cc">Închide acest mesaj!</button>`;
+  c.className = 'cookie-pact';
+  c.innerHTML = `<div class="fw-semibold mb-1"><i class="bi bi-cookie"></i> Cookies și suflete</div>
+    <p class="small mb-3">Folosim cookies ca să-ți ținem minte numele. Și sufletul. Mai ales sufletul.</p>
+    <div class="d-flex gap-2"><button class="btn btn-sm btn-primary" id="ccy">Accept tot</button>
+      <button class="btn btn-sm btn-outline-secondary" id="ccn">Refuz</button></div>`;
   document.body.appendChild(c);
-  let tries = 0;
-  c.querySelector('#cc').onclick = () => {
-    tries++;
-    if (tries === 1) { toast('Sigur? Mai apasă o dată. Ca să fim siguri că ești sigur.'); return; }
-    localStorage.setItem('evilpb_cookie', '1'); c.remove();
-  };
+  const close = msg => { localStorage.setItem('evilpb_cookie', '1'); c.remove(); toast(msg); };
+  const no = c.querySelector('#ccn');
+  let dodges = 0;
+  no.addEventListener('mouseenter', () => {
+    if (dodges >= 3) return;
+    dodges++;
+    no.style.transform = `translate(${Math.round(40 + Math.random() * 110)}px, ${-Math.round(10 + Math.random() * 70)}px)`;
+    if (dodges === 3) { no.style.transform = ''; no.textContent = 'Bine, refuză'; }
+  });
+  c.querySelector('#ccy').onclick = () => close('Mulțumim. Sufletul va fi ridicat de la domiciliu.');
+  no.onclick = () => close('Refuzul tău a fost înregistrat. Și ignorat. Cookies au fost acceptate oricum.');
 }
 
 function initTheme() {
   const sw = document.getElementById('themeSwitch');
-  sw.checked = localStorage.getItem('evilpb_theme') === 'iad';
+  sw.checked = localStorage.getItem('evilpb_theme') === 'purgatoriu';
   sw.onchange = () => {
-    const on = sw.checked;
-    document.documentElement.setAttribute('data-bs-theme', on ? 'dark' : 'light');
-    document.documentElement.toggleAttribute('data-iad', on);
-    localStorage.setItem('evilpb_theme', on ? 'iad' : 'light');
-    toast(on ? 'Bine ai venit acasă.' : 'Lumina nu te va salva.');
+    const light = sw.checked;
+    document.documentElement.setAttribute('data-bs-theme', light ? 'light' : 'dark');
+    localStorage.setItem('evilpb_theme', light ? 'purgatoriu' : 'iad');
+    toast(light ? 'Purgatoriu. Lumina nu te va salva.' : 'Bine ai revenit acasă.');
   };
   document.getElementById('contact').onclick = () => toast(pick(['Mesajul tău a fost trimis direct în coșul de gunoi.', 'Pentru reclamații, sună la 666. Nu răspunde nimeni.', 'Contact? Nu. Noi te contactăm pe tine.']));
   document.getElementById('search').onsubmit = async e => {
@@ -155,18 +178,77 @@ function initTheme() {
   };
 }
 
-console.log('%c😈 evil pbinfo', 'color:#dc2f45;font-size:28px;font-weight:900');
-console.log('%cCe cauți în consolă? Testele nu sunt aici. Am verificat.', 'color:#888;font-size:13px');
+console.log('%c😈 evilpbinfo.iad', 'color:#c8102e;font-size:28px;font-weight:900');
+console.log('%cCe cauți în consolă? Testele nu sunt aici. Am verificat. (Încearcă să tastezi 666 pe pagină. Pe propria răspundere.)', 'color:#888;font-size:13px');
+
+/* statistici în subsol */
+async function footStats() {
+  try {
+    const s = await api('/statistici');
+    document.getElementById('fsouls').textContent = s.utilizatori;
+    document.getElementById('fevals').textContent = s.evaluari;
+    return s;
+  } catch { return null; }
+}
+
+/* ochiul din hero urmărește cursorul */
+document.addEventListener('mousemove', e => {
+  const iris = document.getElementById('iris');
+  if (!iris) return;
+  const r = iris.ownerSVGElement.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+  const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 320);
+  iris.setAttribute('transform', `translate(${(dx / d * 34 * k).toFixed(1)} ${(dy / d * 14 * k).toFixed(1)})`);
+});
+
+/* numărătoarea inversă până la judecata de apoi (miezul nopții, în fiecare zi) */
+const pad2 = n => String(n).padStart(2, '0');
+setInterval(() => {
+  const el = document.getElementById('doom');
+  if (!el) return;
+  const now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0);
+  const s = Math.floor((end - now) / 1000);
+  el.textContent = `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}`;
+}, 1000);
+
+/* tastează 666 (în afara câmpurilor de text) pentru apocalipsă */
+let typed = '';
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, select, [contenteditable]') || e.key.length !== 1) return;
+  typed = (typed + e.key).slice(-3);
+  if (typed === '666' && !document.body.classList.contains('apocalypse')) { typed = ''; apocalypse(); }
+});
+function apocalypse() {
+  document.body.classList.add('apocalypse');
+  const rain = document.createElement('div');
+  rain.className = 'rain';
+  rain.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;font-size:${14 + Math.random() * 22}px;--d:${(1.6 + Math.random() * 1.8).toFixed(2)}s;--w:${(Math.random() * 1.4).toFixed(2)}s;--r:${Math.round(Math.random() * 540 - 270)}deg">${pick(['🔥', '😈', '💀', '🔥', '⛓️'])}</i>`).join('');
+  document.body.appendChild(rain);
+  toast('Ai invocat ceva. Nu ne asumăm răspunderea.');
+  setTimeout(() => document.body.classList.remove('apocalypse'), 1800);
+  setTimeout(() => rain.remove(), 5200);
+}
+
+/* dacă stai degeaba prea mult, observăm */
+let idleTimer = 0, idleNags = 0;
+const resetIdle = () => {
+  clearTimeout(idleTimer);
+  if (idleNags >= 2) return;
+  idleTimer = setTimeout(() => { idleNags++; toast(pick(['Te-ai blocat? Normal.', 'Nu te uita la ecran așa. Ecranul nu știe soluția.', 'Între timp, alți 3 oameni au luat 100. Doar zic.'])); }, 90000);
+};
+['mousemove', 'keydown', 'scroll', 'touchstart'].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));
 
 /* ---------------- texte ---------------- */
+// dificultatea afișată minte; la hover apare adevărul
 const DIFF = {
-  'ușoară': ['text-bg-success', 'ușoară'],
-  'medie': ['text-bg-warning', 'medie'],
-  'dificilă': ['text-bg-danger', 'dificilă'],
-  'concurs': ['text-bg-dark', 'concurs'],
+  'ușoară': ['diff-usoara', 'var(--d-usoara)'],
+  'medie': ['diff-medie', 'var(--d-medie)'],
+  'dificilă': ['diff-dificila', 'var(--d-dificila)'],
+  'concurs': ['diff-concurs', 'var(--d-concurs)'],
 };
 const DIFF_TIP = { 'ușoară': 'minciună', 'medie': 'adică grea', 'dificilă': 'abandonează', 'concurs': 'nici nu te uita' };
-const diffBadge = d => { const [c, l] = DIFF[d] || ['text-bg-secondary', d]; return `<span class="badge ${c}" title="${esc(DIFF_TIP[d] || '')}">${esc(l)}</span>`; };
+const diffBadge = d => { const [c] = DIFF[d] || ['text-bg-secondary']; return `<span class="badge diff ${c}" data-truth="${esc(DIFF_TIP[d] || d)}"><span class="lie">${esc(d)}</span></span>`; };
+const diffColor = d => (DIFF[d] || [, 'var(--bs-border-color)'])[1];
 
 const VERDICT = { OK: 'OK.', WA: 'Răspuns greșit.', TLE: 'Timp de execuție depășit.', RE: 'Eroare la execuție.', MISSING: 'Fișier de ieșire lipsă.' };
 const TESTCOMMENT = {
@@ -230,6 +312,8 @@ const TIPS = [
   'Citește enunțul. Toată lumea zice asta. Nimeni nu o face.',
 ];
 const POSTS = [
+  { t: 'Am renovat iadul', a: 'Lucifer', u: 'lucifer', d: '8 dec',
+    b: 'Ne-am mutat la evilpbinfo.iad. E mai întunecat, mai cald și are un ochi care te urmărește. Am adăugat Sala rușinii, contestații (respinse automat) și indicii (inutile). Cine se plânge primește o problemă în plus.' },
   { t: 'Problemele de clasa a IX-a au fost reorganizate pe capitole', a: 'Lucifer', u: 'lucifer', d: '8 dec',
     b: 'Acum poți eșua în mod organizat: pe clase, categorii și subcategorii. Am adăugat și probleme noi. Le-am testat pe trei elevi. Doi încă nu au revenit.' },
   { t: 'Concursul de Informatică Infernal, ediția a 666-a', a: 'Comisia Infernală', u: 'comisia', d: '30 nov',
@@ -248,6 +332,7 @@ const routes = [
   [/^\/evaluari\/?$/, pageSubs],
   [/^\/detalii-evaluare\/(\d+)$/, pageSub],
   [/^\/clasament\/?$/, pageRanking],
+  [/^\/sala-rusinii\/?$/, pageShame],
   [/^\/profil\/([A-Za-z0-9_.\-]+)$/, pageProfile],
   [/^\/despre\/?$/, pageAbout],
 ];
@@ -257,6 +342,8 @@ async function route() {
   const [path, qs] = full.split('?');
   const params = new URLSearchParams(qs || '');
   const seq = ++routeSeq;
+  // la navigare se închid ferestrele rămase deschise (contestații, pact)
+  document.querySelectorAll('.modal.show').forEach(el => bootstrap.Modal.getInstance(el)?.hide());
   for (const [re, fn] of routes) {
     const m = path.match(re);
     if (!m) continue;
@@ -283,65 +370,104 @@ function bindRows(root = app) {
 function dayIndex(n) { const d = new Date(); return (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % n; }
 
 /* ---------------- acasă ---------------- */
+const embers = n => Array.from({ length: n }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(2 + Math.random() * 4).toFixed(1)}px;--d:${(5 + Math.random() * 6).toFixed(1)}s;--w:${(-Math.random() * 10).toFixed(1)}s;--dx:${Math.round(Math.random() * 120 - 60)}px"></i>`).join('');
+const EYE = 'M8 60 Q100 -14 192 60 Q100 134 8 60 Z';
+const EYE_SVG = `<svg class="watcher" viewBox="0 0 200 120" aria-hidden="true">
+  <defs>
+    <clipPath id="eyeclip"><path d="${EYE}"/></clipPath>
+    <radialGradient id="irisg"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#ff8a1f"/><stop offset=".85" stop-color="#b3121f"/><stop offset="1" stop-color="#4a0610"/></radialGradient>
+    <radialGradient id="sclerag" r="60%"><stop offset="0" stop-color="#3a1114"/><stop offset="1" stop-color="#0c0405"/></radialGradient>
+  </defs>
+  <g class="lid">
+    <path d="${EYE}" fill="url(#sclerag)"/>
+    <g clip-path="url(#eyeclip)"><g id="iris">
+      <circle cx="100" cy="60" r="34" fill="url(#irisg)"/>
+      <ellipse cx="100" cy="60" rx="6.5" ry="27" fill="#090203"/>
+      <circle cx="89" cy="47" r="5" fill="#fff" opacity=".5"/></g></g>
+    <path d="${EYE}" fill="none" stroke="#ff6a1a" stroke-width="2.5"/>
+  </g></svg>`;
+
 async function pageHome() {
-  setTitle('Probleme de informatică');
-  const [{ probs, cap }, subs, profile] = await Promise.all([base(), api('/evaluari'), me()]);
+  setTitle('Arhiva de probleme care te urăște');
+  const [{ probs, cap }, subs, profile, st] = await Promise.all([base(), api('/evaluari'), me(), api('/statistici')]);
   const potd = probs[dayIndex(probs.length)];
   const byClass = c => probs.filter(p => p.clasa === c);
-  const latest = c => byClass(c).slice().sort((a, b) => b.id - a.id).slice(0, 5);
+  const fresh = probs.slice().sort((a, b) => b.id - a.id).slice(0, 6);
+  const surv = st.evaluari ? Math.round(100 * st.corecte / st.evaluari) + '%' : '—';
+  const soul = soulOf(profile);
 
   app.innerHTML = `
-    <section class="banner">
-      <div class="container"><div class="row align-items-center">
-        <div class="col-md-9">
-          <div class="banner-logo">www.<span class="r">ev1l</span>pb<span class="r">1</span>nf<span class="r">0</span>.ro</div>
-          <p class="banner-tag">Aici ai probleme! De informatică. Și de alt fel :)</p>
+    <section class="hero">
+      <div class="embers" aria-hidden="true">${embers(26)}</div>
+      <div class="container"><div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="ev-kicker"><i class="bi bi-fire"></i> Arhivă de probleme · ediția infernală</div>
+          <h1 class="hero-title">Probleme de informatică.<br><span>Și de conștiință.</span></h1>
+          <p class="hero-sub">${st.probleme} probleme originale, un evaluator C++ adevărat și mesaje de eroare scrise de cineva care nu te place.</p>
+          <div class="d-flex gap-2 flex-wrap mt-4">
+            <a class="btn btn-primary btn-lg" href="#/probleme/${potd.id}"><i class="bi bi-fire"></i> Problema zilei</a>
+            <a class="btn btn-hell-ghost btn-lg" href="#/probleme">Toată arhiva</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><b>${st.probleme}</b><span>probleme</span></div>
+            <div class="hero-stat"><b>${st.evaluari}</b><span>evaluări</span></div>
+            <div class="hero-stat"><b>${st.utilizatori}</b><span>suflete</span></div>
+            <div class="hero-stat"><b>${surv}</b><span>rată de supraviețuire</span></div>
+          </div>
         </div>
-        <div class="col-md-3 text-end d-none d-md-block"><span class="mascot">😈</span></div>
+        <div class="col-lg-4 text-center d-none d-lg-block">
+          ${EYE_SVG}
+          <div class="doom">Judecata de apoi în<b id="doom">--:--:--</b></div>
+        </div>
       </div></div>
     </section>
+
     <div class="container my-4"><div class="row g-4">
-      <div class="col-lg-3">
-        ${user ? `<div class="card mb-4"><div class="card-header fw-semibold">Salut, ${esc(user)}</div><div class="card-body small">
-            <div class="d-flex align-items-center gap-2 mb-2">${avatar(user)} <a href="#/profil/${encodeURIComponent(user)}">profilul tău</a></div>
-            <div>Puncte: <b>${profile?.puncte ?? 0}</b></div><div>Probleme rezolvate: <b>${profile?.rezolvate ?? 0}</b></div>
-            <div>Evaluări: <b>${profile?.evaluari ?? 0}</b> <span class="text-body-secondary">(${(profile?.evaluari ?? 0) > 5 ? 'regretate' : 'deocamdată'})</span></div></div></div>`
-          : `<div class="card mb-4"><div class="card-header fw-semibold fs-5">Autentificare</div><div class="card-body">${loginForm('h')}</div>
-              <div class="card-footer small"><i class="bi bi-person-plus"></i> Creare cont nou: <span class="text-body-secondary">e același formular. Surpriză.</span></div></div>`}
-        <div class="card mb-4"><div class="card-header fw-semibold fs-5">Probleme</div><div class="list-group list-group-flush">
-          ${cap.clase.map(c => `<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#/probleme-categorii/${c.clasa}">
-            ${esc(c.titlu)} <span class="badge text-bg-secondary rounded-pill">${byClass(c.clasa).length}</span></a>`).join('')}
-          <a class="list-group-item list-group-item-action" href="#/probleme">Toate problemele</a>
-        </div></div>
-        <div class="card"><div class="card-header fw-semibold">Sfatul zilei</div><div class="card-body small">${pick(TIPS, dayIndex(9999))}</div></div>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="ad-box mb-4"><div>
-          <div class="small text-uppercase">Spațiu publicitar vândut diavolului</div>
-          <div class="fw-bold mt-1">Cumpără 100 de puncte — <span class="price">6,66 lei</span></div>
-          <button class="btn btn-sm btn-primary mt-2" id="adbtn">Vreau!</button></div></div>
-        <div class="card mb-4 border-danger-subtle">
-          <div class="card-header fw-semibold"><i class="bi bi-fire text-danger"></i> Problema zilei</div>
+      <div class="col-lg-8">
+        <div class="card ev-card ev-feature mb-4">
+          <div class="card-header d-flex align-items-center gap-2"><i class="bi bi-fire text-danger"></i> Problema zilei
+            <span class="ms-auto small fw-normal text-body-secondary font-monospace d-none d-sm-inline">se schimbă la judecata de apoi</span></div>
           <div class="card-body">
-            <h4 class="mb-2"><a href="#/probleme/${potd.id}" class="text-decoration-none">${esc(potd.titlu)}</a> <span class="pb-id">#${potd.id}</span></h4>
-            <p class="mb-2">${esc(summary(potd))}</p>
-            <div class="d-flex gap-2 flex-wrap">${diffBadge(potd.dificultate)} ${catBadge(potd)}</div>
-            <p class="small text-body-secondary mt-2 mb-0">Statistic, nu o vei rezolva azi. Dar te rugăm, încearcă. Ne amuză.</p>
+            <div class="d-flex align-items-baseline gap-2 flex-wrap mb-2"><h3 class="m-0"><a href="#/probleme/${potd.id}" class="text-decoration-none">${esc(potd.titlu)}</a></h3><span class="pb-id">#${potd.id}</span></div>
+            <p class="mb-3">${esc(summary(potd))}</p>
+            <div class="d-flex gap-2 flex-wrap align-items-center">${diffBadge(potd.dificultate)} ${catBadge(potd)}
+              <a class="btn btn-primary btn-sm ms-auto" href="#/probleme/${potd.id}">Rezolvă (dacă poți)</a></div>
+            <p class="small text-body-secondary mt-3 mb-0">Statistic, nu o vei rezolva azi. Dar te rugăm, încearcă. Ne amuză.</p>
           </div></div>
-        ${POSTS.map(p => `<div class="card mb-4 post">
-          <div class="card-header"><i class="bi bi-chevron-down small text-body-secondary"></i> <a href="javascript:void 0" class="text-decoration-none">${esc(p.t)}</a></div>
-          <div class="meta px-3 py-1">Postat de ${avatar(p.a)} <a href="javascript:void 0" class="text-decoration-none">${esc(p.a)} (${p.u})</a> • <i class="bi bi-calendar-event"></i> ${p.d}</div>
-          <div class="card-body">${esc(p.b)}</div></div>`).join('')}
+
+        <div class="offer mb-4">
+          <div><div class="ev-kicker">Ofertă infernală · doar azi · și mâine · și mereu</div>
+            <div class="fw-bold mt-1">100 de puncte garantate <span class="old ms-1">66,60 lei</span> <span class="price ms-1">6,66 lei</span></div></div>
+          <button class="btn btn-sm btn-primary ms-auto" id="adbtn">Vreau!</button>
+        </div>
+
+        <h2 class="ev-section mb-3"><i class="bi bi-megaphone"></i> Comunicate din Infern</h2>
+        ${POSTS.map(p => `<article class="card post mb-3"><div class="card-body">
+          <h5 class="mb-1">${esc(p.t)}</h5>
+          <div class="small text-body-secondary mb-2">${avatar(p.a)} ${esc(p.a)} · ${p.d}</div>
+          <p class="mb-0">${esc(p.b)}</p></div></article>`).join('')}
       </div>
 
-      <div class="col-lg-3">
-        ${cap.clase.map(c => `<div class="card mb-4"><div class="card-header fw-semibold"><a href="#/probleme?clasa=${c.clasa}" class="text-decoration-none">Ultimele probleme, clasa a ${ROMAN[c.clasa]}-a</a></div>
-          <div class="list-group list-group-flush">${latest(c.clasa).map(p => `<a class="list-group-item list-group-item-action small" href="#/probleme/${p.id}">
-            <span class="pb-id me-1">#${p.id}</span> ${esc(p.titlu)}</a>`).join('') || '<div class="list-group-item small text-body-secondary fst-italic">Nimic încă. Amenințarea rămâne valabilă.</div>'}</div></div>`).join('')}
-        <div class="card"><div class="card-header fw-semibold"><a href="#/evaluari" class="text-decoration-none">Ultimele evaluări</a></div>
-          <ul class="list-group list-group-flush">${subs.slice(0, 6).map(s => `<a class="list-group-item list-group-item-action small d-flex align-items-center gap-2" href="#/detalii-evaluare/${s.id}">
-            ${scoreBadge(s)} <span class="text-truncate">${esc(s.user)} → ${esc(s.titlu)}</span></a>`).join('') || '<li class="list-group-item small text-body-secondary fst-italic">Liniștea dinaintea furtunii.</li>'}</ul></div>
+      <div class="col-lg-4">
+        ${user ? `<div class="card ev-card mb-4"><div class="card-header">Sufletul tău</div><div class="card-body small">
+            <div class="d-flex align-items-center gap-2 mb-3">${avatar(user)} <a href="#/profil/${encodeURIComponent(user)}" class="fw-semibold">${esc(user)}</a></div>
+            <div class="d-flex justify-content-between mb-1"><span>Suflet rămas</span><b>${soul}%</b></div>
+            <div class="progress soul mb-3" style="height:10px"><div class="progress-bar" style="width:${soul}%"></div></div>
+            <div class="d-flex justify-content-between"><span>Puncte</span><b>${profile?.puncte ?? 0}</b></div>
+            <div class="d-flex justify-content-between"><span>Probleme rezolvate</span><b>${profile?.rezolvate ?? 0}</b></div>
+            <div class="d-flex justify-content-between"><span>Evaluări</span><b>${profile?.evaluari ?? 0} <span class="fw-normal text-body-secondary">(${(profile?.evaluari ?? 0) > 5 ? 'regretate' : 'deocamdată'})</span></b></div></div></div>`
+          : `<div class="card ev-card mb-4"><div class="card-header">Semnează pactul</div><div class="card-body">${loginForm('h')}</div>
+              <div class="card-footer small text-body-secondary">Cont nou? E același pact. Surpriză.</div></div>`}
+        <div class="card ev-card mb-4"><div class="card-header d-flex align-items-center"><span class="me-auto">Ultimele victime</span><a href="#/evaluari" class="small fw-normal font-monospace">toate</a></div>
+          <div class="list-group list-group-flush">${subs.slice(0, 6).map(s => `<a class="list-group-item list-group-item-action small d-flex align-items-center gap-2" href="#/detalii-evaluare/${s.id}">
+            ${scoreBadge(s)} <span class="text-truncate">${esc(s.user)} → ${esc(s.titlu)}</span></a>`).join('') || '<div class="list-group-item small text-body-secondary fst-italic">Liniștea dinaintea furtunii.</div>'}</div></div>
+        <div class="card ev-card mb-4"><div class="card-header">Cercurile iadului</div><div class="card-body d-grid gap-2">
+          ${cap.clase.map(c => `<a class="circle-tile" href="#/probleme-categorii/${c.clasa}"><span class="badge text-bg-secondary rounded-pill float-end">${byClass(c.clasa).length}</span><b>${esc(c.titlu)}</b><small>${esc(c.motto)}</small></a>`).join('')}
+        </div></div>
+        <div class="card ev-card mb-4"><div class="card-header">Proaspăt adăugate</div>
+          <div class="list-group list-group-flush">${fresh.map(p => `<a class="list-group-item list-group-item-action small d-flex gap-2" href="#/probleme/${p.id}">
+            <span class="pb-id">#${p.id}</span> <span class="text-truncate">${esc(p.titlu)}</span> <span class="ms-auto text-body-secondary text-nowrap">cl. ${ROMAN[p.clasa]}</span></a>`).join('')}</div></div>
+        <div class="card ev-card"><div class="card-header">Sfatul zilei</div><div class="card-body small">${pick(TIPS, dayIndex(9999))}</div></div>
       </div>
     </div></div>`;
   if (!user) bindLoginForm(app, 'h');
@@ -356,15 +482,16 @@ async function pageClass(clasa) {
   setTitle('Categorii probleme');
   const count = id => probs.filter(p => p.capitol === id).length;
   app.innerHTML = `<div class="container my-4">
-    <h1 class="text-primary mb-1">${esc(cls.titlu)}</h1>
+    <div class="ev-kicker">Cercul ${ROMAN[cls.clasa] || esc(cls.clasa)} al iadului</div>
+    <h1 class="ev-title mb-1">${esc(cls.titlu)}</h1>
     <p class="text-body-secondary mb-4">${esc(cls.motto)}</p>
     <div class="row g-4 align-items-start">
       ${cls.grupe.map(g => {
         const total = g.capitole.reduce((s, c) => s + count(c.id), 0);
-        return `<div class="col-lg-6"><div class="card shadow-sm">
-          <div class="card-header bg-primary text-white d-flex align-items-center gap-2 py-2">
-            <h5 class="m-0 flex-grow-1">${esc(g.titlu)}</h5>
-            <a class="btn btn-light btn-sm" href="#/probleme?grupa=${g.id}">Vezi probleme</a>
+        return `<div class="col-lg-6"><div class="card ev-card">
+          <div class="card-header d-flex align-items-center gap-2 py-2">
+            <h5 class="m-0 flex-grow-1 ev-section">${esc(g.titlu)}</h5>
+            <a class="btn btn-outline-primary btn-sm" href="#/probleme?grupa=${g.id}">Vezi probleme</a>
           </div>
           <div class="card-body p-2"><ul class="list-group">
             ${g.capitole.map(c => { const n = count(c.id); return `<li class="list-group-item chapter-item">
@@ -395,17 +522,18 @@ async function pageList(params) {
   const shown = list.slice((page - 1) * PER, page * PER);
   const scores = profile?.scoruri || {};
   const qsWith = extra => { const u = new URLSearchParams(); for (const [k, v] of Object.entries({ ...f, ...extra })) if (v) u.set(k, v); return u.toString(); };
-  const pager = pages > 1 ? `<div class="bg-body-tertiary rounded p-1 mb-3"><ul class="pagination pagination-sm m-0">${Array.from({ length: pages }, (_, i) =>
+  const pager = pages > 1 ? `<div class="mb-3"><ul class="pagination pagination-sm m-0">${Array.from({ length: pages }, (_, i) =>
     `<li class="page-item ${i + 1 === page ? 'active' : ''}"><a class="page-link" href="#/probleme?${qsWith({ pag: i + 1 })}">${i + 1}</a></li>`).join('')}</ul></div>` : '';
 
   const groupsFor = f.clasa ? allGroups.filter(g => String(g.clasa) === f.clasa) : allGroups;
   const chaptersFor = f.grupa ? (allGroups.find(g => g.id === f.grupa)?.capitole || []) : [];
 
   app.innerHTML = `<div class="container my-4">
-    <h1 class="text-primary mb-4">Lista de probleme <span class="badge rounded-pill bg-primary align-middle fs-5">${list.length}</span></h1>
+    <div class="ev-kicker">Arhiva</div>
+    <h1 class="ev-title mb-4">Catalogul chinurilor <span class="badge rounded-pill bg-primary align-middle fs-6 font-monospace">${list.length}</span></h1>
     <div class="row g-4">
-      <div class="col-lg-3"><form class="bg-body-tertiary rounded p-3" id="ff">
-        <h5>Filtrare</h5>
+      <div class="col-lg-3"><form class="filter-box p-3" id="ff">
+        <h5 class="ev-section">Filtrează-ți suferința</h5>
         <label class="form-label small mb-1">Clasa</label>
         <select class="form-select form-select-sm mb-2" name="clasa"><option value="">Toate clasele</option>
           ${cap.clase.map(c => `<option value="${c.clasa}" ${String(c.clasa) === f.clasa ? 'selected' : ''}>${esc(c.titlu)}</option>`).join('')}</select>
@@ -425,11 +553,11 @@ async function pageList(params) {
       </form></div>
       <div class="col-lg-9">
         ${pager}
-        ${shown.map(p => `<div class="card pb-card mb-3 shadow-sm">
-          <div class="card-header d-flex align-items-center"><a class="fs-5" href="#/probleme/${p.id}">${esc(p.titlu)}</a><span class="ms-auto pb-id">#${p.id}</span></div>
+        ${shown.map(p => `<div class="card pb-card mb-3" style="--dc:${diffColor(p.dificultate)}">
+          <div class="card-header d-flex align-items-center gap-2"><span class="pb-id">#${p.id}</span><a class="fs-5" href="#/probleme/${p.id}">${esc(p.titlu)}</a></div>
           <div class="card-body pb-2">
-            <p>${esc(summary(p))}</p>
-            <div class="pb-tags p-2 rounded">
+            <p class="text-body-secondary">${esc(summary(p))}</p>
+            <div class="pb-tags">
               <span class="badge text-bg-secondary">${p.fisier ? '<i class="bi bi-file-earmark-text"></i> Fișiere' : '<i class="bi bi-arrow-left-right"></i> Consola'}</span>
               <span class="badge bg-body text-body border">${avatar(p.autor)} ${esc(p.autor)}</span>
               ${diffBadge(p.dificultate)} ${catBadge(p)}
@@ -437,7 +565,7 @@ async function pageList(params) {
           </div>
           <div class="card-footer d-flex align-items-center gap-2 small text-body-secondary">
             ${bestBadge(scores[p.id])} <span>${p.evaluari} evaluări · ${p.corecte} de 100</span>
-            <a class="btn btn-primary ms-auto" href="#/probleme/${p.id}">Rezolvă</a></div>
+            <a class="btn btn-primary btn-sm ms-auto" href="#/probleme/${p.id}">Rezolvă</a></div>
         </div>`).join('') || '<div class="alert alert-secondary">Nicio problemă găsită. Prima ta victorie: ai reușit să nu găsești nimic.</div>'}
         ${pager}
       </div>
@@ -480,27 +608,31 @@ async function pageProblem(id, tab, params) {
   const fis = p.fisier;
   const my = profile?.scoruri?.[p.id];
   setTitle('Problema ' + p.titlu);
-  const tabs = [['enunt', 'Enunț'], ['evaluari', 'Evaluări'], ['statistici', 'Statistici'], ['solutii', 'Soluții']];
+  const tabs = [['enunt', '<i class="bi bi-file-text"></i> Enunț'], ['evaluari', '<i class="bi bi-list-check"></i> Evaluări'], ['statistici', '<i class="bi bi-bar-chart"></i> Statistici'], ['solutii', '<i class="bi bi-lock"></i> Soluții']];
 
-  app.innerHTML = `<div class="container my-3">
-    <div class="table-responsive"><table class="table table-bordered table-sm pb-info mb-3 align-middle">
-      <thead><tr><th>Postată de</th><th>Intrare/ieșire</th><th>Limită timp</th><th>Limită memorie</th><th>Sursa problemei</th><th>Autor</th><th>Dificultate</th><th>Scorul tău</th></tr></thead>
-      <tbody><tr><td>${avatar(p.autor)} <a href="javascript:void 0" class="text-decoration-none">${esc(p.autor)}</a></td><td>${ioText(p)}</td>
-        <td>${p.timp} secunde</td><td>${esc(p.memorie)} <span class="text-body-secondary small">(nu verificăm)</span></td><td>evil pbinfo</td><td>-</td>
-        <td>${diffBadge(p.dificultate)}</td><td>${my === undefined ? '<span class="text-body-secondary">N/A</span>' : bestBadge(my)}</td></tr></tbody>
-    </table></div>
-    <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
-      <span class="badge bg-primary pb-bigid">#${p.id}</span><h1 class="text-primary pb-title m-0">${esc(p.titlu)}</h1></div>
-    <div class="card mb-3"><div class="card-body py-2">
-      <nav><ol class="breadcrumb small mb-1">
-        <li class="breadcrumb-item"><a href="#/probleme-categorii/${p.clasa}">Clasa a ${p.clasa}-a</a></li>
-        <li class="breadcrumb-item"><a href="#/probleme?grupa=${p.grupa}">${esc(p.grupaTitlu)}</a></li>
-        <li class="breadcrumb-item"><a href="#/probleme?capitol=${p.capitol}">${esc(p.capitolTitlu)}</a></li>
-        <li class="breadcrumb-item active">${esc(p.titlu)}</li></ol></nav>
-      <div class="small text-body-secondary">Etichete: ${(p.etichete || []).length ? p.etichete.map(e => `<span class="badge text-bg-light border">${esc(e)}</span>`).join(' ') : 'nicio etichetă (și nicio speranță)'}</div>
-    </div></div>
-    <div class="alert alert-warning text-center small py-2">${pick(NOTES, p.id)}</div>
-    <ul class="nav nav-tabs">${tabs.map(([k, l]) => `<li class="nav-item"><a class="nav-link ${k === tab ? 'active' : ''}" href="#/probleme/${p.id}${k === 'enunt' ? '' : '/' + k}">${l}</a></li>`).join('')}</ul>
+  const fact = (k, v) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  app.innerHTML = `<div class="container my-4">
+    <div class="pb-head mb-4">
+      <div class="seal" title="Dosarul problemei"><small>DOSAR</small><span>#${p.id}</span></div>
+      <div class="flex-grow-1">
+        <nav><ol class="breadcrumb small mb-1">
+          <li class="breadcrumb-item"><a href="#/probleme-categorii/${p.clasa}">Clasa a ${ROMAN[p.clasa] || p.clasa}-a</a></li>
+          <li class="breadcrumb-item"><a href="#/probleme?grupa=${p.grupa}">${esc(p.grupaTitlu)}</a></li>
+          <li class="breadcrumb-item"><a href="#/probleme?capitol=${p.capitol}">${esc(p.capitolTitlu)}</a></li></ol></nav>
+        <h1 class="pb-title">${esc(p.titlu)}</h1>
+        <div class="small text-body-secondary d-flex flex-wrap gap-1 align-items-center"><i class="bi bi-tags"></i> ${(p.etichete || []).length ? p.etichete.map(e => `<span class="badge cat">${esc(e)}</span>`).join(' ') : 'nicio etichetă (și nicio speranță)'}</div>
+      </div>
+    </div>
+    <div class="facts mb-3">
+      ${fact('Autor', `${avatar(p.autor)} ${esc(p.autor)}`)}
+      ${fact('Intrare / ieșire', ioText(p))}
+      ${fact('Limită de timp', `${p.timp} ${p.timp == 1 ? 'secundă' : 'secunde'}`)}
+      ${fact('Limită de memorie', `${esc(p.memorie)} <span class="text-body-secondary small fw-normal">(nu verificăm)</span>`)}
+      ${fact('Dificultate <span class="text-lowercase">(treci cu mouse-ul)</span>', diffBadge(p.dificultate))}
+      ${fact('Scorul tău', my === undefined ? '<span class="text-body-secondary fw-normal">încă nevinovat</span>' : bestBadge(my))}
+    </div>
+    <div class="warn-tape mb-3"><i class="bi bi-exclamation-octagon-fill me-1"></i> ${pick(NOTES, p.id)}</div>
+    <ul class="nav ev-tabs">${tabs.map(([k, l]) => `<li class="nav-item"><a class="nav-link ${k === tab ? 'active' : ''}" href="#/probleme/${p.id}${k === 'enunt' ? '' : '/' + k}">${l}</a></li>`).join('')}</ul>
     <div class="tab-body mb-4" id="tabbody"></div>
   </div>`;
   const body = document.getElementById('tabbody');
@@ -533,10 +665,12 @@ function renderStatement(body, p, data) {
         ${ex.expl ? `<p class="mb-0"><b>Explicație</b></p><p>${ex.expl}</p>` : ''}`).join('')}
     </div>
 
-    <div class="card mt-4" id="submit">
-      <div class="card-header fw-semibold"><i class="bi bi-upload"></i> Rezolvă problema</div>
+    <div class="card ev-card mt-4" id="submit">
+      <div class="card-header d-flex align-items-center gap-2"><i class="bi bi-fire"></i> <span class="me-auto">Trimite-ți sufletul</span>
+        <button class="btn btn-outline-secondary btn-sm" id="hint" type="button"><i class="bi bi-lightbulb"></i> Indiciu <span class="small text-body-secondary">(−2% suflet)</span></button></div>
       <div class="card-body">
-        ${user ? '' : `<div class="alert alert-info py-2 small">Trebuie să te <a href="javascript:void 0" id="sl">autentifici</a> ca să suferi oficial.</div>`}
+        <div class="alert alert-warning small py-2 hintbox" id="hintbox"></div>
+        ${user ? '' : `<div class="alert alert-secondary py-2 small">Trebuie să <a href="javascript:void 0" id="sl">semnezi pactul</a> ca să suferi oficial.</div>`}
         <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
           <select class="form-select form-select-sm w-auto" id="lang">
             <option value="cpp" selected>C++17 (g++ -O2)</option>
@@ -561,10 +695,31 @@ function renderStatement(body, p, data) {
   });
   const sl = body.querySelector('#sl'); if (sl) sl.onclick = () => loginModal(() => route());
 
+  // indicii inutile, contorizate în dosar
+  const hintKey = 'evilpb_hints_' + p.id;
+  body.querySelector('#hint').onclick = () => {
+    const n = (parseInt(localStorage.getItem(hintKey) || '0', 10) || 0) + 1;
+    localStorage.setItem(hintKey, String(n));
+    const tag = (p.etichete || [])[n % Math.max(1, (p.etichete || []).length)];
+    const ex = p.exemple[0];
+    const hints = [
+      tag ? `Problema are legătură cu <b>${esc(tag)}</b>. Scria și în etichete, dar mersi că ai întrebat.` : 'Problema are legătură cu informatica.',
+      'Soluția începe cu <code>#include</code>. Restul e treaba ta.',
+      'Citește datele de intrare. Apoi fă ceva cu ele. Apoi afișează rezultatul. Gata, asta e tot algoritmul.',
+      `La exemplu, răspunsul e <code>${esc(ex.out.trim().split('\n')[0])}</code>. La celelalte teste, nu.`,
+      'Soluția corectă trece toate testele. Cea greșită, nu. Verifică pe care o ai.',
+      'Ai încercat să nu greșești?',
+    ];
+    body.querySelector('#hintbox').innerHTML = `<i class="bi bi-lightbulb-fill me-1"></i> <b>Indiciul ${n}:</b> ${hints[(n - 1) % hints.length]}
+      <div class="text-body-secondary mt-1">${n === 1 ? 'Am notat în dosar că ai cerut ajutor.' : `Ai cerut ${n} indicii la problema asta. Comisia a fost informată.`}</div>`;
+    updateNavSoul();
+  };
+
   const ta = body.querySelector('#code');
   const gut = body.querySelector('#gut');
   const sendBtn = body.querySelector('#send');
   ta.value = localStorage.getItem(draftKey) || TEMPLATE;
+  ta.addEventListener('paste', () => toast(pick(['Lipit de pe internet? Am notat.', 'Ctrl+V detectat. Profesorul tău a primit o notificare. (Glumim. Poate.)', 'Frumos cod. Păcat că nu e al tău.'])));
   const sync = () => {
     const n = ta.value.split('\n').length;
     gut.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
@@ -619,6 +774,8 @@ function renderStatement(body, p, data) {
       const res = await api('/evaluari', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user, problema: p.id, sursa: src }) });
       invalidate();
       stop();
+      footStats();
+      updateNavSoul();
       location.hash = '#/detalii-evaluare/' + res.id;
     } catch (e) {
       stop();
@@ -699,8 +856,9 @@ async function pageSubs(params) {
   const qs = new URLSearchParams(); if (fu) qs.set('user', fu); if (fp) qs.set('problema', fp);
   const subs = await api('/evaluari' + (qs.toString() ? '?' + qs : ''));
   app.innerHTML = `<div class="container my-4">
-    <h1 class="text-primary">Evaluări</h1>
-    <p class="text-body-secondary">Ultimele 100 de evaluări. Un cimitir de soluții, actualizat în timp real.</p>
+    <div class="ev-kicker">Registrul</div>
+    <h1 class="ev-title">Evaluări</h1>
+    <p class="text-body-secondary">Ultimele 100 de evaluări. Un cimitir de soluții, actualizat în timp real. Pentru cele mai rușinoase, vezi <a href="#/sala-rusinii">Sala rușinii</a>.</p>
     <form class="row g-2 align-items-end mb-3" id="sf">
       <div class="col-auto"><label class="form-label small mb-1">Utilizator</label><input class="form-control form-control-sm" name="user" value="${esc(fu)}"></div>
       <div class="col-auto"><label class="form-label small mb-1">Problemă (ID)</label><input class="form-control form-control-sm" name="problema" value="${esc(fp)}" style="width:110px"></div>
@@ -708,7 +866,7 @@ async function pageSubs(params) {
       ${user ? `<div class="col-auto"><a class="btn btn-outline-secondary btn-sm" href="#/evaluari?user=${encodeURIComponent(user)}">Doar ale mele (curaj)</a></div>` : ''}
       ${fu || fp ? '<div class="col-auto"><a class="small" href="#/evaluari">Resetează</a></div>' : ''}
     </form>
-    <div class="card"><div class="card-body p-0">${subsTable(subs)}</div></div></div>`;
+    <div class="card ev-card"><div class="card-body p-0">${subsTable(subs)}</div></div></div>`;
   document.getElementById('sf').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target); const u = new URLSearchParams();
@@ -724,23 +882,42 @@ async function pageSub(id) {
   const p = pdata?.problema;
   setTitle('Detalii evaluare #' + s.id);
   const teste = s.teste || [];
-  const alertCls = !s.compilat ? 'alert-secondary' : s.scor === 100 ? 'alert-success' : s.scor === 0 ? 'alert-danger' : 'alert-warning';
+  const ringColor = !s.compilat ? '#7d6b68' : s.scor === 100 ? '#2f8f57' : s.scor === 0 ? 'var(--ev-blood)' : 'var(--ev-gold)';
+  const C = 2 * Math.PI * 52;
+  const TT_ICON = { OK: 'bi-check-lg', WA: 'bi-x-lg', TLE: 'bi-hourglass-split', RE: 'bi-lightning-fill', MISSING: 'bi-file-earmark-x' };
+  const fact = (k, v) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   app.innerHTML = `<div class="container my-4">
-    <h1 class="text-primary mb-3">Detalii evaluare #${s.id}</h1>
-    <div class="table-responsive"><table class="table table-bordered table-sm pb-info align-middle">
-      <thead><tr><th>Problema</th><th>Operații I/O</th><th>Limita timp</th><th>Limita memorie</th><th>Utilizator</th><th>Data</th><th>Scor</th></tr></thead>
-      <tbody><tr><td><a href="#/probleme/${s.problema}">#${s.problema} ${esc(s.titlu)}</a></td><td>${p ? ioText(p) : '-'}</td><td>${p ? p.timp + ' secunde' : '-'}</td>
-        <td>${p ? esc(p.memorie) : '-'}</td><td>${avatar(s.user)} <a href="#/profil/${encodeURIComponent(s.user)}">${esc(s.user)}</a></td>
-        <td class="small">${fmtDate(s.data, true)}</td><td class="fs-5">${scoreBadge(s)}</td></tr></tbody></table></div>
-    <div class="alert ${alertCls} fst-italic">„${esc(roastFor(s))}”</div>
+    <div class="ev-kicker">Verdictul #${s.id}</div>
+    <h1 class="ev-title mb-3">Sentința</h1>
+    <div class="card ev-card ev-feature mb-3"><div class="card-body verdict-card">
+      <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Scor ${s.compilat ? s.scor : 'CE'}">
+        <circle class="bg" cx="60" cy="60" r="52"/>
+        <circle class="fg" cx="60" cy="60" r="52" stroke="${ringColor}" stroke-dasharray="${(C * (s.compilat ? s.scor : 0) / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>
+        <text x="60" y="66" text-anchor="middle">${s.compilat ? s.scor : 'CE'}</text>
+        <text class="lbl" x="60" y="84" text-anchor="middle">${s.compilat ? 'PUNCTE' : 'NU COMPILEAZĂ'}</text>
+      </svg>
+      <div class="flex-grow-1" style="min-width:240px">
+        <div class="roast mb-3">„${esc(roastFor(s))}”</div>
+        ${s.compilat && teste.length ? `<div class="tests-grid">${teste.map(t => `<div class="tt tt-${t.verdict}" title="Testul ${t.nr}: ${esc(VERDICT[t.verdict] || t.verdict)} (${(t.ms / 1000).toFixed(3)} s)"><i class="bi ${TT_ICON[t.verdict] || 'bi-question'}"></i>${t.nr}</div>`).join('')}</div>` : ''}
+      </div>
+      <button class="btn btn-outline-primary align-self-start" id="appeal"><i class="bi bi-hammer"></i> Depune contestație</button>
+    </div></div>
+    <div class="facts mb-4">
+      ${fact('Problema', `<a href="#/probleme/${s.problema}">#${s.problema} ${esc(s.titlu)}</a>`)}
+      ${fact('Victima', `${avatar(s.user)} <a href="#/profil/${encodeURIComponent(s.user)}">${esc(s.user)}</a>`)}
+      ${fact('Data', fmtDate(s.data, true))}
+      ${fact('Intrare / ieșire', p ? ioText(p) : '-')}
+      ${fact('Limită de timp', p ? p.timp + ' s' : '-')}
+      ${fact('Limită de memorie', p ? esc(p.memorie) : '-')}
+    </div>
 
-    <div class="card mb-4"><div class="card-header fw-semibold">Mesaj compilare</div><div class="card-body">
+    <div class="card ev-card mb-4"><div class="card-header">Mesaj compilare</div><div class="card-body">
       ${!s.compilat ? `<p class="small text-body-secondary mb-2">Compilatorul râde de tine, în engleză:</p><pre class="pb-pre text-danger">${esc(s.log || '(nimic. a refuzat să vorbească.)')}</pre>`
         : s.log ? `<pre class="pb-pre">${esc(s.log)}</pre><p class="small text-body-secondary mt-2 mb-0">Avertismente. Le-ai ignorat, evident.</p>`
         : '<span class="text-success">Compilare reușită.</span> <span class="text-body-secondary small">Nu te bucura, e cea mai ușoară parte.</span>'}
     </div></div>
 
-    ${s.compilat ? `<div class="card mb-4"><div class="card-header fw-semibold">Rezultate evaluare</div>
+    ${s.compilat ? `<div class="card ev-card mb-4"><div class="card-header">Rezultate pe teste</div>
       <div class="table-responsive"><table class="table table-sm align-middle mb-0">
         <thead><tr><th>Test</th><th>Timp</th><th>Mesaj evaluare</th><th>Comentariu</th><th class="text-end">Scor posibil</th><th class="text-end">Scor obținut</th></tr></thead>
         <tbody>${teste.map(t => `<tr class="${t.verdict === 'OK' ? 'table-success' : 'table-danger'}">
@@ -751,7 +928,7 @@ async function pageSub(id) {
           <tr><td colspan="5" class="text-end fw-semibold">Punctaj total</td><td class="text-end fw-bold">${s.scor}</td></tr></tbody>
       </table></div></div>` : ''}
 
-    <div class="card"><div class="card-header d-flex align-items-center"><span class="fw-semibold me-auto">Sursa</span>
+    <div class="card ev-card"><div class="card-header d-flex align-items-center"><span class="me-auto">Corpul delictului (sursa)</span>
       <button class="btn btn-sm btn-outline-primary" id="reuse"><i class="bi bi-pencil-square"></i> Încarcă în editor</button></div>
       <div class="card-body"><pre class="pb-pre" style="max-height:560px">${esc(s.sursa)}</pre></div></div>
   </div>`;
@@ -759,6 +936,38 @@ async function pageSub(id) {
     localStorage.setItem('evilpb_draft_' + s.problema, s.sursa);
     location.hash = '#/probleme/' + s.problema;
     toast('Sursa a fost încărcată. Aceleași greșeli, aceeași speranță.');
+  };
+  document.getElementById('appeal').onclick = () => appealModal(s);
+}
+
+/* contestația: completezi, aștepți, ești respins. Ca în viața reală. */
+function appealModal(s) {
+  const m = modal(`<div class="modal-header"><h5 class="modal-title ev-title">Contestație · evaluarea #${s.id}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <p class="small text-body-secondary">Completează formularul. Va fi citit cu mare atenție de nimeni.</p>
+      <label class="form-label small mb-1" for="apr">Motivul contestației</label>
+      <select class="form-select form-select-sm mb-2" id="apr">
+        <option>Testele sunt greșite</option><option>Evaluatorul mă urăște personal</option>
+        <option>Pe calculatorul meu merge</option><option>Am avut o zi proastă</option><option>Altul (tot respins)</option></select>
+      <label class="form-label small mb-1" for="apt">Argumentație</label>
+      <textarea class="form-control form-control-sm" id="apt" rows="4" placeholder="Pledează-ți cauza. Cât mai lung, ca să doară mai tare când e respinsă."></textarea>
+      <div class="mt-3" id="apres"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" id="apsend"><i class="bi bi-send"></i> Depune contestația</button></div>`);
+  const btn = m.el.querySelector('#apsend'), res = m.el.querySelector('#apres');
+  btn.onclick = () => {
+    const words = m.el.querySelector('#apt').value.trim().split(/\s+/).filter(Boolean).length;
+    btn.disabled = true;
+    res.innerHTML = '<div class="small text-body-secondary"><span class="spinner-border spinner-border-sm me-2"></span>Comisia infernală deliberează...</div>';
+    setTimeout(() => {
+      const why = pick(['ai depus contestație.', 'pe calculatorul nostru nu merge.', 'termenul de depunere a expirat acum 6 secunde.',
+        words ? `argumentația are ${words} ${words === 1 ? 'cuvânt' : 'cuvinte'}. Trebuia să aibă ${words + 1}.` : 'argumentația lipsește. Ca și argumentele.',
+        'comisia a citit doar primul rând. Nu a fost convingător.']);
+      res.innerHTML = `<div class="alert alert-danger mb-0"><b>Contestație respinsă.</b> Motiv: ${esc(why)}<div class="small mt-1">Scorul recalculat: <b>${s.compilat ? s.scor : 'CE'}</b>. Felicitări pentru nimic.</div></div>`;
+      btn.innerHTML = 'Depune încă una';
+      btn.disabled = false;
+    }, 2600);
   };
 }
 
@@ -773,10 +982,11 @@ async function pageRanking() {
   const rows = await api('/clasament');
   const myIdx = rows.findIndex(r => r.user === user);
   app.innerHTML = `<div class="container my-4">
-    <h1 class="text-primary">Clasament</h1>
+    <div class="ev-kicker">Infern</div>
+    <h1 class="ev-title">Clasamentul damnaților</h1>
     <p class="text-body-secondary">Primele trei locuri sunt rezervate permanent. Nu întreba de ce.
       ${myIdx >= 0 ? `Tu ești pe locul <b>${myIdx + DEMONS.length + 1}</b>. ${myIdx === 0 ? 'Primul dintre muritori. Nu contează.' : 'Mai e loc de jos. Mereu e.'}` : ''}</p>
-    <div class="card"><div class="table-responsive"><table class="table table-striped table-hover align-middle mb-0">
+    <div class="card ev-card"><div class="table-responsive"><table class="table table-striped table-hover align-middle mb-0">
       <thead><tr><th>Loc</th><th>Utilizator</th><th class="text-end">Puncte</th><th class="text-end">Probleme rezolvate</th><th class="text-end">Evaluări</th><th></th></tr></thead>
       <tbody>
         ${DEMONS.map((d, i) => `<tr class="npc"><td>${i + 1}</td><td><b class="text-danger">${d.user}</b> 😈</td><td class="text-end">${d.puncte}</td><td class="text-end">${d.rezolvate}</td><td class="text-end">${d.evaluari}</td><td class="small">${d.nota}</td></tr>`).join('')}
@@ -793,10 +1003,10 @@ async function pageProfile(name) {
   const [prof, { probs }, subs] = await Promise.all([api('/utilizatori/' + encodeURIComponent(name)), base(), api('/evaluari?user=' + encodeURIComponent(name))]);
   setTitle('Profil ' + name);
   const entries = Object.entries(prof.scoruri || {}).map(([id, sc]) => ({ p: probs.find(x => String(x.id) === id), sc })).filter(e => e.p).sort((a, b) => a.p.id - b.p.id);
-  const suffer = Math.min(100, prof.evaluari * 4 + (prof.incercate - prof.rezolvate) * 10);
+  const suffer = sufferOf(prof), soul = soulOf(prof);
   const title = prof.rezolvate >= 20 ? 'Demon în formare' : prof.rezolvate >= 10 ? 'Suflet pierdut' : prof.rezolvate >= 3 ? 'Ucenic al suferinței' : prof.evaluari ? 'Victimă proaspătă' : 'Încă nevinovat';
   app.innerHTML = `<div class="container my-4"><div class="row g-4">
-    <div class="col-lg-3"><div class="card text-center"><div class="card-body">
+    <div class="col-lg-3"><div class="card ev-card text-center"><div class="card-body">
       ${avatar(name, 'lg mb-3')}
       <h4 class="mb-0">${esc(name)}</h4>
       <div class="text-body-secondary small mb-3">${title}</div>
@@ -809,24 +1019,49 @@ async function pageProfile(name) {
       </ul>
       <div class="text-start small mt-3">Nivel de suferință</div>
       <div class="progress suffer" style="height:14px"><div class="progress-bar" style="width:${suffer}%">${suffer}%</div></div>
+      <div class="text-start small mt-2">Suflet rămas</div>
+      <div class="progress soul" style="height:14px"><div class="progress-bar" style="width:${soul}%">${soul}%</div></div>
       ${prof.primaEvaluare ? `<div class="small text-body-secondary mt-3">Prima evaluare: ${fmtDate(prof.primaEvaluare, true)}</div>` : ''}
     </div></div></div>
     <div class="col-lg-9">
-      <div class="card mb-4"><div class="card-header fw-semibold">Probleme încercate</div><div class="card-body">
+      <div class="card ev-card mb-4"><div class="card-header">Probleme încercate</div><div class="card-body">
         ${entries.length ? `<div class="d-flex flex-wrap gap-2">${entries.map(e => `<a href="#/probleme/${e.p.id}" class="badge text-decoration-none ${e.sc === 100 ? 'text-bg-success' : e.sc === 0 ? 'text-bg-danger' : 'text-bg-warning'} fs-6 fw-normal" title="${e.sc} puncte">#${e.p.id} ${esc(e.p.titlu)}</a>`).join('')}</div>
           <p class="small text-body-secondary mt-3 mb-0"><span class="badge text-bg-success">verde</span> = 100 &nbsp; <span class="badge text-bg-warning">galben</span> = aproape &nbsp; <span class="badge text-bg-danger">roșu</span> = dezastru</p>`
           : '<p class="text-body-secondary fst-italic mb-0">Nicio problemă încercată. Sufletul e încă intact.</p>'}
       </div></div>
-      <div class="card"><div class="card-header fw-semibold">Ultimele evaluări</div><div class="card-body p-0">${subsTable(subs.slice(0, 15), { empty: 'Nicio evaluare.' })}</div></div>
+      <div class="card ev-card"><div class="card-header">Ultimele evaluări</div><div class="card-body p-0">${subsTable(subs.slice(0, 15), { empty: 'Nicio evaluare.' })}</div></div>
     </div></div></div>`;
   bindRows();
 }
 
+/* ---------------- sala rușinii ---------------- */
+async function pageShame() {
+  setTitle('Sala rușinii');
+  const subs = (await api('/evaluari')).filter(s => !s.compilat || s.scor === 0);
+  const ce = subs.filter(s => !s.compilat).length;
+  app.innerHTML = `<div class="container my-4" style="max-width:900px">
+    <div class="ev-kicker">Infern</div>
+    <h1 class="ev-title">Sala rușinii</h1>
+    <p class="text-body-secondary">Ultimele evaluări cu 0 puncte sau care nici n-au compilat, din ultimele 100.
+      ${subs.length ? `<b>${subs.length}</b> exponate, dintre care <b>${ce}</b> nici n-au compilat.` : ''} Expuse pentru educația generațiilor viitoare.</p>
+    ${subs.map(s => `<div class="card shame mb-3"><div class="card-body d-flex gap-3 align-items-start">
+        ${scoreBadge(s)}
+        <div class="flex-grow-1">
+          <div class="q mb-1">„${esc(roastFor(s))}”</div>
+          <div class="small text-body-secondary">${avatar(s.user)} <a href="#/profil/${encodeURIComponent(s.user)}">${esc(s.user)}</a>
+            la <a href="#/probleme/${s.problema}">#${s.problema} ${esc(s.titlu)}</a> · ${fmtDate(s.data)}</div>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="#/detalii-evaluare/${s.id}">Dosarul</a>
+      </div></div>`).join('') || '<div class="alert alert-secondary">Nicio rușine încă. Liniștea asta e suspectă.</div>'}
+  </div>`;
+}
+
 async function pageAbout() {
-  setTitle('Despre');
+  setTitle('Regulament și pact');
   app.innerHTML = `<div class="container my-4" style="max-width:820px">
-    <h1 class="text-primary">Despre evil pbinfo</h1>
-    <p>evil pbinfo este o arhivă de probleme de informatică pentru elevii care simt că viața lor e prea liniștită.</p>
+    <div class="ev-kicker">Regulament și pact</div>
+    <h1 class="ev-title">Despre evilpbinfo</h1>
+    <p>evilpbinfo este o arhivă de probleme de informatică pentru elevii care simt că viața lor e prea liniștită.</p>
     <p>Evaluatorul compilează cu <code>g++ -O2 -std=c++17</code> și rulează soluția ta pe teste ascunse. Fiecare test valorează la fel de mult. Mesajele evaluatorului sunt alese cu grijă, de cineva care nu te place.</p>
     <h2 class="pb-h">Regulament</h2>
     <ul>
@@ -834,6 +1069,16 @@ async function pageAbout() {
       <li>Problemele marcate cu <span class="badge text-bg-secondary"><i class="bi bi-file-earmark-text"></i> Fișiere</span> citesc din <code>nume.in</code> și scriu în <code>nume.out</code>. Da, toate. Da, și a ta.</li>
       <li>Ieșirea se compară ignorând spațiile și liniile goale. Suntem răi, nu sadici.</li>
       <li>Limita de memorie nu e verificată. Oricum, memoria ta e problema reală.</li>
+      <li>Dificultatea afișată minte. Treci cu mouse-ul peste ea ca să afli adevărul.</li>
+      <li>Fiecare indiciu cerut îți ia 2% din suflet. Indiciile nu ajută. Sufletul nu se întoarce.</li>
+      <li>Contestațiile se depun din pagina evaluării și sunt respinse în maximum 3 secunde. Eficiență.</li>
+    </ul>
+    <h2 class="pb-h">Pactul</h2>
+    <ul>
+      <li>Nu există parolă. O știm deja.</li>
+      <li>„Suflet rămas” scade cu fiecare evaluare și cu fiecare problemă încercată și nerezolvată. Rezolvarea nu îl readuce.</li>
+      <li>Problema zilei se schimbă la miezul nopții, adică la judecata de apoi.</li>
+      <li>Nu tasta 666 pe pagină.</li>
     </ul>
     <h2 class="pb-h">Disclaimer</h2>
     <p class="text-body-secondary">Acesta este un proiect parodic, făcut din drag pentru generațiile care au crescut cu arhive de probleme. Nu este afiliat în niciun fel cu pbinfo.ro. Problemele și enunțurile de aici sunt originale.</p>
@@ -844,4 +1089,5 @@ async function pageAbout() {
 renderNavUser();
 initTheme();
 cookieBar();
+footStats();
 route();

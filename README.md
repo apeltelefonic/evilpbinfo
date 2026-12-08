@@ -47,6 +47,24 @@ Câmpul `"fisier"` din `problem.json`: gol = tastatură/ecran, altfel numele fi�
 
 Problemele se adaugă pe loturi, pe capitole. Lotul 1: clasa a IX-a (#10–#26).
 
+## Identitate și răutăți
+
+Site-ul are aspectul lui propriu (nu copiază pbinfo): `evilpbinfo.iad`, temă implicită **Iad** (obsidian, jar și sânge) și o temă luminoasă **Purgatoriu** (pergament), din comutatorul din subsol. Fonturi: Cinzel și Pirata One (Google Fonts).
+
+| Răutate | Unde |
+|---|---|
+| Ochiul care urmărește cursorul + numărătoarea până la „judecata de apoi” (miezul nopții, când se schimbă problema zilei) | pagina principală |
+| „Semnează pactul” în loc de autentificare, cu semnătura ta „în sânge” | bara de sus / pagina principală |
+| Suflet rămas: scade cu fiecare evaluare, cu fiecare problemă nerezolvată și cu fiecare indiciu cerut | bara de sus, profil |
+| Dificultatea minte; la hover apare adevărul | peste tot |
+| Indicii inutile (−2% suflet fiecare) și reacție la Ctrl+V în editor | pagina problemei |
+| Sentința: scor în inel, teste ca dale, contestație respinsă automat | pagina evaluării |
+| Sala rușinii: ultimele evaluări cu 0 puncte sau CE | Infern → Sala rușinii |
+| Pactul de cookies, cu butonul „Refuz” care fuge (refuzul e ignorat oricum) | prima vizită |
+| Tastează `666` pe pagină | oriunde (nu într-un câmp de text) |
+
+Animațiile (jar, ploaia de la 666, clipitul) se opresc dacă sistemul cere „reduce motion”.
+
 ## Limitări
 
 - Memoria nu este limitată.
