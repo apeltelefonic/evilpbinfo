@@ -4,7 +4,7 @@
     {
       "name": "evil-pbinfo",
       "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "server.ps1"],
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Projects\\evilpbinfo\\server.ps1"],
       "port": 6660
     }
   ]

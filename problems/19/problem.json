@@ -1,0 +1,23 @@
+{
+  "id": 19,
+  "titlu": "DivizoriiIadului",
+  "dificultate": "medie",
+  "capitol": "divizibilitate",
+  "fisier": "divizori",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": ["divizori", "radical"],
+  "poveste": "Fiecare număr are divizori. Unii mai mulți, alții mai puțini. Numerele prime au doar doi și sunt foarte singure. Diavolul le adoră.",
+  "cerinta": "Se dă un număr natural nenul <code>n</code>. Afișați numărul de divizori ai lui <code>n</code> și suma acestora.",
+  "intrare": "Fișierul de intrare <code>divizori.in</code> conține numărul <code>n</code>.",
+  "iesire": "Fișierul de ieșire <code>divizori.out</code> va conține numărul de divizori și suma divizorilor, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000.000.000</code>",
+    "Un <code>for</code> de la 1 la <code>n</code> rulează cam 15 minute. Limita de timp e o secundă. Fă calculul.",
+    "Atenție la pătratele perfecte. Nu număra divizorul din mijloc de două ori."
+  ],
+  "exemple": [
+    { "in": "666", "out": "12 1482", "expl": "Divizorii lui 666: 1, 2, 3, 6, 9, 18, 37, 74, 111, 222, 333, 666. Sunt 12, iar suma lor este 1482." }
+  ]
+}

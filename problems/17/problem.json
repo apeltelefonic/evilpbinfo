@@ -1,0 +1,23 @@
+{
+  "id": 17,
+  "titlu": "AlDoileaDiavol",
+  "dificultate": "medie",
+  "capitol": "maxime",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": ["maxim", "capcană"],
+  "poveste": "Primul diavol e mereu Lucifer. Asta se știe. Pe al doilea însă nu-l ține minte nimeni, iar el suferă îngrozitor din cauza asta. Găsește-l.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Afișați a doua cea mai mare valoare <b>distinctă</b> dintre ele. Dacă toate numerele sunt egale, afișați <code>NU EXISTA</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran a doua cea mai mare valoare distinctă sau mesajul <code>NU EXISTA</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "Dacă ai inițializat maximul cu <code>0</code>, felicitări: tocmai ai descoperit testele cu numere negative."
+  ],
+  "exemple": [
+    { "in": "5\n6 66 666 666 66", "out": "66", "expl": "Cea mai mare valoare este 666 (de două ori, desigur). A doua valoare distinctă este 66." }
+  ]
+}

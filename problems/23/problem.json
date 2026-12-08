@@ -1,0 +1,23 @@
+{
+  "id": 23,
+  "titlu": "SufleteDuplicate",
+  "dificultate": "medie",
+  "capitol": "frecventa",
+  "fisier": "duplicate",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": ["vector de frecvență"],
+  "poveste": "Cineva a încercat să-și vândă sufletul de mai multe ori. Contabilitatea infernală a observat. Găsește toate codurile de suflet care apar de cel puțin două ori în registru.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Afișați, în ordine crescătoare, toate valorile care apar de cel puțin două ori. Fiecare astfel de valoare se afișează o singură dată.",
+  "intrare": "Fișierul de intrare <code>duplicate.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>duplicate.out</code> va conține pe o singură linie valorile cerute, separate prin câte un spațiu, sau mesajul <code>NICIUNUL</code> dacă nu există nicio valoare repetată.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 300.000</code>",
+    "numerele sunt cuprinse între <code>0</code> și <code>1.000.000</code>",
+    "Compararea fiecărei perechi de numere înseamnă 45 de miliarde de comparații. Diavolul are răbdare. Evaluatorul, nu."
+  ],
+  "exemple": [
+    { "in": "8\n6 66 6 0 666 66 6 3", "out": "6 66", "expl": "6 apare de trei ori, iar 66 de două ori. Restul sunt suflete cinstite. Rare." }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": 18,
+  "titlu": "CifraDeControl",
+  "dificultate": "ușoară",
+  "capitol": "cifre",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": ["suma cifrelor", "unsigned long long"],
+  "poveste": "Fiecare suflet primește un cod numeric uriaș. Ca să încapă pe etichetă, codul e redus: se adună cifrele, apoi cifrele rezultatului, și tot așa, până rămâne o singură cifră. Birocrația infernală, pe scurt.",
+  "cerinta": "Se dau <code>T</code> numere naturale. Pentru fiecare număr <code>n</code>, cât timp <code>n</code> are cel puțin două cifre, se înlocuiește cu suma cifrelor sale. Afișați cifra finală și de câte ori s-a făcut înlocuirea.",
+  "intrare": "Programul citește de la tastatură numărul <code>T</code>, apoi <code>T</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran <code>T</code> linii; pe fiecare linie, cifra finală și numărul de înlocuiri, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ T ≤ 10.000</code>",
+    "numerele sunt cuprinse între <code>0</code> și <code>10<sup>18</sup></code>",
+    "Da, există și formula cu restul împărțirii la 9. Numărul de pași însă tot trebuie calculat. Ha."
+  ],
+  "exemple": [
+    { "in": "3\n666\n7\n0", "out": "9 2\n7 0\n0 0", "expl": "666 → 18 → 9: două înlocuiri. 7 și 0 au deja o singură cifră." }
+  ]
+}

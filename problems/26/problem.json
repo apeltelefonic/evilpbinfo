@@ -1,0 +1,23 @@
+{
+  "id": 26,
+  "titlu": "DiagonaleleIadului",
+  "dificultate": "ușoară",
+  "capitol": "matrice-patratice",
+  "fisier": "diagonale",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": ["matrice pătratică", "diagonale", "long long"],
+  "poveste": "Sala tronului din iad e pătrată. Diavolul se plimbă doar pe diagonale, ca nebunul de pe tabla de șah. Pe drum adună ce găsește. Restul sălii îl evită, pentru că acolo stai tu.",
+  "cerinta": "Se dă o matrice pătratică de ordin <code>n</code>, cu elemente numere întregi. Afișați suma elementelor de pe diagonala principală, suma elementelor de pe diagonala secundară și suma elementelor aflate strict deasupra diagonalei principale.",
+  "intrare": "Fișierul de intrare <code>diagonale.in</code> conține pe prima linie numărul <code>n</code>, iar pe următoarele <code>n</code> linii câte <code>n</code> numere întregi, reprezentând matricea.",
+  "iesire": "Fișierul de ieșire <code>diagonale.out</code> va conține cele trei sume, în ordinea din cerință, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "elementele matricei sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "elementul din centru (când <code>n</code> e impar) aparține ambelor diagonale. Se numără la fiecare. Da, e corect așa."
+  ],
+  "exemple": [
+    { "in": "3\n6 0 6\n0 6 0\n6 0 6", "out": "18 18 6", "expl": "Diagonala principală: 6 + 6 + 6. Diagonala secundară: 6 + 6 + 6. Deasupra diagonalei principale: 0 + 6 + 0." }
+  ]
+}

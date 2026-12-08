@@ -1,0 +1,24 @@
+{
+  "id": 20,
+  "titlu": "CmmmcBlestemat",
+  "dificultate": "medie",
+  "capitol": "divizibilitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": ["cmmdc", "cmmmc", "overflow"],
+  "poveste": "Doi demoni fac de gardă în ture: unul la fiecare <code>a</code> zile, celălalt la fiecare <code>b</code> zile. Azi sunt de gardă amândoi. Când se vor mai întâlni? Nu vor. Se urăsc. Dar calculează oricum.",
+  "cerinta": "Se dau <code>T</code> perechi de numere naturale nenule <code>a</code> și <code>b</code>. Pentru fiecare pereche, afișați cel mai mic multiplu comun al celor două numere.",
+  "intrare": "Programul citește de la tastatură numărul <code>T</code>, apoi <code>T</code> perechi de numere <code>a b</code>.",
+  "iesire": "Programul va afișa pe ecran <code>T</code> linii, pe fiecare câte un număr, cel mai mic multiplu comun al perechii corespunzătoare.",
+  "restrictii": [
+    "<code>1 ≤ T ≤ 1000</code>",
+    "<code>1 ≤ a, b ≤ 10<sup>18</sup></code>",
+    "se garantează că rezultatul nu depășește <code>10<sup>18</sup></code>",
+    "<code>a · b / cmmdc</code> este formula corectă. Și o modalitate garantată de a depăși <code>long long</code>. Ordinea operațiilor contează."
+  ],
+  "exemple": [
+    { "in": "2\n6 4\n666 999", "out": "12\n1998", "expl": "cmmdc(666, 999) = 333, deci cmmmc = 666 / 333 · 999 = 1998." }
+  ]
+}

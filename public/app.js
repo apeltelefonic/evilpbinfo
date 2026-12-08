@@ -1,9 +1,10 @@
 'use strict';
-/* evil pbinfo — frontend */
+/* evil pbinfo — frontend (Bootstrap 5) */
 
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pick = (arr, seed) => arr[Math.abs(seed ?? Math.floor(Math.random() * 1e9)) % arr.length];
+const ROMAN = { 9: 'IX', 10: 'X', 11: 'XI' };
 
 async function api(path, opts) {
   const r = await fetch('/api' + path, opts);
@@ -13,100 +14,161 @@ async function api(path, opts) {
   return j;
 }
 
+/* ---------------- cache ---------------- */
+const cache = { probs: null, cap: null, me: null };
+async function base() {
+  if (!cache.probs || !cache.cap) [cache.probs, cache.cap] = await Promise.all([api('/probleme'), api('/capitole')]);
+  return cache;
+}
+async function me() {
+  if (!user) return null;
+  if (!cache.me) cache.me = await api('/utilizatori/' + encodeURIComponent(user));
+  return cache.me;
+}
+function invalidate() { cache.probs = null; cache.me = null; }
+
 /* ---------------- utilizator ---------------- */
 let user = localStorage.getItem('evilpb_user') || '';
 function setUser(u) {
   user = u;
+  cache.me = null;
   if (u) localStorage.setItem('evilpb_user', u); else localStorage.removeItem('evilpb_user');
-  renderUserbox();
+  renderNavUser();
 }
-function renderUserbox() {
-  const box = document.getElementById('userbox');
+function renderNavUser() {
+  const nav = document.getElementById('navuser');
   if (user) {
-    box.innerHTML = `<div class="avatar">${esc(user[0].toUpperCase())}</div>
-      <span><b>${esc(user)}</b></span>
-      <button class="btn small ghost" id="logout">Evadează</button>`;
-    box.querySelector('#logout').onclick = () => { setUser(''); toast('Ai evadat. Temporar.'); route(); };
+    nav.innerHTML = `<li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><span class="avatar me-1">${esc(user[0].toUpperCase())}</span> ${esc(user)}</a>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#/profil/${encodeURIComponent(user)}"><i class="bi bi-person me-2"></i>Profilul meu</a></li>
+        <li><a class="dropdown-item" href="#/evaluari?user=${encodeURIComponent(user)}"><i class="bi bi-list-check me-2"></i>Evaluările mele</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="javascript:void 0" id="logout"><i class="bi bi-box-arrow-right me-2"></i>Evadează</a></li>
+      </ul></li>`;
+    nav.querySelector('#logout').onclick = () => { setUser(''); toast('Ai evadat. Temporar.'); route(); };
   } else {
-    box.innerHTML = `<button class="btn small red" id="login">Autentificare</button>`;
-    box.querySelector('#login').onclick = () => loginModal();
+    nav.innerHTML = `<li class="nav-item"><a class="nav-link" href="javascript:void 0" id="nlogin"><i class="bi bi-box-arrow-in-right"></i> Autentificare</a></li>
+      <li class="nav-item"><a class="nav-link" href="javascript:void 0" id="nreg"><i class="bi bi-person-fill"></i> Înregistrare</a></li>`;
+    nav.querySelector('#nlogin').onclick = () => loginModal();
+    nav.querySelector('#nreg').onclick = () => loginModal(null, true);
   }
 }
-function loginModal(after) {
-  const ov = document.createElement('div');
-  ov.className = 'overlay';
-  ov.innerHTML = `<div class="modal">
-    <h2>Autentificare</h2>
-    <p class="muted small">Nu cerem parolă. Avem deja tot ce ne trebuie de la tine.</p>
-    <form id="lf">
-      <input type="text" id="lu" placeholder="nume de utilizator" maxlength="24" autocomplete="off" style="width:100%">
-      <p class="small dim" style="margin:6px 0 14px">2–24 caractere: litere, cifre, <code>_ . -</code></p>
-      <label class="check small" style="margin-bottom:16px"><input type="checkbox" id="lt" required> Accept să-mi vând sufletul conform termenilor pe care nu i-am citit.</label>
-      <div class="row"><button class="btn red" type="submit">Intră în iad</button><button class="btn ghost" type="button" id="lc">Fugi</button></div>
-      <p class="small" id="le" style="color:#ff6b7c;min-height:1em;margin:10px 0 0"></p>
-    </form></div>`;
-  document.body.appendChild(ov);
-  const inp = ov.querySelector('#lu');
-  inp.focus();
-  ov.querySelector('#lc').onclick = () => ov.remove();
-  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
-  ov.querySelector('#lf').onsubmit = e => {
+
+function modal(html, opts = {}) {
+  const el = document.createElement('div');
+  el.className = 'modal fade';
+  el.tabIndex = -1;
+  el.innerHTML = `<div class="modal-dialog modal-dialog-centered"><div class="modal-content">${html}</div></div>`;
+  document.body.appendChild(el);
+  const m = new bootstrap.Modal(el, { backdrop: opts.static ? 'static' : true, keyboard: !opts.static });
+  el.addEventListener('hidden.bs.modal', () => el.remove());
+  m.show();
+  return { el, close: () => m.hide() };
+}
+
+function loginForm(idp) {
+  return `<form id="${idp}f">
+    <div class="mb-2"><label class="form-label" for="${idp}u">Utilizator</label>
+      <input class="form-control" id="${idp}u" maxlength="24" autocomplete="off" placeholder="2–24 caractere: litere, cifre, _ . -"></div>
+    <div class="mb-2"><label class="form-label">Parola</label>
+      <div class="form-control bg-body-tertiary text-body-secondary fst-italic">nu e nevoie, o știm deja</div></div>
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="${idp}t">
+      <label class="form-check-label small" for="${idp}t">Accept să-mi vând sufletul conform termenilor pe care nu i-am citit.</label></div>
+    <div class="text-danger small mb-2" id="${idp}e"></div>
+    <button class="btn btn-primary w-100" type="submit">Autentificare</button>
+  </form>`;
+}
+function bindLoginForm(root, idp, after) {
+  root.querySelector(`#${idp}f`).onsubmit = e => {
     e.preventDefault();
-    const u = inp.value.trim();
-    if (!/^[A-Za-z0-9_.\-]{2,24}$/.test(u)) { ov.querySelector('#le').textContent = 'Nume invalid. Nici asta nu poți face corect?'; return; }
+    const u = root.querySelector(`#${idp}u`).value.trim();
+    const err = root.querySelector(`#${idp}e`);
+    if (!/^[A-Za-z0-9_.\-]{2,24}$/.test(u)) { err.textContent = 'Nume invalid. Nici asta nu poți face corect?'; return; }
+    if (!root.querySelector(`#${idp}t`).checked) { err.textContent = 'Trebuie să-ți vinzi sufletul. Așa merge sistemul.'; return; }
     setUser(u);
-    ov.remove();
-    toast(pick([`Bine ai venit, ${u}. Te așteptam.`, `${u}... numele ăsta l-am mai văzut pe lista neagră.`, `Salut, ${u}. Ușa se închide doar pe dinăuntru. Din păcate, pe dinăuntru ești tu.`]));
+    toast(pick([`Bine ai venit, ${u}. Te așteptam.`, `${u}... numele ăsta l-am mai văzut pe lista neagră.`, `Salut, ${u}. Ușa se închide doar pe dinăuntru.`]));
     if (after) after(); else route();
   };
 }
+function loginModal(after, register) {
+  const m = modal(`<div class="modal-header"><h5 class="modal-title">${register ? 'Înregistrare' : 'Autentificare'}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">${register ? '<p class="small text-body-secondary">Înregistrarea și autentificarea sunt același lucru. Intrarea e gratuită. Ieșirea, nu.</p>' : ''}${loginForm('m')}</div>`);
+  m.el.addEventListener('shown.bs.modal', () => m.el.querySelector('#mu').focus());
+  bindLoginForm(m.el, 'm', () => { m.close(); if (after) after(); else route(); });
+}
 
 /* ---------------- mici răutăți ---------------- */
-function toast(msg, ms = 3200) {
-  document.querySelectorAll('.toast').forEach(t => t.remove());
+function toast(msg, ms = 3500) {
   const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), ms);
+  t.className = 'toast align-items-center border-0 text-bg-dark';
+  t.innerHTML = `<div class="d-flex"><div class="toast-body">😈 ${esc(msg)}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+  document.getElementById('toasts').appendChild(t);
+  t.addEventListener('hidden.bs.toast', () => t.remove());
+  new bootstrap.Toast(t, { delay: ms }).show();
 }
 
-const realTitle = document.title;
+let savedTitle = document.title;
 document.addEventListener('visibilitychange', () => {
-  document.title = document.hidden ? 'Unde fugi? Problemele nu se rezolvă singure 👀' : realTitle;
+  if (document.hidden) { savedTitle = document.title; document.title = 'Unde fugi? Problemele nu se rezolvă singure 👀'; }
+  else document.title = savedTitle;
 });
+function setTitle(t) { document.title = t + ' | www.evilpbinfo'; savedTitle = document.title; }
 
-function cookieBanner() {
+function cookieBar() {
   if (localStorage.getItem('evilpb_cookie')) return;
   const c = document.createElement('div');
-  c.className = 'cookie';
-  c.innerHTML = `<b>🍪 Cookie-uri</b><div class="muted">Acest site folosește cookie-uri. Și sufletul tău. Mai ales sufletul tău.</div>
-    <div class="row"><button class="btn small red" id="ca">Accept</button><button class="btn small" id="cb">Accept, dar cu tristețe</button></div>`;
+  c.className = 'cookie-bar';
+  c.innerHTML = `<span>Acest site folosește cookies. Și sufletul tău. Navigând în continuare, vă exprimați acordul asupra folosirii ambelor.</span>
+    <button class="btn btn-sm btn-light" id="cc">Închide acest mesaj!</button>`;
   document.body.appendChild(c);
-  const close = m => { localStorage.setItem('evilpb_cookie', '1'); c.remove(); toast(m); };
-  c.querySelector('#ca').onclick = () => close('Excelent. Sufletul tău a fost salvat în localStorage.');
-  c.querySelector('#cb').onclick = () => close('Tristețea ta a fost înregistrată. Și ignorată.');
+  let tries = 0;
+  c.querySelector('#cc').onclick = () => {
+    tries++;
+    if (tries === 1) { toast('Sigur? Mai apasă o dată. Ca să fim siguri că ești sigur.'); return; }
+    localStorage.setItem('evilpb_cookie', '1'); c.remove();
+  };
 }
 
-console.log('%c😈 evil pbinfo', 'color:#e0283c;font-size:28px;font-weight:900');
-console.log('%cCe cauți în consolă? Testele nu sunt aici. Am verificat.', 'color:#a8949a;font-size:13px');
+function initTheme() {
+  const sw = document.getElementById('themeSwitch');
+  sw.checked = localStorage.getItem('evilpb_theme') === 'iad';
+  sw.onchange = () => {
+    const on = sw.checked;
+    document.documentElement.setAttribute('data-bs-theme', on ? 'dark' : 'light');
+    document.documentElement.toggleAttribute('data-iad', on);
+    localStorage.setItem('evilpb_theme', on ? 'iad' : 'light');
+    toast(on ? 'Bine ai venit acasă.' : 'Lumina nu te va salva.');
+  };
+  document.getElementById('contact').onclick = () => toast(pick(['Mesajul tău a fost trimis direct în coșul de gunoi.', 'Pentru reclamații, sună la 666. Nu răspunde nimeni.', 'Contact? Nu. Noi te contactăm pe tine.']));
+  document.getElementById('search').onsubmit = async e => {
+    e.preventDefault();
+    const q = document.getElementById('searchq').value.trim();
+    if (!q) return;
+    const n = q.replace(/^#/, '');
+    if (/^\d+$/.test(n)) {
+      const { probs } = await base();
+      if (probs.some(p => String(p.id) === n)) { location.hash = '#/probleme/' + n; return; }
+    }
+    location.hash = '#/probleme?q=' + encodeURIComponent(q);
+  };
+}
+
+console.log('%c😈 evil pbinfo', 'color:#dc2f45;font-size:28px;font-weight:900');
+console.log('%cCe cauți în consolă? Testele nu sunt aici. Am verificat.', 'color:#888;font-size:13px');
 
 /* ---------------- texte ---------------- */
 const DIFF = {
-  'ușoară': ['d-usoara', 'ușoară (minciună)'],
-  'medie': ['d-medie', 'medie'],
-  'dificilă': ['d-dificila', 'dificilă'],
-  'concurs': ['d-concurs', 'concurs (abandonează)'],
+  'ușoară': ['text-bg-success', 'ușoară'],
+  'medie': ['text-bg-warning', 'medie'],
+  'dificilă': ['text-bg-danger', 'dificilă'],
+  'concurs': ['text-bg-dark', 'concurs'],
 };
-const diffBadge = d => { const [c, l] = DIFF[d] || ['d-medie', d]; return `<span class="badge ${c}">${esc(l)}</span>`; };
+const DIFF_TIP = { 'ușoară': 'minciună', 'medie': 'adică grea', 'dificilă': 'abandonează', 'concurs': 'nici nu te uita' };
+const diffBadge = d => { const [c, l] = DIFF[d] || ['text-bg-secondary', d]; return `<span class="badge ${c}" title="${esc(DIFF_TIP[d] || '')}">${esc(l)}</span>`; };
 
-const VERDICT = {
-  OK: 'Corect',
-  WA: 'Răspuns greșit',
-  TLE: 'Timp de execuție depășit',
-  RE: 'Eroare la execuție',
-  MISSING: 'Fișier de ieșire lipsă',
-};
+const VERDICT = { OK: 'OK.', WA: 'Răspuns greșit.', TLE: 'Timp de execuție depășit.', RE: 'Eroare la execuție.', MISSING: 'Fișier de ieșire lipsă.' };
 const TESTCOMMENT = {
   OK: ['Ok. Nu te obișnui.', 'Corect. Probabil din greșeală.', 'Trecut. Testul era ușor, oricum.', 'Bine. Următorul e mai rău.'],
   WA: ['Nu.', 'Aproape. Adică deloc.', 'Ai afișat ceva. Nu ce trebuia.', 'Răspunsul tău e o opinie, nu un rezultat.', 'Off-by-one? Off-by-everything.'],
@@ -114,35 +176,22 @@ const TESTCOMMENT = {
   RE: ['Programul s-a sinucis.', 'Segmentation fault. Ai atins ce nu trebuia.', 'A crăpat. Ca și moralul tău.', 'Vectorul de 10 elemente plânge.'],
   MISSING: ['Unde e fișierul? Scria în enunț.', 'cin/cout la o problemă cu fișiere. Clasic.', 'Fișierul de ieșire a fugit. Îl înțelegem.'],
 };
-
 const ROAST = {
-  ce: ['Nici măcar nu compilează. Compilatorul și-a luat concediu medical.',
-       'Eroare de compilare. Ai uitat ceva. Poate un „;”, poate talentul.',
-       'Compilatorul a citit codul tău și a refuzat să participe.',
-       'Nu compilează. Asta e performanța minimă și ai ratat-o.'],
-  zero: ['0 puncte. Ar fi fost mai eficient să nu trimiți nimic.',
-         'Felicitări! Ai greșit toate testele. Și asta e o performanță, statistic vorbind.',
-         'Am arătat codul tău altor programatori. Unul încă plânge.',
-         'Nici măcar exemplul din enunț? Era chiar acolo. Cu explicație.',
+  ce: ['Nici măcar nu compilează. Compilatorul și-a luat concediu medical.', 'Eroare de compilare. Ai uitat ceva. Poate un „;”, poate talentul.',
+       'Compilatorul a citit codul tău și a refuzat să participe.', 'Nu compilează. Asta e performanța minimă și ai ratat-o.'],
+  zero: ['0 puncte. Ar fi fost mai eficient să nu trimiți nimic.', 'Felicitări! Ai greșit toate testele. Statistic, e o performanță.',
+         'Am arătat codul tău altor programatori. Unul încă plânge.', 'Nici măcar exemplul din enunț? Era chiar acolo. Cu explicație.',
          'Zero. Cifra preferată a profesorului tău când vine vorba de tine.'],
-  low: ['{s} puncte. Părinții tăi nu vor afla. Încă.',
-        '{s} puncte. Ai trecut testele pe care le treceau și cei care trimit fișier gol.',
-        '{s} puncte. E un început. Al sfârșitului.',
-        'Ai luat {s}. Dacă împarți la zero, e aproape infinit. Gândește pozitiv.'],
-  mid: ['{s} puncte. Jumătate de soluție, dublă dezamăgire.',
-        '{s} puncte. Mediocritatea are un nume, și apare acum în clasament.',
-        '{s} puncte. Undeva un long long plânge că nu l-ai folosit.',
-        '{s} din 100. Exact cât să te enerveze, prea puțin ca să conteze.'],
-  high: ['{s} puncte. „Aproape” e cel mai crud cuvânt din limba română.',
-         '{s}. Un singur test te desparte de fericire. Rămâi acolo.',
-         '{s} puncte. Atât de aproape încât doare. Exact cum ne place.',
-         '{s}. Testul ăla pe care l-ai picat? L-am pus special pentru tine.'],
-  full: ['100 de puncte. Suspect. Am anunțat comisia de etică.',
-         'Ai rezolvat-o. Nu te bucura, mai sunt 4.096 de probleme pe care nu le avem încă.',
-         '100. Probabil ai copiat. Nu putem dovedi. Încă.',
-         '100 de puncte. Diavolul e impresionat. Asta nu e un lucru bun pentru tine.',
+  low: ['{s} puncte. Părinții tăi nu vor afla. Încă.', '{s} puncte. Ai trecut testele pe care le trec și cei care trimit fișier gol.',
+        '{s} puncte. E un început. Al sfârșitului.', 'Ai luat {s}. Dacă împarți la zero, e aproape infinit. Gândește pozitiv.'],
+  mid: ['{s} puncte. Jumătate de soluție, dublă dezamăgire.', '{s} puncte. Mediocritatea are un nume, și apare acum în clasament.',
+        '{s} puncte. Undeva un long long plânge că nu l-ai folosit.', '{s} din 100. Exact cât să te enerveze, prea puțin ca să conteze.'],
+  high: ['{s} puncte. „Aproape” e cel mai crud cuvânt din limba română.', '{s}. Un singur test te desparte de fericire. Rămâi acolo.',
+         '{s} puncte. Atât de aproape încât doare. Exact cum ne place.', '{s}. Testul ăla pe care l-ai picat? L-am pus special pentru tine.'],
+  full: ['100 de puncte. Suspect. Am anunțat comisia de etică.', 'Ai rezolvat-o. Nu te bucura, mai sunt multe pe care nu le vei rezolva.',
+         '100. Probabil ai copiat. Nu putem dovedi. Încă.', '100 de puncte. Diavolul e impresionat. Asta nu e un lucru bun pentru tine.',
          '100. Ok. Acum fă-o fără să cauți pe internet.'],
-  noFile: ['Problema citește din fișier. Scria în enunț. Cu font de mărimea ta de ego.'],
+  noFile: ['Problema citește din fișier. Scria în enunț. Cu litere de mărimea ego-ului tău.'],
 };
 function roastFor(sub) {
   let key;
@@ -155,156 +204,255 @@ function roastFor(sub) {
   if (sub.compilat && sub.scor === 0 && (sub.teste || []).every(t => t.verdict === 'MISSING')) key = 'noFile';
   return pick(ROAST[key], sub.id * 7).replace('{s}', sub.scor);
 }
-const scoreClass = sub => !sub.compilat ? 's-ce' : sub.scor === 100 ? 's-100' : sub.scor === 0 ? 's-0' : 's-mid';
-const scoreBadge = sub => `<span class="score ${scoreClass(sub)}">${sub.compilat ? sub.scor : 'CE'}</span>`;
-const fmtDate = d => { try { return new Date(d).toLocaleString('ro-RO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch { return d; } };
+const scoreBadge = (sub) => {
+  if (!sub.compilat) return '<span class="badge text-bg-secondary score-badge">CE</span>';
+  const c = sub.scor === 100 ? 'text-bg-success' : sub.scor === 0 ? 'text-bg-danger' : 'text-bg-warning';
+  return `<span class="badge ${c} score-badge">${sub.scor}</span>`;
+};
+const bestBadge = s => s === undefined ? '' : `<span class="badge ${s === 100 ? 'text-bg-success' : s === 0 ? 'text-bg-danger' : 'text-bg-warning'} score-badge" title="Scorul tău maxim">${s}</span>`;
+const fmtDate = (d, long) => { try { return new Date(d).toLocaleString('ro-RO', long ? { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch { return d; } };
+const plain = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
+const summary = p => {
+  const sentences = plain(p.cerinta).replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+(\s|$)/g) || [plain(p.cerinta)];
+  let out = '';
+  for (const s of sentences) { if (out.length >= 70) break; out += s; }
+  return out.length > 240 ? out.slice(0, 237).trimEnd() + '...' : out.trim();
+};
+const avatar = (name, cls = '') => `<span class="avatar ${cls}">${esc((name || '?')[0].toUpperCase())}</span>`;
+const catBadge = p => `<a class="badge cat" href="#/probleme?capitol=${p.capitol}">Clasa ${p.clasa} <i class="bi bi-arrow-right"></i> ${esc(p.grupaTitlu)} <i class="bi bi-arrow-right"></i> ${esc(p.capitolTitlu)}</a>`;
+const ioText = p => p.fisier ? `<i class="bi bi-file-earmark-text"></i> ${esc(p.fisier)}.in / ${esc(p.fisier)}.out` : '<i class="bi bi-terminal"></i> tastatură / ecran';
 
 const TIPS = [
   'Folosește <code>int</code> peste tot. Ce poate merge rău?',
   'Dacă nu merge, mai trimite o dată. Exact aceeași sursă. Poate se răzgândește serverul.',
   'Variabilele cu nume bune sunt pentru oamenii fericiți. Tu folosește <code>a</code>, <code>aa</code>, <code>aaa</code>.',
-  'Comentariile din cod sunt citite de diavol. Scrie-i ceva frumos.',
   '<code>#define int long long</code> rezolvă 40% din problemele vieții tale. Celelalte 60% nu se rezolvă.',
-  'Dacă primești TLE, încearcă să ceri procesorului, politicos, să se grăbească.',
   'Citește enunțul. Toată lumea zice asta. Nimeni nu o face.',
 ];
-const NEWS = [
-  ['acum 6 minute', 'Am scos testul 1 la toate problemele. Doar glumeam. Sau nu. Verifică.'],
-  ['acum 66 de minute', 'Serverul de evaluare a fost mutat într-un subsol mai cald. Performanța a crescut cu 0%.'],
-  ['ieri', 'Problema #9 a fost declarată „ușoară” de un elev care apoi n-a mai fost văzut.'],
-  ['săptămâna trecută', 'Am introdus clasamentul. Acum îți poți măsura eșecul în raport cu ceilalți.'],
+const POSTS = [
+  { t: 'Problemele de clasa a IX-a au fost reorganizate pe capitole', a: 'Lucifer', u: 'lucifer', d: '8 dec',
+    b: 'Acum poți eșua în mod organizat: pe clase, categorii și subcategorii. Am adăugat și probleme noi. Le-am testat pe trei elevi. Doi încă nu au revenit.' },
+  { t: 'Concursul de Informatică Infernal, ediția a 666-a', a: 'Comisia Infernală', u: 'comisia', d: '30 nov',
+    b: 'Vă invităm să participați la concursul nostru anual. Durata: veșnicia. Subiectele: secrete. Premiile: nu există. Înscrierea: deja ai fost înscris, fără să întrebăm.' },
+  { t: 'Am scos testul 1 de la toate problemele', a: 'Prof. Belzebut', u: 'belzebut', d: '13 nov',
+    b: 'Doar glumeam. Sau nu. Verifică. Dacă exemplul din enunț trece și restul nu, problema nu e la noi.' },
 ];
 
 /* ---------------- router ---------------- */
 const routes = [
-  [/^\/?$/, pageHome, 'acasa'],
-  [/^\/probleme\/?$/, pageProblems, 'probleme'],
-  [/^\/problema\/(\d+)$/, pageProblem, 'probleme'],
-  [/^\/evaluari\/?$/, pageSubs, 'evaluari'],
-  [/^\/evaluare\/(\d+)$/, pageSub, 'evaluari'],
-  [/^\/clasament\/?$/, pageRanking, 'clasament'],
-  [/^\/despre\/?$/, pageAbout, 'despre'],
+  [/^\/?$/, pageHome],
+  [/^\/probleme-categorii\/(\d+)$/, pageClass],
+  [/^\/probleme\/?$/, pageList],
+  [/^\/probleme\/(\d+)(?:\/(enunt|evaluari|statistici|solutii))?$/, pageProblem],
+  [/^\/problema-zilei$/, pageDaily],
+  [/^\/evaluari\/?$/, pageSubs],
+  [/^\/detalii-evaluare\/(\d+)$/, pageSub],
+  [/^\/clasament\/?$/, pageRanking],
+  [/^\/profil\/([A-Za-z0-9_.\-]+)$/, pageProfile],
+  [/^\/despre\/?$/, pageAbout],
 ];
+let routeSeq = 0;
 async function route() {
-  const h = (location.hash || '#/').slice(1).split('?')[0];
-  for (const [re, fn, nav] of routes) {
-    const m = h.match(re);
-    if (m) {
-      document.querySelectorAll('nav.main a').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
-      app.innerHTML = '<div class="empty">Se încarcă... nu te grăbi, oricum n-ai unde.</div>';
-      try { await fn(...m.slice(1)); }
-      catch (e) { app.innerHTML = `<div class="panel"><h2>Ceva a ars.</h2><p class="muted">${esc(e.message)}</p><p class="small dim">Serverul rulează? Pornește <code>start.cmd</code>.</p></div>`; }
-      window.scrollTo(0, 0);
-      return;
+  const full = (location.hash || '#/').slice(1);
+  const [path, qs] = full.split('?');
+  const params = new URLSearchParams(qs || '');
+  const seq = ++routeSeq;
+  for (const [re, fn] of routes) {
+    const m = path.match(re);
+    if (!m) continue;
+    app.innerHTML = '<div class="container my-5 text-center text-body-secondary"><div class="spinner-border spinner-border-sm me-2"></div>Se încarcă... nu te grăbi, oricum n-ai unde.</div>';
+    try { await fn(...m.slice(1), params); }
+    catch (e) {
+      if (seq !== routeSeq) return;
+      app.innerHTML = `<div class="container my-5"><div class="alert alert-danger"><h4 class="alert-heading">Ceva a ars.</h4><p class="mb-1">${esc(e.message)}</p><small>Serverul rulează? Pornește <code>start.cmd</code>.</small></div></div>`;
     }
+    if (seq === routeSeq && !/^\/probleme\/\d+\/(evaluari|statistici|solutii)$/.test(path)) window.scrollTo(0, 0);
+    return;
   }
-  app.innerHTML = `<div class="panel" style="text-align:center;padding:60px">
-    <div style="font-size:4rem">🔥</div><h1>404</h1><p class="muted">Pagina asta a ars. Ca și restul planurilor tale.</p><a class="btn red" href="#/">Înapoi în iad</a></div>`;
+  setTitle('404');
+  app.innerHTML = `<div class="container my-5 text-center"><div style="font-size:5rem">🔥</div><h1 class="text-danger">404 - Pagina negăsită</h1>
+    <p class="text-body-secondary">Pagina asta a ars. Ca și restul planurilor tale.</p><a class="btn btn-primary" href="#/">Înapoi în iad</a></div>`;
 }
 window.addEventListener('hashchange', route);
-
-/* ---------------- pagini ---------------- */
-function dayIndex(n) { const d = new Date(); return (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % n; }
-
-async function pageHome() {
-  const [st, probs, subs] = await Promise.all([api('/statistici'), api('/probleme'), api('/evaluari')]);
-  const potd = probs[dayIndex(probs.length)];
-  app.innerHTML = `
-    <section class="hero">
-      <h1>Bine ai venit în <span>iad</span>.</h1>
-      <p>Platforma unde soluțiile tale vin să moară. ${st.probleme} probleme, un evaluator fără inimă și zero milă. Exact ca la olimpiadă, doar că aici recunoaștem.</p>
-      <div class="row"><a class="btn red" href="#/probleme">Vezi problemele</a>${user ? '' : '<button class="btn" id="hl">Autentificare</button>'}</div>
-    </section>
-    <div class="stats">
-      <div class="stat"><div class="v">${st.probleme}</div><div class="l">probleme</div><div class="s">toate imposibile</div></div>
-      <div class="stat"><div class="v">${st.evaluari}</div><div class="l">evaluări</div><div class="s">majoritatea regretate</div></div>
-      <div class="stat"><div class="v">${st.utilizatori}</div><div class="l">suflete înregistrate</div><div class="s">nicio rambursare</div></div>
-      <div class="stat"><div class="v">${st.corecte}</div><div class="l">soluții de 100</div><div class="s">toate sub investigație</div></div>
-    </div>
-    <div class="grid">
-      <div>
-        <div class="panel potd">
-          <div class="tag">🔥 Problema zilei</div>
-          <h2><a href="#/problema/${potd.id}" style="color:inherit">#${potd.id} ${esc(potd.titlu)}</a></h2>
-          <div class="row small muted">${diffBadge(potd.dificultate)} <span>${esc(potd.categorie)}</span> <span>· ${potd.evaluari} încercări, ${potd.corecte} reușite</span></div>
-          <p class="muted" style="margin-bottom:0">Statistic, nu o vei rezolva azi. Dar te rugăm, încearcă. Ne amuză.</p>
-        </div>
-        <div class="panel">
-          <div class="row"><h2 style="margin:0">Ultimele evaluări</h2><span class="spacer"></span><a href="#/evaluari" class="small">toate →</a></div>
-          ${subsTable(subs.slice(0, 7))}
-        </div>
-      </div>
-      <aside>
-        <div class="panel tight"><h3 style="margin-top:0">Sfatul zilei</h3><p class="small" style="margin:0">${pick(TIPS, dayIndex(9999))}</p></div>
-        <div class="panel tight"><h3 style="margin-top:0">Noutăți</h3><ul class="news small">${NEWS.map(([d, t]) => `<li><span class="d">${d}</span>${t}</li>`).join('')}</ul></div>
-        ${adBox()}
-      </aside>
-    </div>`;
-  const hl = document.getElementById('hl');
-  if (hl) hl.onclick = () => loginModal();
-  bindAd();
-  bindRows();
-}
-
-function adBox() {
-  return `<div class="panel tight ad" style="margin-top:18px">
-    <div class="small muted">OFERTĂ LIMITATĂ</div>
-    <div style="font-weight:800;margin:4px 0">Cumpără 100 de puncte</div>
-    <div class="price">6,66 lei</div>
-    <button class="btn small red" id="adbtn" style="margin-top:8px">Vreau!</button>
-    <div class="tiny">* plata se face în suflete. Nu se acceptă carduri, doar regrete.</div></div>`;
-}
-function bindAd() {
-  const b = document.getElementById('adbtn');
-  if (b) b.onclick = () => toast(pick(['Ha. Credeai că merge așa? Rezolvă problema.', 'Tranzacție refuzată: sufletul tău e deja gajat.', 'Am anunțat profesorul. Glumim. (Nu glumim.)']));
-}
-
-function subsTable(subs, opts = {}) {
-  if (!subs.length) return `<div class="empty">${opts.emptyMsg || 'Nicio evaluare încă. Liniștea dinaintea furtunii.'}</div>`;
-  return `<div class="table-wrap" style="margin-top:12px"><table>
-    <thead><tr><th class="num">#</th><th>Utilizator</th>${opts.noProblem ? '' : '<th>Problemă</th>'}<th>Data</th><th class="num">Punctaj</th></tr></thead>
-    <tbody>${subs.map(s => `<tr class="link${s.user === user ? ' me' : ''}" data-href="#/evaluare/${s.id}">
-      <td class="num dim">${s.id}</td><td>${esc(s.user)}</td>
-      ${opts.noProblem ? '' : `<td><a href="#/problema/${s.problema}">#${s.problema} ${esc(s.titlu)}</a></td>`}
-      <td class="muted small">${fmtDate(s.data)}</td><td class="num">${scoreBadge(s)}</td></tr>`).join('')}</tbody></table></div>`;
-}
-function bindRows() {
-  app.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', e => {
+function bindRows(root = app) {
+  root.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', e => {
     if (e.target.closest('a')) return;
     location.hash = tr.dataset.href;
   }));
 }
+function dayIndex(n) { const d = new Date(); return (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % n; }
 
-async function pageProblems() {
-  const probs = await api('/probleme');
+/* ---------------- acasă ---------------- */
+async function pageHome() {
+  setTitle('Probleme de informatică');
+  const [{ probs, cap }, subs, profile] = await Promise.all([base(), api('/evaluari'), me()]);
+  const potd = probs[dayIndex(probs.length)];
+  const byClass = c => probs.filter(p => p.clasa === c);
+  const latest = c => byClass(c).slice().sort((a, b) => b.id - a.id).slice(0, 5);
+
   app.innerHTML = `
-    <h1>Probleme</h1>
-    <p class="muted">Arhiva noastră completă. Toate cele ${probs.length}. Am fi pus mai multe, dar n-am vrut să te descurajăm. Mai mult.</p>
-    <div class="toolbar">
-      <input type="text" id="q" placeholder="Caută o problemă (n-o vei rezolva oricum)">
-      <select id="fd"><option value="">Orice dificultate</option>${Object.entries(DIFF).map(([k, [, l]]) => `<option value="${k}">${l}</option>`).join('')}</select>
-    </div>
-    <div class="table-wrap"><table>
-      <thead><tr><th class="num">ID</th><th>Denumire</th><th>Clasa</th><th>Dificultate</th><th>Categorie</th><th class="num">Evaluări</th><th class="num">Suflete salvate</th></tr></thead>
-      <tbody id="pb"></tbody></table></div>`;
-  const draw = () => {
-    const q = document.getElementById('q').value.trim().toLowerCase();
-    const fd = document.getElementById('fd').value;
-    const list = probs.filter(p => (!fd || p.dificultate === fd) && (!q || (p.titlu + ' ' + p.categorie + ' ' + p.id).toLowerCase().includes(q)));
-    document.getElementById('pb').innerHTML = list.length ? list.map(p => {
-      const rate = p.evaluari ? Math.round(100 * p.corecte / p.evaluari) + '%' : '—';
-      return `<tr class="link" data-href="#/problema/${p.id}"><td class="num dim">#${p.id}</td>
-        <td><a href="#/problema/${p.id}"><b>${esc(p.titlu)}</b></a>${p.fisier ? ` <span class="small dim">· fișiere</span>` : ''}</td>
-        <td>a ${p.clasa}-a</td><td>${diffBadge(p.dificultate)}</td><td class="muted">${esc(p.categorie)}</td>
-        <td class="num">${p.evaluari}</td><td class="num">${rate}</td></tr>`;
-    }).join('') : `<tr><td colspan="7" class="empty">Nicio problemă găsită. Prima ta victorie: ai reușit să nu găsești nimic.</td></tr>`;
-    bindRows();
-  };
-  document.getElementById('q').oninput = draw;
-  document.getElementById('fd').onchange = draw;
-  draw();
+    <section class="banner">
+      <div class="container"><div class="row align-items-center">
+        <div class="col-md-9">
+          <div class="banner-logo">www.<span class="r">ev1l</span>pb<span class="r">1</span>nf<span class="r">0</span>.ro</div>
+          <p class="banner-tag">Aici ai probleme! De informatică. Și de alt fel :)</p>
+        </div>
+        <div class="col-md-3 text-end d-none d-md-block"><span class="mascot">😈</span></div>
+      </div></div>
+    </section>
+    <div class="container my-4"><div class="row g-4">
+      <div class="col-lg-3">
+        ${user ? `<div class="card mb-4"><div class="card-header fw-semibold">Salut, ${esc(user)}</div><div class="card-body small">
+            <div class="d-flex align-items-center gap-2 mb-2">${avatar(user)} <a href="#/profil/${encodeURIComponent(user)}">profilul tău</a></div>
+            <div>Puncte: <b>${profile?.puncte ?? 0}</b></div><div>Probleme rezolvate: <b>${profile?.rezolvate ?? 0}</b></div>
+            <div>Evaluări: <b>${profile?.evaluari ?? 0}</b> <span class="text-body-secondary">(${(profile?.evaluari ?? 0) > 5 ? 'regretate' : 'deocamdată'})</span></div></div></div>`
+          : `<div class="card mb-4"><div class="card-header fw-semibold fs-5">Autentificare</div><div class="card-body">${loginForm('h')}</div>
+              <div class="card-footer small"><i class="bi bi-person-plus"></i> Creare cont nou: <span class="text-body-secondary">e același formular. Surpriză.</span></div></div>`}
+        <div class="card mb-4"><div class="card-header fw-semibold fs-5">Probleme</div><div class="list-group list-group-flush">
+          ${cap.clase.map(c => `<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#/probleme-categorii/${c.clasa}">
+            ${esc(c.titlu)} <span class="badge text-bg-secondary rounded-pill">${byClass(c.clasa).length}</span></a>`).join('')}
+          <a class="list-group-item list-group-item-action" href="#/probleme">Toate problemele</a>
+        </div></div>
+        <div class="card"><div class="card-header fw-semibold">Sfatul zilei</div><div class="card-body small">${pick(TIPS, dayIndex(9999))}</div></div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="ad-box mb-4"><div>
+          <div class="small text-uppercase">Spațiu publicitar vândut diavolului</div>
+          <div class="fw-bold mt-1">Cumpără 100 de puncte — <span class="price">6,66 lei</span></div>
+          <button class="btn btn-sm btn-primary mt-2" id="adbtn">Vreau!</button></div></div>
+        <div class="card mb-4 border-danger-subtle">
+          <div class="card-header fw-semibold"><i class="bi bi-fire text-danger"></i> Problema zilei</div>
+          <div class="card-body">
+            <h4 class="mb-2"><a href="#/probleme/${potd.id}" class="text-decoration-none">${esc(potd.titlu)}</a> <span class="pb-id">#${potd.id}</span></h4>
+            <p class="mb-2">${esc(summary(potd))}</p>
+            <div class="d-flex gap-2 flex-wrap">${diffBadge(potd.dificultate)} ${catBadge(potd)}</div>
+            <p class="small text-body-secondary mt-2 mb-0">Statistic, nu o vei rezolva azi. Dar te rugăm, încearcă. Ne amuză.</p>
+          </div></div>
+        ${POSTS.map(p => `<div class="card mb-4 post">
+          <div class="card-header"><i class="bi bi-chevron-down small text-body-secondary"></i> <a href="javascript:void 0" class="text-decoration-none">${esc(p.t)}</a></div>
+          <div class="meta px-3 py-1">Postat de ${avatar(p.a)} <a href="javascript:void 0" class="text-decoration-none">${esc(p.a)} (${p.u})</a> • <i class="bi bi-calendar-event"></i> ${p.d}</div>
+          <div class="card-body">${esc(p.b)}</div></div>`).join('')}
+      </div>
+
+      <div class="col-lg-3">
+        ${cap.clase.map(c => `<div class="card mb-4"><div class="card-header fw-semibold"><a href="#/probleme?clasa=${c.clasa}" class="text-decoration-none">Ultimele probleme, clasa a ${ROMAN[c.clasa]}-a</a></div>
+          <div class="list-group list-group-flush">${latest(c.clasa).map(p => `<a class="list-group-item list-group-item-action small" href="#/probleme/${p.id}">
+            <span class="pb-id me-1">#${p.id}</span> ${esc(p.titlu)}</a>`).join('') || '<div class="list-group-item small text-body-secondary fst-italic">Nimic încă. Amenințarea rămâne valabilă.</div>'}</div></div>`).join('')}
+        <div class="card"><div class="card-header fw-semibold"><a href="#/evaluari" class="text-decoration-none">Ultimele evaluări</a></div>
+          <ul class="list-group list-group-flush">${subs.slice(0, 6).map(s => `<a class="list-group-item list-group-item-action small d-flex align-items-center gap-2" href="#/detalii-evaluare/${s.id}">
+            ${scoreBadge(s)} <span class="text-truncate">${esc(s.user)} → ${esc(s.titlu)}</span></a>`).join('') || '<li class="list-group-item small text-body-secondary fst-italic">Liniștea dinaintea furtunii.</li>'}</ul></div>
+      </div>
+    </div></div>`;
+  if (!user) bindLoginForm(app, 'h');
+  document.getElementById('adbtn').onclick = () => toast(pick(['Ha. Credeai că merge așa? Rezolvă problema.', 'Tranzacție refuzată: sufletul tău e deja gajat.', 'Am anunțat profesorul. Glumim. (Nu glumim.)']));
 }
 
+/* ---------------- categorii pe clase ---------------- */
+async function pageClass(clasa) {
+  const { probs, cap } = await base();
+  const cls = cap.clase.find(c => String(c.clasa) === clasa);
+  if (!cls) throw new Error('Clasa asta nu există. Încă.');
+  setTitle('Categorii probleme');
+  const count = id => probs.filter(p => p.capitol === id).length;
+  app.innerHTML = `<div class="container my-4">
+    <h1 class="text-primary mb-1">${esc(cls.titlu)}</h1>
+    <p class="text-body-secondary mb-4">${esc(cls.motto)}</p>
+    <div class="row g-4 align-items-start">
+      ${cls.grupe.map(g => {
+        const total = g.capitole.reduce((s, c) => s + count(c.id), 0);
+        return `<div class="col-lg-6"><div class="card shadow-sm">
+          <div class="card-header bg-primary text-white d-flex align-items-center gap-2 py-2">
+            <h5 class="m-0 flex-grow-1">${esc(g.titlu)}</h5>
+            <a class="btn btn-light btn-sm" href="#/probleme?grupa=${g.id}">Vezi probleme</a>
+          </div>
+          <div class="card-body p-2"><ul class="list-group">
+            ${g.capitole.map(c => { const n = count(c.id); return `<li class="list-group-item chapter-item">
+              <span class="name">${esc(c.titlu)}</span>
+              <a class="badge text-bg-secondary text-decoration-none" href="#/probleme?capitol=${c.id}">${n} ${n === 1 ? 'problemă' : 'probleme'}</a>
+              ${n ? '' : '<span class="small text-body-secondary fst-italic">în curând (amenințare)</span>'}</li>`; }).join('')}
+          </ul></div>
+          <div class="card-footer text-end small">${total} ${total === 1 ? 'problemă' : 'probleme'}</div>
+        </div></div>`;
+      }).join('')}
+    </div></div>`;
+}
+
+/* ---------------- lista de probleme ---------------- */
+async function pageList(params) {
+  const [{ probs, cap }, profile] = await Promise.all([base(), me()]);
+  setTitle('Probleme');
+  const f = { clasa: params.get('clasa') || '', grupa: params.get('grupa') || '', capitol: params.get('capitol') || '', dif: params.get('dif') || '', q: params.get('q') || '' };
+  // completează filtrele superioare din cele inferioare
+  const allGroups = cap.clase.flatMap(c => c.grupe.map(g => ({ ...g, clasa: c.clasa })));
+  if (f.capitol) { const g = allGroups.find(g => g.capitole.some(c => c.id === f.capitol)); if (g) { f.grupa = g.id; f.clasa = String(g.clasa); } }
+  if (f.grupa && !f.clasa) { const g = allGroups.find(g => g.id === f.grupa); if (g) f.clasa = String(g.clasa); }
+  const page = Math.max(1, parseInt(params.get('pag') || '1', 10));
+  const q = f.q.toLowerCase();
+  const list = probs.filter(p => (!f.clasa || String(p.clasa) === f.clasa) && (!f.grupa || p.grupa === f.grupa) && (!f.capitol || p.capitol === f.capitol)
+    && (!f.dif || p.dificultate === f.dif) && (!q || (p.titlu + ' ' + p.id + ' ' + plain(p.cerinta)).toLowerCase().includes(q)));
+  const PER = 10, pages = Math.max(1, Math.ceil(list.length / PER));
+  const shown = list.slice((page - 1) * PER, page * PER);
+  const scores = profile?.scoruri || {};
+  const qsWith = extra => { const u = new URLSearchParams(); for (const [k, v] of Object.entries({ ...f, ...extra })) if (v) u.set(k, v); return u.toString(); };
+  const pager = pages > 1 ? `<div class="bg-body-tertiary rounded p-1 mb-3"><ul class="pagination pagination-sm m-0">${Array.from({ length: pages }, (_, i) =>
+    `<li class="page-item ${i + 1 === page ? 'active' : ''}"><a class="page-link" href="#/probleme?${qsWith({ pag: i + 1 })}">${i + 1}</a></li>`).join('')}</ul></div>` : '';
+
+  const groupsFor = f.clasa ? allGroups.filter(g => String(g.clasa) === f.clasa) : allGroups;
+  const chaptersFor = f.grupa ? (allGroups.find(g => g.id === f.grupa)?.capitole || []) : [];
+
+  app.innerHTML = `<div class="container my-4">
+    <h1 class="text-primary mb-4">Lista de probleme <span class="badge rounded-pill bg-primary align-middle fs-5">${list.length}</span></h1>
+    <div class="row g-4">
+      <div class="col-lg-3"><form class="bg-body-tertiary rounded p-3" id="ff">
+        <h5>Filtrare</h5>
+        <label class="form-label small mb-1">Clasa</label>
+        <select class="form-select form-select-sm mb-2" name="clasa"><option value="">Toate clasele</option>
+          ${cap.clase.map(c => `<option value="${c.clasa}" ${String(c.clasa) === f.clasa ? 'selected' : ''}>${esc(c.titlu)}</option>`).join('')}</select>
+        <label class="form-label small mb-1">Categorie</label>
+        <select class="form-select form-select-sm mb-2" name="grupa"><option value="">Toate categoriile</option>
+          ${groupsFor.map(g => `<option value="${g.id}" ${g.id === f.grupa ? 'selected' : ''}>${esc(g.titlu)}</option>`).join('')}</select>
+        <label class="form-label small mb-1">Subcategorie</label>
+        <select class="form-select form-select-sm mb-2" name="capitol" ${f.grupa ? '' : 'disabled'}><option value="">${f.grupa ? 'Toate subcategoriile' : 'alege întâi o categorie'}</option>
+          ${chaptersFor.map(c => `<option value="${c.id}" ${c.id === f.capitol ? 'selected' : ''}>${esc(c.titlu)}</option>`).join('')}</select>
+        <label class="form-label small mb-1">Dificultate</label>
+        <select class="form-select form-select-sm mb-2" name="dif"><option value="">Orice dificultate</option>
+          ${Object.keys(DIFF).map(d => `<option ${d === f.dif ? 'selected' : ''}>${d}</option>`).join('')}</select>
+        <label class="form-label small mb-1">Caută</label>
+        <input class="form-control form-control-sm mb-3" name="q" value="${esc(f.q)}" placeholder="nume, id, text...">
+        <div class="d-flex gap-2 align-items-center"><a href="#/probleme" class="small me-auto">Resetează</a>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-funnel-fill"></i> Filtrare</button></div>
+      </form></div>
+      <div class="col-lg-9">
+        ${pager}
+        ${shown.map(p => `<div class="card pb-card mb-3 shadow-sm">
+          <div class="card-header d-flex align-items-center"><a class="fs-5" href="#/probleme/${p.id}">${esc(p.titlu)}</a><span class="ms-auto pb-id">#${p.id}</span></div>
+          <div class="card-body pb-2">
+            <p>${esc(summary(p))}</p>
+            <div class="pb-tags p-2 rounded">
+              <span class="badge text-bg-secondary">${p.fisier ? '<i class="bi bi-file-earmark-text"></i> Fișiere' : '<i class="bi bi-arrow-left-right"></i> Consola'}</span>
+              <span class="badge bg-body text-body border">${avatar(p.autor)} ${esc(p.autor)}</span>
+              ${diffBadge(p.dificultate)} ${catBadge(p)}
+            </div>
+          </div>
+          <div class="card-footer d-flex align-items-center gap-2 small text-body-secondary">
+            ${bestBadge(scores[p.id])} <span>${p.evaluari} evaluări · ${p.corecte} de 100</span>
+            <a class="btn btn-primary ms-auto" href="#/probleme/${p.id}">Rezolvă</a></div>
+        </div>`).join('') || '<div class="alert alert-secondary">Nicio problemă găsită. Prima ta victorie: ai reușit să nu găsești nimic.</div>'}
+        ${pager}
+      </div>
+    </div></div>`;
+
+  const form = document.getElementById('ff');
+  const go = () => { const d = new FormData(form); const u = new URLSearchParams(); for (const [k, v] of d) if (v) u.set(k, v); location.hash = '#/probleme?' + u.toString(); };
+  form.onsubmit = e => { e.preventDefault(); go(); };
+  form.clasa.onchange = () => { form.grupa.value = ''; form.capitol.value = ''; go(); };
+  form.grupa.onchange = () => { form.capitol.value = ''; go(); };
+  form.capitol.onchange = go;
+  form.dif.onchange = go;
+}
+
+/* ---------------- problema ---------------- */
 const TEMPLATE = `#include <iostream>
 using namespace std;
 
@@ -315,94 +463,107 @@ int main()
     return 0;
 }
 `;
+const NOTES = [
+  'Datele de intrare au fost reformatate pentru a-ți face viața mai grea. Unele soluții pot necesita lacrimi.',
+  'Testele acestei probleme au fost verificate de trei ori. De fiecare dată au ieșit mai rele.',
+  'Această problemă a fost marcată drept „ușoară” de cineva care nu a încercat-o.',
+  'Atenție: enunțul conține exact o capcană. Sau mai multe. Nu spunem.',
+];
+const LOCKED = {
+  solutii: 'Soluțiile se deblochează după ce obții 100 de puncte. Adică niciodată.',
+};
 
-async function pageProblem(id) {
-  const data = await api('/probleme/' + id);
+async function pageProblem(id, tab, params) {
+  tab = tab || 'enunt';
+  const [data, profile] = await Promise.all([api('/probleme/' + id), me()]);
   const p = data.problema;
   const fis = p.fisier;
+  const my = profile?.scoruri?.[p.id];
+  setTitle('Problema ' + p.titlu);
+  const tabs = [['enunt', 'Enunț'], ['evaluari', 'Evaluări'], ['statistici', 'Statistici'], ['solutii', 'Soluții']];
+
+  app.innerHTML = `<div class="container my-3">
+    <div class="table-responsive"><table class="table table-bordered table-sm pb-info mb-3 align-middle">
+      <thead><tr><th>Postată de</th><th>Intrare/ieșire</th><th>Limită timp</th><th>Limită memorie</th><th>Sursa problemei</th><th>Autor</th><th>Dificultate</th><th>Scorul tău</th></tr></thead>
+      <tbody><tr><td>${avatar(p.autor)} <a href="javascript:void 0" class="text-decoration-none">${esc(p.autor)}</a></td><td>${ioText(p)}</td>
+        <td>${p.timp} secunde</td><td>${esc(p.memorie)} <span class="text-body-secondary small">(nu verificăm)</span></td><td>evil pbinfo</td><td>-</td>
+        <td>${diffBadge(p.dificultate)}</td><td>${my === undefined ? '<span class="text-body-secondary">N/A</span>' : bestBadge(my)}</td></tr></tbody>
+    </table></div>
+    <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+      <span class="badge bg-primary pb-bigid">#${p.id}</span><h1 class="text-primary pb-title m-0">${esc(p.titlu)}</h1></div>
+    <div class="card mb-3"><div class="card-body py-2">
+      <nav><ol class="breadcrumb small mb-1">
+        <li class="breadcrumb-item"><a href="#/probleme-categorii/${p.clasa}">Clasa a ${p.clasa}-a</a></li>
+        <li class="breadcrumb-item"><a href="#/probleme?grupa=${p.grupa}">${esc(p.grupaTitlu)}</a></li>
+        <li class="breadcrumb-item"><a href="#/probleme?capitol=${p.capitol}">${esc(p.capitolTitlu)}</a></li>
+        <li class="breadcrumb-item active">${esc(p.titlu)}</li></ol></nav>
+      <div class="small text-body-secondary">Etichete: ${(p.etichete || []).length ? p.etichete.map(e => `<span class="badge text-bg-light border">${esc(e)}</span>`).join(' ') : 'nicio etichetă (și nicio speranță)'}</div>
+    </div></div>
+    <div class="alert alert-warning text-center small py-2">${pick(NOTES, p.id)}</div>
+    <ul class="nav nav-tabs">${tabs.map(([k, l]) => `<li class="nav-item"><a class="nav-link ${k === tab ? 'active' : ''}" href="#/probleme/${p.id}${k === 'enunt' ? '' : '/' + k}">${l}</a></li>`).join('')}</ul>
+    <div class="tab-body mb-4" id="tabbody"></div>
+  </div>`;
+  const body = document.getElementById('tabbody');
+
+  if (tab === 'enunt') renderStatement(body, p, data);
+  else if (tab === 'evaluari') await renderProblemSubs(body, p, params);
+  else if (tab === 'statistici') await renderProblemStats(body, p, data);
+  else if (tab === 'solutii') {
+    body.innerHTML = my === 100
+      ? `<div class="text-center py-4"><div class="fs-1">🔓</div><h4>Felicitări, ai 100.</h4><p class="text-body-secondary">Soluția oficială este... a ta. Nu avem alta. (Avem, dar e încuiată în subsol, lângă testele bune.)</p></div>`
+      : `<div class="text-center py-4"><div class="fs-1">🔒</div><h4>Soluții indisponibile</h4><p class="text-body-secondary">${LOCKED.solutii}</p></div>`;
+  }
+}
+
+function renderStatement(body, p, data) {
+  const fis = p.fisier;
   const draftKey = 'evilpb_draft_' + p.id;
-  const rate = data.evaluari ? Math.round(100 * data.corecte / data.evaluari) + '%' : '—';
-  app.innerHTML = `
-    <div class="grid">
-      <div>
-        <div class="panel">
-          <div class="ptitle"><span class="id">#${p.id}</span><h1>${esc(p.titlu)}</h1>${diffBadge(p.dificultate)}</div>
-          <p class="small dim" style="margin:4px 0 16px">${esc(p.categorie)} · clasa a ${p.clasa}-a · autor: ${esc(p.autor)}</p>
-          <div class="story">${p.poveste}</div>
-          <div class="statement">
-            <h3>Cerința</h3><p>${p.cerinta}</p>
-            <h3>Date de intrare</h3><p>${p.intrare}</p>
-            <h3>Date de ieșire</h3><p>${p.iesire}</p>
-            <h3>Restricții și precizări</h3><ul>${p.restrictii.map(r => `<li>${r}</li>`).join('')}</ul>
-            ${p.exemple.map((ex, i) => `
-              <h3>Exemplu${p.exemple.length > 1 ? ' ' + (i + 1) : ''}</h3>
-              <div class="example">
-                <div><div class="lbl"><span>${fis ? esc(fis) + '.in' : 'Intrare'}</span><span class="copy" data-copy="${esc(ex.in)}">copiază</span></div><pre>${esc(ex.in)}</pre></div>
-                <div><div class="lbl"><span>${fis ? esc(fis) + '.out' : 'Ieșire'}</span><span class="copy" data-copy="${esc(ex.out)}">copiază</span></div><pre>${esc(ex.out)}</pre></div>
-              </div>
-              ${ex.expl ? `<div class="expl"><b>Explicație:</b> ${ex.expl}</div>` : ''}`).join('')}
-          </div>
-        </div>
+  body.innerHTML = `<div class="pb-statement">
+      <div class="pb-story mb-3">${p.poveste}</div>
+      <h2 class="pb-h">Cerința</h2><p>${p.cerinta}</p>
+      <h2 class="pb-h">Date de intrare</h2><p>${p.intrare}</p>
+      <h2 class="pb-h">Date de ieșire</h2><p>${p.iesire}</p>
+      <h2 class="pb-h">Restricții și precizări</h2><ul>${p.restrictii.map(r => `<li>${r}</li>`).join('')}</ul>
+      ${p.exemple.map((ex, i) => `
+        <h2 class="pb-h">Exemplu${p.exemple.length > 1 ? ' ' + (i + 1) : ''}:</h2>
+        <div class="d-flex justify-content-between align-items-end"><b>${fis ? esc(fis) + '.in' : 'Intrare'}</b><span class="copy small text-body-secondary" data-copy="${esc(ex.in)}"><i class="bi bi-clipboard"></i> copiază</span></div>
+        <pre class="pb-pre mb-3">${esc(ex.in)}</pre>
+        <div class="d-flex justify-content-between align-items-end"><b>${fis ? esc(fis) + '.out' : 'Ieșire'}</b><span class="copy small text-body-secondary" data-copy="${esc(ex.out)}"><i class="bi bi-clipboard"></i> copiază</span></div>
+        <pre class="pb-pre mb-2">${esc(ex.out)}</pre>
+        ${ex.expl ? `<p class="mb-0"><b>Explicație</b></p><p>${ex.expl}</p>` : ''}`).join('')}
+    </div>
 
-        <div class="panel" id="submit">
-          <h2>Trimite soluția</h2>
-          ${user ? '' : `<p class="muted">Trebuie să te autentifici ca să suferi oficial. <a href="javascript:void 0" id="sl">Autentificare</a></p>`}
-          <div class="row">
-            <select id="lang">
-              <option value="cpp" selected>C++17 (g++ -O2)</option>
-              <option disabled>C (prea primitiv chiar și pentru noi)</option>
-              <option disabled>Pascal (a murit, lasă-l în pace)</option>
-              <option disabled>Python (prea lent pentru iad)</option>
-              <option disabled>Java (încă se încarcă JVM-ul)</option>
-            </select>
-            <span class="spacer"></span>
-            <span class="small dim">${fis ? `I/O: <code>${esc(fis)}.in</code> / <code>${esc(fis)}.out</code>` : 'I/O: tastatură / ecran'}</span>
-          </div>
-          <div class="editor-wrap"><div class="gutter" id="gut">1</div><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
-          <div class="submit-row">
-            <label class="check small"><input type="checkbox" id="agree"> Îmi asum consecințele</label>
-            <span class="spacer"></span>
-            <span class="small dim">Ctrl+Enter trimite</span>
-            <button class="btn red dodge" id="send" disabled>Trimite (pe propria răspundere)</button>
-          </div>
+    <div class="card mt-4" id="submit">
+      <div class="card-header fw-semibold"><i class="bi bi-upload"></i> Rezolvă problema</div>
+      <div class="card-body">
+        ${user ? '' : `<div class="alert alert-info py-2 small">Trebuie să te <a href="javascript:void 0" id="sl">autentifici</a> ca să suferi oficial.</div>`}
+        <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
+          <select class="form-select form-select-sm w-auto" id="lang">
+            <option value="cpp" selected>C++17 (g++ -O2)</option>
+            <option disabled>C (prea primitiv chiar și pentru noi)</option>
+            <option disabled>Pascal (a murit, lasă-l în pace)</option>
+            <option disabled>Python (prea lent pentru iad)</option>
+            <option disabled>Java (încă se încarcă JVM-ul)</option>
+          </select>
+          <span class="ms-auto small text-body-secondary">${fis ? `Fișiere: <code>${esc(fis)}.in</code> / <code>${esc(fis)}.out</code>` : 'Citire de la tastatură, afișare pe ecran'}</span>
         </div>
-
-        <div class="panel">
-          <h2>Evaluările mele la această problemă</h2>
-          <div id="mysubs">${user ? '<div class="empty">Se încarcă...</div>' : '<div class="empty">Autentifică-te ca să-ți vezi eșecurile.</div>'}</div>
+        <div class="editor-wrap mb-3"><div class="gutter" id="gut">1</div><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <div class="form-check m-0"><input class="form-check-input" type="checkbox" id="agree"><label class="form-check-label small" for="agree">Îmi asum consecințele</label></div>
+          <span class="ms-auto small text-body-secondary">Ctrl+Enter trimite</span>
+          <button class="btn btn-primary" id="send" disabled><i class="bi bi-send"></i> Trimite (pe propria răspundere)</button>
         </div>
       </div>
-
-      <aside>
-        <div class="panel tight">
-          <dl class="info">
-            <dt>Limită de timp</dt><dd>${p.timp} secundă</dd>
-            <dt>Limită de memorie</dt><dd>${esc(p.memorie)} <span class="dim small">(nu verificăm, oricum o pierzi)</span></dd>
-            <dt>Intrare</dt><dd>${fis ? esc(fis) + '.in' : 'tastatură'}</dd>
-            <dt>Ieșire</dt><dd>${fis ? esc(fis) + '.out' : 'ecran'}</dd>
-            <dt>Teste</dt><dd>${data.teste} <span class="dim small">(ascunse, evident)</span></dd>
-            <dt>Evaluări</dt><dd>${data.evaluari}</dd>
-            <dt>Suflete salvate</dt><dd>${rate}</dd>
-          </dl>
-        </div>
-        <div class="panel tight"><h3 style="margin-top:0">Indicație</h3><p class="small muted" id="hint" style="margin:0;cursor:pointer">Apasă aici pentru o indicație.</p></div>
-        ${adBox()}
-      </aside>
     </div>`;
 
-  // copiere exemple
-  app.querySelectorAll('.copy').forEach(el => el.onclick = async () => {
+  body.querySelectorAll('.copy').forEach(el => el.onclick = async () => {
     try { await navigator.clipboard.writeText(el.dataset.copy); toast('Copiat. Măcar copiatul îți iese.'); } catch { toast('Nu am putut copia. Nici asta.'); }
   });
-  const sl = document.getElementById('sl'); if (sl) sl.onclick = () => loginModal();
-  document.getElementById('hint').onclick = e => {
-    e.target.textContent = pick(['Indicație: rezolvă problema.', 'Indicație: citește enunțul. Din nou.', 'Indicație: răspunsul e 42. La altă problemă.', 'Indicație: nu.', 'Indicație: profesorul tău știe. Întreabă-l. Te provocăm.']);
-  };
-  bindAd();
+  const sl = body.querySelector('#sl'); if (sl) sl.onclick = () => loginModal(() => route());
 
-  // editor
-  const ta = document.getElementById('code');
-  const gut = document.getElementById('gut');
+  const ta = body.querySelector('#code');
+  const gut = body.querySelector('#gut');
+  const sendBtn = body.querySelector('#send');
   ta.value = localStorage.getItem(draftKey) || TEMPLATE;
   const sync = () => {
     const n = ta.value.split('\n').length;
@@ -415,14 +576,12 @@ async function pageProblem(id) {
   ta.addEventListener('keydown', e => {
     if (e.key === 'Tab') {
       e.preventDefault();
-      const s = ta.selectionStart, en = ta.selectionEnd;
-      ta.setRangeText('    ', s, en, 'end');
+      ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end');
       ta.dispatchEvent(new Event('input'));
     } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       if (!sendBtn.disabled) sendBtn.click();
     } else if (e.key === 'Enter') {
-      // păstrează indentarea
       e.preventDefault();
       const s = ta.selectionStart;
       const line = ta.value.slice(ta.value.lastIndexOf('\n', s - 1) + 1, s);
@@ -433,9 +592,7 @@ async function pageProblem(id) {
     }
   });
 
-  // butonul care fuge (o singură dată)
-  const sendBtn = document.getElementById('send');
-  const agree = document.getElementById('agree');
+  const agree = body.querySelector('#agree');
   agree.checked = localStorage.getItem('evilpb_agree') === '1';
   sendBtn.disabled = !agree.checked;
   agree.onchange = () => {
@@ -449,149 +606,242 @@ async function pageProblem(id) {
     dodged = true;
     sessionStorage.setItem('evilpb_dodged', '1');
     sendBtn.style.transform = 'translateX(-180px)';
-    sendBtn.textContent = 'Ești sigur? 😏';
-    setTimeout(() => { sendBtn.style.transform = ''; sendBtn.textContent = 'Bine, bine. Trimite.'; }, 1100);
+    sendBtn.innerHTML = 'Ești sigur? 😏';
+    setTimeout(() => { sendBtn.style.transform = ''; sendBtn.innerHTML = '<i class="bi bi-send"></i> Bine, bine. Trimite.'; }, 1100);
   });
-
   sendBtn.onclick = async () => {
     if (!user) { loginModal(() => sendBtn.click()); return; }
     const src = ta.value;
     if (!src.trim()) { toast('Sursa e goală. Ca și speranța.'); return; }
-    if (src === TEMPLATE) { toast('Ai trimis șablonul. Curajos. Prost, dar curajos.'); }
+    if (src === TEMPLATE) toast('Ai trimis șablonul. Curajos. Prost, dar curajos.');
     const stop = judgingOverlay();
     try {
       const res = await api('/evaluari', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user, problema: p.id, sursa: src }) });
+      invalidate();
       stop();
-      location.hash = '#/evaluare/' + res.id;
+      location.hash = '#/detalii-evaluare/' + res.id;
     } catch (e) {
       stop();
-      toast('Eroare: ' + e.message, 5000);
+      toast('Eroare: ' + e.message, 6000);
     }
   };
+}
 
-  if (user) {
-    const mine = await api(`/evaluari?user=${encodeURIComponent(user)}&problema=${p.id}`);
-    const box = document.getElementById('mysubs');
-    if (box) { box.innerHTML = subsTable(mine, { noProblem: true, emptyMsg: 'Încă nicio încercare. Încă ești nevinovat.' }); bindRows(); }
-  }
+async function renderProblemSubs(body, p, params) {
+  const all = params?.get('toate') === '1' || !user;
+  const subs = await api(`/evaluari?problema=${p.id}` + (all ? '' : `&user=${encodeURIComponent(user)}`));
+  body.innerHTML = `<div class="d-flex align-items-center mb-3 gap-2 flex-wrap">
+      <h5 class="m-0 me-auto">${all ? 'Toate evaluările' : 'Evaluările mele'} la problema #${p.id}</h5>
+      ${user ? `<div class="btn-group btn-group-sm">
+        <a class="btn btn-outline-primary ${all ? '' : 'active'}" href="#/probleme/${p.id}/evaluari">Ale mele</a>
+        <a class="btn btn-outline-primary ${all ? 'active' : ''}" href="#/probleme/${p.id}/evaluari?toate=1">Toate</a></div>` : ''}
+    </div>${subsTable(subs, { noProblem: true, empty: all ? 'Nimeni n-a avut curaj încă.' : 'Încă nicio încercare. Încă ești nevinovat.' })}`;
+  bindRows(body);
+}
+
+async function renderProblemStats(body, p, data) {
+  const subs = await api(`/evaluari?problema=${p.id}`);
+  const users = new Set(subs.map(s => s.user));
+  const solvers = new Set(subs.filter(s => s.scor === 100).map(s => s.user));
+  const buckets = [['CE', s => !s.compilat, 'bg-secondary'], ['0', s => s.compilat && s.scor === 0, 'bg-danger'],
+    ['1–49', s => s.compilat && s.scor > 0 && s.scor < 50, 'bg-warning'], ['50–99', s => s.compilat && s.scor >= 50 && s.scor < 100, 'bg-info'], ['100', s => s.scor === 100, 'bg-success']];
+  const n = subs.length || 1;
+  body.innerHTML = `<div class="row g-4">
+    <div class="col-md-5"><table class="table table-sm">
+      <tr><th>Evaluări</th><td class="text-end">${data.evaluari}</td></tr>
+      <tr><th>Utilizatori care au încercat</th><td class="text-end">${users.size}</td></tr>
+      <tr><th>Utilizatori care au rezolvat</th><td class="text-end">${solvers.size}</td></tr>
+      <tr><th>Rata de supraviețuire</th><td class="text-end">${data.evaluari ? Math.round(100 * data.corecte / data.evaluari) + '%' : '—'}</td></tr>
+      <tr><th>Teste</th><td class="text-end">${data.teste}</td></tr>
+    </table>
+    <p class="small text-body-secondary">${solvers.size ? 'Cei care au rezolvat-o: ' + [...solvers].map(u => `<a href="#/profil/${encodeURIComponent(u)}">${esc(u)}</a>`).join(', ') + '. Sunt sub investigație.' : 'Nimeni n-a rezolvat-o încă. Poate tu. (Nu.)'}</p></div>
+    <div class="col-md-7"><h6>Distribuția scorurilor <span class="small text-body-secondary">(ultimele ${subs.length})</span></h6>
+      ${buckets.map(([l, fn, c]) => { const k = subs.filter(fn).length; return `<div class="d-flex align-items-center gap-2 mb-2"><span class="small" style="width:52px">${l}</span>
+        <div class="progress flex-grow-1" style="height:18px"><div class="progress-bar ${c}" style="width:${Math.round(100 * k / n)}%">${k || ''}</div></div></div>`; }).join('')}
+    </div></div>`;
 }
 
 function judgingOverlay() {
   const msgs = ['Compilăm... cu dispreț.', 'Rulăm testul 7 de trei ori ca să fim siguri că e greșit.', 'Consultăm comisia infernală.',
     'Citim codul tău. Ne doare.', 'Căutăm un motiv să-ți dăm 0.', 'Comparăm cu soluția oficială. Și cu demnitatea ta.',
     'Încălzim procesorul la 666°C.', 'Verificăm dacă ai copiat. Desigur că ai copiat.'];
-  const ov = document.createElement('div');
-  ov.className = 'overlay';
-  let q = 666;
-  ov.innerHTML = `<div class="modal judging">
-    <svg class="pentagram" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e0283c" stroke-width="3"/>
-      <polygon points="50,6 76,86 8,36 92,36 24,86" fill="none" stroke="#e0283c" stroke-width="3" stroke-linejoin="round"/></svg>
-    <h2>Evaluare în curs</h2>
-    <div class="queue">Ești al <span id="qn">666</span>-lea la coadă</div>
-    <p class="msg" id="jm">${msgs[0]}</p></div>`;
-  document.body.appendChild(ov);
-  let i = 0;
-  const t1 = setInterval(() => { i = (i + 1) % msgs.length; const m = ov.querySelector('#jm'); if (m) m.textContent = msgs[i]; }, 1400);
-  const t2 = setInterval(() => { q = Math.max(1, q - Math.floor(Math.random() * 140)); const n = ov.querySelector('#qn'); if (n) n.textContent = q; }, 300);
-  return () => { clearInterval(t1); clearInterval(t2); ov.remove(); };
+  const m = modal(`<div class="modal-body text-center py-4">
+      <svg class="pentagram mb-3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#dc2f45" stroke-width="3"/>
+        <polygon points="50,6 76,86 8,36 92,36 24,86" fill="none" stroke="#dc2f45" stroke-width="3" stroke-linejoin="round"/></svg>
+      <h5>Evaluare în curs</h5>
+      <div class="fw-bold text-danger">Ești al <span id="qn">666</span>-lea la coadă</div>
+      <p class="fst-italic text-body-secondary mt-2 mb-0" id="jm">${msgs[0]}</p></div>`, { static: true });
+  let i = 0, q = 666;
+  const t1 = setInterval(() => { i = (i + 1) % msgs.length; const e = m.el.querySelector('#jm'); if (e) e.textContent = msgs[i]; }, 1400);
+  const t2 = setInterval(() => { q = Math.max(1, q - Math.floor(Math.random() * 140)); const e = m.el.querySelector('#qn'); if (e) e.textContent = q; }, 300);
+  return () => { clearInterval(t1); clearInterval(t2); m.close(); };
+}
+
+async function pageDaily() {
+  const { probs } = await base();
+  location.replace('#/probleme/' + probs[dayIndex(probs.length)].id);
+}
+
+/* ---------------- evaluări ---------------- */
+function subsTable(subs, opts = {}) {
+  if (!subs.length) return `<div class="alert alert-secondary mb-0">${opts.empty || 'Nicio evaluare încă. Liniștea dinaintea furtunii.'}</div>`;
+  return `<div class="table-responsive"><table class="table table-hover table-sm align-middle mb-0">
+    <thead><tr><th>ID</th><th>Utilizator</th>${opts.noProblem ? '' : '<th>Problemă</th>'}<th>Data</th><th class="text-end">Scor</th></tr></thead>
+    <tbody>${subs.map(s => `<tr class="link${s.user === user ? ' me' : ''}" data-href="#/detalii-evaluare/${s.id}">
+      <td><a href="#/detalii-evaluare/${s.id}">#${s.id}</a></td><td>${avatar(s.user)} <a href="#/profil/${encodeURIComponent(s.user)}">${esc(s.user)}</a></td>
+      ${opts.noProblem ? '' : `<td><a href="#/probleme/${s.problema}">#${s.problema} ${esc(s.titlu)}</a></td>`}
+      <td class="small text-body-secondary">${fmtDate(s.data)}</td><td class="text-end">${scoreBadge(s)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+async function pageSubs(params) {
+  setTitle('Evaluări');
+  const fu = params.get('user') || '', fp = params.get('problema') || '';
+  const qs = new URLSearchParams(); if (fu) qs.set('user', fu); if (fp) qs.set('problema', fp);
+  const subs = await api('/evaluari' + (qs.toString() ? '?' + qs : ''));
+  app.innerHTML = `<div class="container my-4">
+    <h1 class="text-primary">Evaluări</h1>
+    <p class="text-body-secondary">Ultimele 100 de evaluări. Un cimitir de soluții, actualizat în timp real.</p>
+    <form class="row g-2 align-items-end mb-3" id="sf">
+      <div class="col-auto"><label class="form-label small mb-1">Utilizator</label><input class="form-control form-control-sm" name="user" value="${esc(fu)}"></div>
+      <div class="col-auto"><label class="form-label small mb-1">Problemă (ID)</label><input class="form-control form-control-sm" name="problema" value="${esc(fp)}" style="width:110px"></div>
+      <div class="col-auto"><button class="btn btn-primary btn-sm"><i class="bi bi-funnel-fill"></i> Filtrare</button></div>
+      ${user ? `<div class="col-auto"><a class="btn btn-outline-secondary btn-sm" href="#/evaluari?user=${encodeURIComponent(user)}">Doar ale mele (curaj)</a></div>` : ''}
+      ${fu || fp ? '<div class="col-auto"><a class="small" href="#/evaluari">Resetează</a></div>' : ''}
+    </form>
+    <div class="card"><div class="card-body p-0">${subsTable(subs)}</div></div></div>`;
+  document.getElementById('sf').onsubmit = e => {
+    e.preventDefault();
+    const d = new FormData(e.target); const u = new URLSearchParams();
+    for (const [k, v] of d) if (String(v).trim()) u.set(k, String(v).trim());
+    location.hash = '#/evaluari' + (u.toString() ? '?' + u : '');
+  };
+  bindRows();
 }
 
 async function pageSub(id) {
   const s = await api('/evaluari/' + id);
+  const pdata = await api('/probleme/' + s.problema).catch(() => null);
+  const p = pdata?.problema;
+  setTitle('Detalii evaluare #' + s.id);
   const teste = s.teste || [];
-  const passed = teste.filter(t => t.verdict === 'OK').length;
-  const color = !s.compilat ? '#bbb' : s.scor === 100 ? 'var(--ok)' : s.scor === 0 ? 'var(--red)' : 'var(--warn)';
-  app.innerHTML = `
-    <p class="small"><a href="#/problema/${s.problema}">← înapoi la #${s.problema} ${esc(s.titlu)}</a></p>
-    <div class="panel">
-      <div class="verdict-head">
-        <div class="bigscore" style="color:${color}">${s.compilat ? s.scor : 'CE'}</div>
-        <div>
-          <div class="roast">„${esc(roastFor(s))}”</div>
-          <div class="small dim" style="margin-top:6px">Evaluarea #${s.id} · <b>${esc(s.user)}</b> · problema <a href="#/problema/${s.problema}">#${s.problema} ${esc(s.titlu)}</a> · ${fmtDate(s.data)} · ${s.lungime} caractere${s.compilat ? ` · ${passed}/${teste.length} teste` : ''}</div>
-        </div>
-      </div>
-    </div>
-    ${!s.compilat ? `<div class="panel"><h2>Eroare de compilare</h2><p class="muted small">Compilatorul râde de tine, în engleză:</p><pre class="log">${esc(s.log || '(nimic. a refuzat să vorbească.)')}</pre></div>` : `
-    <div class="panel">
-      <h2>Rezultate pe teste</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th class="num">Test</th><th class="num">Timp</th><th>Verdict</th><th>Comentariul evaluatorului</th><th class="num">Punctaj</th></tr></thead>
-        <tbody>${teste.map(t => `<tr>
-          <td class="num">${t.nr}</td>
-          <td class="num muted">${t.verdict === 'TLE' ? '&gt; ' : ''}${(t.ms / 1000).toFixed(3)}s</td>
-          <td class="v-${t.verdict}">${VERDICT[t.verdict] || t.verdict}${t.verdict === 'RE' ? ` <span class="small dim">(cod ${t.exit})</span>` : ''}</td>
-          <td class="small muted">${t.nr === 1 && t.verdict !== 'OK' ? 'Ăsta era exemplul din enunț. Chiar ăla.' : esc(pick(TESTCOMMENT[t.verdict] || ['...'], s.id * 31 + t.nr))}</td>
-          <td class="num">${t.verdict === 'OK' ? t.puncte : 0}</td></tr>`).join('')}</tbody>
-      </table></div>
-      ${s.log ? `<details style="margin-top:12px"><summary class="small muted">Avertismente de compilare (le-ai ignorat, evident)</summary><pre class="log" style="margin-top:8px">${esc(s.log)}</pre></details>` : ''}
-    </div>`}
-    <div class="panel">
-      <div class="row"><h2 style="margin:0">Sursa</h2><span class="spacer"></span>
-        <button class="btn small" id="reuse">Încarcă în editor</button></div>
-      <pre style="margin-top:12px;max-height:520px">${esc(s.sursa)}</pre>
-    </div>`;
+  const alertCls = !s.compilat ? 'alert-secondary' : s.scor === 100 ? 'alert-success' : s.scor === 0 ? 'alert-danger' : 'alert-warning';
+  app.innerHTML = `<div class="container my-4">
+    <h1 class="text-primary mb-3">Detalii evaluare #${s.id}</h1>
+    <div class="table-responsive"><table class="table table-bordered table-sm pb-info align-middle">
+      <thead><tr><th>Problema</th><th>Operații I/O</th><th>Limita timp</th><th>Limita memorie</th><th>Utilizator</th><th>Data</th><th>Scor</th></tr></thead>
+      <tbody><tr><td><a href="#/probleme/${s.problema}">#${s.problema} ${esc(s.titlu)}</a></td><td>${p ? ioText(p) : '-'}</td><td>${p ? p.timp + ' secunde' : '-'}</td>
+        <td>${p ? esc(p.memorie) : '-'}</td><td>${avatar(s.user)} <a href="#/profil/${encodeURIComponent(s.user)}">${esc(s.user)}</a></td>
+        <td class="small">${fmtDate(s.data, true)}</td><td class="fs-5">${scoreBadge(s)}</td></tr></tbody></table></div>
+    <div class="alert ${alertCls} fst-italic">„${esc(roastFor(s))}”</div>
+
+    <div class="card mb-4"><div class="card-header fw-semibold">Mesaj compilare</div><div class="card-body">
+      ${!s.compilat ? `<p class="small text-body-secondary mb-2">Compilatorul râde de tine, în engleză:</p><pre class="pb-pre text-danger">${esc(s.log || '(nimic. a refuzat să vorbească.)')}</pre>`
+        : s.log ? `<pre class="pb-pre">${esc(s.log)}</pre><p class="small text-body-secondary mt-2 mb-0">Avertismente. Le-ai ignorat, evident.</p>`
+        : '<span class="text-success">Compilare reușită.</span> <span class="text-body-secondary small">Nu te bucura, e cea mai ușoară parte.</span>'}
+    </div></div>
+
+    ${s.compilat ? `<div class="card mb-4"><div class="card-header fw-semibold">Rezultate evaluare</div>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Test</th><th>Timp</th><th>Mesaj evaluare</th><th>Comentariu</th><th class="text-end">Scor posibil</th><th class="text-end">Scor obținut</th></tr></thead>
+        <tbody>${teste.map(t => `<tr class="${t.verdict === 'OK' ? 'table-success' : 'table-danger'}">
+          <td>${t.nr}</td><td>${t.verdict === 'TLE' ? '&gt; ' : ''}${(t.ms / 1000).toFixed(3)} s</td>
+          <td class="v-${t.verdict} fw-semibold">${VERDICT[t.verdict] || t.verdict}${t.verdict === 'RE' ? ` <span class="small fw-normal">(cod ${t.exit})</span>` : ''}</td>
+          <td class="small">${t.nr === 1 && t.verdict !== 'OK' ? 'Ăsta era exemplul din enunț. Chiar ăla.' : esc(pick(TESTCOMMENT[t.verdict] || ['...'], s.id * 31 + t.nr))}</td>
+          <td class="text-end">${Math.round(100 / teste.length)}</td><td class="text-end fw-semibold">${t.verdict === 'OK' ? Math.round(100 / teste.length) : 0}</td></tr>`).join('')}
+          <tr><td colspan="5" class="text-end fw-semibold">Punctaj total</td><td class="text-end fw-bold">${s.scor}</td></tr></tbody>
+      </table></div></div>` : ''}
+
+    <div class="card"><div class="card-header d-flex align-items-center"><span class="fw-semibold me-auto">Sursa</span>
+      <button class="btn btn-sm btn-outline-primary" id="reuse"><i class="bi bi-pencil-square"></i> Încarcă în editor</button></div>
+      <div class="card-body"><pre class="pb-pre" style="max-height:560px">${esc(s.sursa)}</pre></div></div>
+  </div>`;
   document.getElementById('reuse').onclick = () => {
     localStorage.setItem('evilpb_draft_' + s.problema, s.sursa);
-    location.hash = '#/problema/' + s.problema;
+    location.hash = '#/probleme/' + s.problema;
     toast('Sursa a fost încărcată. Aceleași greșeli, aceeași speranță.');
   };
 }
 
-async function pageSubs() {
-  const onlyMine = sessionStorage.getItem('evilpb_onlymine') === '1' && user;
-  const subs = await api('/evaluari' + (onlyMine ? '?user=' + encodeURIComponent(user) : ''));
-  app.innerHTML = `
-    <h1>Evaluări</h1>
-    <p class="muted">Ultimele 100 de evaluări. Un cimitir de soluții, actualizat în timp real.</p>
-    <div class="toolbar">${user ? `<label class="check"><input type="checkbox" id="om" ${onlyMine ? 'checked' : ''}> Doar ale mele (curaj)</label>` : ''}</div>
-    ${subsTable(subs)}`;
-  const om = document.getElementById('om');
-  if (om) om.onchange = () => { sessionStorage.setItem('evilpb_onlymine', om.checked ? '1' : ''); route(); };
-  bindRows();
-}
-
+/* ---------------- clasament & profil ---------------- */
 const DEMONS = [
   { user: 'Lucifer', puncte: 66600, rezolvate: 666, evaluari: 666, nota: 'a scris și problemele' },
   { user: 'ProfesoaraDeInfo', puncte: 6660, rezolvate: 66, evaluari: 1, nota: 'n-a trimis nimic, dar știe tot' },
   { user: 'copiatorul_suprem', puncte: 666, rezolvate: 6, evaluari: 6666, nota: 'sub investigație' },
 ];
 async function pageRanking() {
+  setTitle('Clasament');
   const rows = await api('/clasament');
   const myIdx = rows.findIndex(r => r.user === user);
-  app.innerHTML = `
-    <h1>Clasament</h1>
-    <p class="muted">Primele trei locuri sunt rezervate permanent. Nu întreba de ce. ${myIdx >= 0 ? `Tu ești pe locul <b>${myIdx + DEMONS.length + 1}</b>. ${myIdx === 0 ? 'Primul dintre muritori. Nu contează.' : 'Mai e loc de jos. Mereu e.'}` : ''}</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th class="num">Loc</th><th>Utilizator</th><th class="num">Puncte</th><th class="num">Probleme rezolvate</th><th class="num">Evaluări</th><th></th></tr></thead>
+  app.innerHTML = `<div class="container my-4">
+    <h1 class="text-primary">Clasament</h1>
+    <p class="text-body-secondary">Primele trei locuri sunt rezervate permanent. Nu întreba de ce.
+      ${myIdx >= 0 ? `Tu ești pe locul <b>${myIdx + DEMONS.length + 1}</b>. ${myIdx === 0 ? 'Primul dintre muritori. Nu contează.' : 'Mai e loc de jos. Mereu e.'}` : ''}</p>
+    <div class="card"><div class="table-responsive"><table class="table table-striped table-hover align-middle mb-0">
+      <thead><tr><th>Loc</th><th>Utilizator</th><th class="text-end">Puncte</th><th class="text-end">Probleme rezolvate</th><th class="text-end">Evaluări</th><th></th></tr></thead>
       <tbody>
-        ${DEMONS.map((d, i) => `<tr class="npc"><td class="num">${i + 1}</td><td><b>${d.user}</b> 😈</td><td class="num">${d.puncte}</td><td class="num">${d.rezolvate}</td><td class="num">${d.evaluari}</td><td class="small">${d.nota}</td></tr>`).join('')}
-        ${rows.map((r, i) => `<tr class="${r.user === user ? 'me' : ''}"><td class="num">${i + DEMONS.length + 1}</td><td>${esc(r.user)}</td>
-          <td class="num"><b>${r.puncte}</b></td><td class="num">${r.rezolvate}</td><td class="num">${r.evaluari}</td>
-          <td class="small dim">${r.evaluari > 10 * Math.max(1, r.rezolvate) ? 'perseverent. sau încăpățânat.' : r.rezolvate >= 5 ? 'periculos de competent' : ''}</td></tr>`).join('')}
-        ${rows.length ? '' : '<tr><td colspan="6" class="empty">Niciun muritor în clasament. Fii primul care suferă.</td></tr>'}
-      </tbody></table></div>`;
+        ${DEMONS.map((d, i) => `<tr class="npc"><td>${i + 1}</td><td><b class="text-danger">${d.user}</b> 😈</td><td class="text-end">${d.puncte}</td><td class="text-end">${d.rezolvate}</td><td class="text-end">${d.evaluari}</td><td class="small">${d.nota}</td></tr>`).join('')}
+        ${rows.map((r, i) => `<tr class="link ${r.user === user ? 'me' : ''}" data-href="#/profil/${encodeURIComponent(r.user)}"><td>${i + DEMONS.length + 1}</td>
+          <td>${avatar(r.user)} <a href="#/profil/${encodeURIComponent(r.user)}">${esc(r.user)}</a></td>
+          <td class="text-end fw-semibold">${r.puncte}</td><td class="text-end">${r.rezolvate}</td><td class="text-end">${r.evaluari}</td>
+          <td class="small text-body-secondary">${r.evaluari > 10 * Math.max(1, r.rezolvate) ? 'perseverent. sau încăpățânat.' : r.rezolvate >= 5 ? 'periculos de competent' : ''}</td></tr>`).join('')}
+        ${rows.length ? '' : '<tr><td colspan="6" class="text-center text-body-secondary fst-italic py-4">Niciun muritor în clasament. Fii primul care suferă.</td></tr>'}
+      </tbody></table></div></div></div>`;
+  bindRows();
+}
+
+async function pageProfile(name) {
+  const [prof, { probs }, subs] = await Promise.all([api('/utilizatori/' + encodeURIComponent(name)), base(), api('/evaluari?user=' + encodeURIComponent(name))]);
+  setTitle('Profil ' + name);
+  const entries = Object.entries(prof.scoruri || {}).map(([id, sc]) => ({ p: probs.find(x => String(x.id) === id), sc })).filter(e => e.p).sort((a, b) => a.p.id - b.p.id);
+  const suffer = Math.min(100, prof.evaluari * 4 + (prof.incercate - prof.rezolvate) * 10);
+  const title = prof.rezolvate >= 20 ? 'Demon în formare' : prof.rezolvate >= 10 ? 'Suflet pierdut' : prof.rezolvate >= 3 ? 'Ucenic al suferinței' : prof.evaluari ? 'Victimă proaspătă' : 'Încă nevinovat';
+  app.innerHTML = `<div class="container my-4"><div class="row g-4">
+    <div class="col-lg-3"><div class="card text-center"><div class="card-body">
+      ${avatar(name, 'lg mb-3')}
+      <h4 class="mb-0">${esc(name)}</h4>
+      <div class="text-body-secondary small mb-3">${title}</div>
+      <ul class="list-group list-group-flush text-start small">
+        <li class="list-group-item d-flex justify-content-between">Loc în clasament <b>${prof.loc ? prof.loc + DEMONS.length : '—'}</b></li>
+        <li class="list-group-item d-flex justify-content-between">Puncte <b>${prof.puncte}</b></li>
+        <li class="list-group-item d-flex justify-content-between">Probleme rezolvate <b>${prof.rezolvate}</b></li>
+        <li class="list-group-item d-flex justify-content-between">Probleme încercate <b>${prof.incercate}</b></li>
+        <li class="list-group-item d-flex justify-content-between">Evaluări <b>${prof.evaluari}</b></li>
+      </ul>
+      <div class="text-start small mt-3">Nivel de suferință</div>
+      <div class="progress suffer" style="height:14px"><div class="progress-bar" style="width:${suffer}%">${suffer}%</div></div>
+      ${prof.primaEvaluare ? `<div class="small text-body-secondary mt-3">Prima evaluare: ${fmtDate(prof.primaEvaluare, true)}</div>` : ''}
+    </div></div></div>
+    <div class="col-lg-9">
+      <div class="card mb-4"><div class="card-header fw-semibold">Probleme încercate</div><div class="card-body">
+        ${entries.length ? `<div class="d-flex flex-wrap gap-2">${entries.map(e => `<a href="#/probleme/${e.p.id}" class="badge text-decoration-none ${e.sc === 100 ? 'text-bg-success' : e.sc === 0 ? 'text-bg-danger' : 'text-bg-warning'} fs-6 fw-normal" title="${e.sc} puncte">#${e.p.id} ${esc(e.p.titlu)}</a>`).join('')}</div>
+          <p class="small text-body-secondary mt-3 mb-0"><span class="badge text-bg-success">verde</span> = 100 &nbsp; <span class="badge text-bg-warning">galben</span> = aproape &nbsp; <span class="badge text-bg-danger">roșu</span> = dezastru</p>`
+          : '<p class="text-body-secondary fst-italic mb-0">Nicio problemă încercată. Sufletul e încă intact.</p>'}
+      </div></div>
+      <div class="card"><div class="card-header fw-semibold">Ultimele evaluări</div><div class="card-body p-0">${subsTable(subs.slice(0, 15), { empty: 'Nicio evaluare.' })}</div></div>
+    </div></div></div>`;
+  bindRows();
 }
 
 async function pageAbout() {
-  app.innerHTML = `
-    <div class="panel" style="max-width:760px">
-      <h1>Despre <span style="color:var(--red)">evil</span> pbinfo</h1>
-      <p>evil pbinfo este o arhivă de probleme de informatică pentru elevii care simt că viața lor e prea liniștită.</p>
-      <p>Evaluatorul nostru compilează cu <code>g++ -O2 -std=c++17</code> și rulează soluția ta pe teste ascunse. Fiecare test valorează la fel de mult. Mesajele evaluatorului sunt alese cu grijă, de cineva care nu te place.</p>
-      <h3>Reguli</h3>
-      <ul>
-        <li>Citește enunțul. Apoi citește-l din nou. Apoi trimite oricum fără să-l fi citit.</li>
-        <li>Problemele marcate cu fișiere citesc din <code>nume.in</code> și scriu în <code>nume.out</code>. Da, toate. Da, și a ta.</li>
-        <li>Ieșirea se compară ignorând spațiile și liniile goale. Suntem răi, nu sadici.</li>
-        <li>Limita de memorie nu e verificată. Oricum, memoria ta e problema reală.</li>
-      </ul>
-      <h3>Disclaimer</h3>
-      <p class="muted">Acesta este un proiect parodic, făcut din drag pentru generațiile care au crescut cu arhive de probleme. Nu este afiliat în niciun fel cu pbinfo.ro. Problemele și enunțurile de aici sunt originale.</p>
-    </div>`;
+  setTitle('Despre');
+  app.innerHTML = `<div class="container my-4" style="max-width:820px">
+    <h1 class="text-primary">Despre evil pbinfo</h1>
+    <p>evil pbinfo este o arhivă de probleme de informatică pentru elevii care simt că viața lor e prea liniștită.</p>
+    <p>Evaluatorul compilează cu <code>g++ -O2 -std=c++17</code> și rulează soluția ta pe teste ascunse. Fiecare test valorează la fel de mult. Mesajele evaluatorului sunt alese cu grijă, de cineva care nu te place.</p>
+    <h2 class="pb-h">Regulament</h2>
+    <ul>
+      <li>Citește enunțul. Apoi citește-l din nou. Apoi trimite oricum fără să-l fi citit.</li>
+      <li>Problemele marcate cu <span class="badge text-bg-secondary"><i class="bi bi-file-earmark-text"></i> Fișiere</span> citesc din <code>nume.in</code> și scriu în <code>nume.out</code>. Da, toate. Da, și a ta.</li>
+      <li>Ieșirea se compară ignorând spațiile și liniile goale. Suntem răi, nu sadici.</li>
+      <li>Limita de memorie nu e verificată. Oricum, memoria ta e problema reală.</li>
+    </ul>
+    <h2 class="pb-h">Disclaimer</h2>
+    <p class="text-body-secondary">Acesta este un proiect parodic, făcut din drag pentru generațiile care au crescut cu arhive de probleme. Nu este afiliat în niciun fel cu pbinfo.ro. Problemele și enunțurile de aici sunt originale.</p>
+  </div>`;
 }
 
 /* ---------------- start ---------------- */
-renderUserbox();
-cookieBanner();
+renderNavUser();
+initTheme();
+cookieBar();
 route();

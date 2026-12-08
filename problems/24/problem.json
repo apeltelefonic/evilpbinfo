@@ -1,0 +1,24 @@
+{
+  "id": 24,
+  "titlu": "CăutareaDamnată",
+  "dificultate": "dificilă",
+  "capitol": "cautare-binara",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": ["sortare", "căutare binară", "upper_bound"],
+  "poveste": "În iad sunt <code>n</code> cazane, fiecare la o anumită temperatură. Vin <code>q</code> păcătoși, fiecare cu o toleranță maximă. Fiecare vrea să știe câte cazane suportă. Răspunsul e întotdeauna „prea puține”, dar ei vor un număr.",
+  "cerinta": "Se dau <code>n</code> numere întregi și <code>q</code> întrebări. Fiecare întrebare conține un număr <code>x</code>; răspunsul este câte dintre cele <code>n</code> numere sunt mai mici sau egale cu <code>x</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi, apoi numărul <code>q</code>, apoi <code>q</code> numere întregi, reprezentând întrebările.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare răspunsul la întrebarea corespunzătoare.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "toate numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "numerele nu sunt date sortate. Evident.",
+    "<code>n · q = 40.000.000.000</code>. Lasă asta să se așeze puțin."
+  ],
+  "exemple": [
+    { "in": "6\n6 1 66 6 -6 666\n4\n6 0 1000 -7", "out": "4\n1\n6\n0", "expl": "Cel mult 6: numerele 6, 1, 6, -6. Cel mult 0: doar -6. Cel mult 1000: toate. Cel mult -7: niciunul." }
+  ]
+}

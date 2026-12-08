@@ -1,0 +1,24 @@
+{
+  "id": 22,
+  "titlu": "VârfurileIadului",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-vectori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": ["vectori", "vecini"],
+  "poveste": "Peisajul iadului e un șir de munți de jar. Un vârf adevărat e mai înalt decât ambii vecini. Platourile nu contează: diavolul urăște platourile, sunt prea liniștite.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi. Un element de pe poziția <code>i</code> (<code>1 &lt; i &lt; n</code>) este vârf dacă este strict mai mare decât ambii săi vecini. Afișați numărul de vârfuri și pozițiile acestora.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe prima linie numărul de vârfuri, iar pe a doua linie pozițiile vârfurilor, în ordine crescătoare, separate prin câte un spațiu. Dacă nu există niciun vârf, pe a doua linie se va afișa <code>NICIUNUL</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "primul și ultimul element nu pot fi vârfuri, pentru că au un singur vecin. Singurătatea nu e un merit.",
+    "pozițiile se numerotează de la 1"
+  ],
+  "exemple": [
+    { "in": "7\n1 6 2 6 6 1 7", "out": "1\n2", "expl": "Poziția 2 (valoarea 6) e mai mare decât 1 și 2. Pozițiile 4 și 5 formează un platou, deci nu sunt vârfuri. Poziția 7 e ultima." }
+  ]
+}

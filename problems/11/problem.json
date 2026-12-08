@@ -1,0 +1,23 @@
+{
+  "id": 11,
+  "titlu": "PizzaDinIad",
+  "dificultate": "ușoară",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": ["long long", "rotunjire în sus"],
+  "poveste": "E vineri în iad. <code>n</code> demoni vor pizza. Fiecare mănâncă exact <code>k</code> felii, nici mai mult, nici mai puțin, altfel se supără și ard ceva.",
+  "cerinta": "O pizza are <code>p</code> felii. Aflați numărul minim de pizza care trebuie comandate pentru ca fiecare dintre cei <code>n</code> demoni să primească <code>k</code> felii, precum și câte felii vor rămâne nemâncate.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code>, <code>k</code> și <code>p</code>.",
+  "iesire": "Programul va afișa pe ecran, separate printr-un spațiu, numărul de pizza comandate și numărul de felii rămase.",
+  "restrictii": [
+    "<code>1 ≤ n, k, p ≤ 1.000.000.000</code>",
+    "Da, un demon poate mânca un miliard de felii. Nu judeca.",
+    "Folosirea lui <code>ceil</code> pe numere de tip <code>double</code> este o idee excelentă. Pentru noi."
+  ],
+  "exemple": [
+    { "in": "6 6 8", "out": "5 4", "expl": "Sunt necesare 36 de felii. 4 pizza au doar 32, deci comandăm 5 (40 de felii) și rămân 4. Le mănâncă Lucifer." }
+  ]
+}

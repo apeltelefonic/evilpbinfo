@@ -1,0 +1,23 @@
+{
+  "id": 13,
+  "titlu": "AnulApocalipsei",
+  "dificultate": "ușoară",
+  "capitol": "decizie",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": ["an bisect"],
+  "poveste": "Apocalipsa a fost amânată de multe ori. Ca să o reprogrameze, diavolul trebuie să știe câte zile are fiecare an. Calendarul lui e gregorian. Ironic, știm.",
+  "cerinta": "Se dau <code>T</code> ani. Pentru fiecare an, afișați numărul de zile ale acestuia: <code>366</code> dacă anul este bisect, <code>365</code> altfel. Un an este bisect dacă este divizibil cu 4, dar nu cu 100, sau dacă este divizibil cu 400.",
+  "intrare": "Programul citește de la tastatură numărul <code>T</code>, apoi <code>T</code> numere naturale reprezentând anii.",
+  "iesire": "Programul va afișa pe ecran, pe o singură linie, numărul de zile pentru fiecare an, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ T ≤ 1000</code>",
+    "anii sunt cuprinși între <code>1</code> și <code>1.000.000.000</code>",
+    "Anul 1900 nu a fost bisect. Spune-i asta și calculatorului tău de buzunar."
+  ],
+  "exemple": [
+    { "in": "4\n2024 1900 2000 2026", "out": "366 365 366 365", "expl": "1900 se divide cu 100, dar nu cu 400, deci nu e bisect. 2000 se divide cu 400, deci este. Regula a fost inventată ca să pice elevii." }
+  ]
+}

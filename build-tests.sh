@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Genereaza testele pentru toate problemele (necesita g++).
+# Genereaza testele (toate problemele sau doar cele date ca argumente) si verifica exemplele din enunturi.
+#   bash build-tests.sh          -> toate
+#   bash build-tests.sh 12 15    -> doar 12 si 15
 set -e
-cd "$(dirname "$0")/problems"
-BIN="${TMPDIR:-/tmp}/evilpb_build"; mkdir -p "$BIN"
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+BIN="$ROOT/.build"; mkdir -p "$BIN"
+cd "$ROOT/problems"
 LIST="${*:-$(ls -d */)}"
 for d in $LIST; do
-  d="${d%/}/"
   p="${d%/}"; [ -f "$p/gen.cpp" ] || continue
   echo "Problema $p..."
   g++ -O2 -std=c++17 -o "$BIN/gen$p.exe" "$p/gen.cpp"
@@ -16,4 +18,5 @@ for d in $LIST; do
     "$BIN/sol$p.exe" < "$p/tests/$i.in" > "$p/tests/$i.ok"
   done
 done
-echo "Gata."
+echo "Teste generate. Verific exemplele..."
+powershell -NoProfile -ExecutionPolicy Bypass -File "$ROOT/check-examples.ps1" $LIST

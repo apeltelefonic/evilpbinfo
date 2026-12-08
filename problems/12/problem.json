@@ -1,0 +1,24 @@
+{
+  "id": 12,
+  "titlu": "TriunghiulInfernal",
+  "dificultate": "ușoară",
+  "capitol": "decizie",
+  "fisier": "triunghi",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": ["inegalitatea triunghiului", "long long"],
+  "poveste": "Demonii construiesc triunghiuri din oase. Unele ies. Altele nu. Pe cele care nu ies le aruncă pe tine.",
+  "cerinta": "Se dau <code>T</code> triplete de numere naturale nenule <code>a b c</code>, reprezentând lungimi. Pentru fiecare triplet, afișați <code>IMPOSIBIL</code> dacă lungimile nu pot forma un triunghi nedegenerat, altfel afișați <code>ECHILATERAL</code>, <code>ISOSCEL</code> sau <code>OARECARE</code>, după tipul triunghiului.",
+  "intrare": "Fișierul de intrare <code>triunghi.in</code> conține pe prima linie numărul <code>T</code>, iar pe fiecare dintre următoarele <code>T</code> linii câte trei numere <code>a b c</code>.",
+  "iesire": "Fișierul de ieșire <code>triunghi.out</code> va conține <code>T</code> linii, câte una pentru fiecare triplet, în ordinea din fișierul de intrare.",
+  "restrictii": [
+    "<code>1 ≤ T ≤ 1000</code>",
+    "<code>1 ≤ a, b, c ≤ 1.000.000.000</code>",
+    "un triunghi echilateral nu este raportat și ca isoscel",
+    "<code>1 2 3</code> nu e triunghi. E o linie care s-a dat drept triunghi. Nu te lăsa păcălit."
+  ],
+  "exemple": [
+    { "in": "4\n6 6 6\n3 4 5\n1 2 3\n5 5 8", "out": "ECHILATERAL\nOARECARE\nIMPOSIBIL\nISOSCEL", "expl": "Al treilea triplet e degenerat: 1 + 2 = 3, deci laturile stau culcate una peste alta." }
+  ]
+}

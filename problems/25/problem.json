@@ -1,0 +1,23 @@
+{
+  "id": 25,
+  "titlu": "MatriceaDiavolului",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-matrice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": ["matrice", "sumă pe linii"],
+  "poveste": "Diavolul își ține sufletele într-un tabel cu <code>n</code> rânduri și <code>m</code> coloane. Fiecare suflet are o valoare. Rândul cel mai valoros primește o vizită personală. Nu e un lucru bun.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, cu elemente numere întregi. Determinați linia cu suma elementelor maximă. Dacă sunt mai multe, se alege cea cu indicele cel mai mic.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>m</code>, apoi elementele matricei, linie cu linie.",
+  "iesire": "Programul va afișa pe ecran indicele liniei găsite (numerotarea începe de la 1) și suma elementelor ei, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 500</code>",
+    "elementele matricei sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "Există teste în care toate sumele sunt negative. Maximul inițializat cu 0 nu va supraviețui."
+  ],
+  "exemple": [
+    { "in": "3 4\n1 2 3 4\n6 6 6 -6\n5 5 0 0", "out": "2 12", "expl": "Sumele liniilor sunt 10, 12 și 10. Câștigă linia 2. Ne pare rău pentru ea." }
+  ]
+}

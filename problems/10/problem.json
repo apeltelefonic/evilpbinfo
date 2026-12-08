@@ -1,0 +1,23 @@
+{
+  "id": 10,
+  "titlu": "CeasulDiavolului",
+  "dificultate": "ușoară",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": ["împărțire întreagă", "formatare"],
+  "poveste": "Ceasul din iad nu are cadran. Afișează doar câte secunde ai pierdut până acum. Diavolul vrea să știe cât înseamnă asta în ore. Să se bucure.",
+  "cerinta": "Se dă un număr natural <code>s</code> reprezentând un număr de secunde. Afișați durata sub forma <code>H:MM:SS</code>, unde <code>H</code> este numărul de ore (fără zerouri în față), iar <code>MM</code> și <code>SS</code> sunt minutele și secundele, scrise mereu cu exact două cifre.",
+  "intrare": "Programul citește de la tastatură numărul <code>s</code>.",
+  "iesire": "Programul va afișa pe ecran durata în formatul <code>H:MM:SS</code>.",
+  "restrictii": [
+    "<code>0 ≤ s ≤ 1.000.000.000</code>",
+    "numărul de ore poate depăși 24. Nimeni nu doarme în iad.",
+    "<code>1:5:6</code> nu este același lucru cu <code>1:05:06</code>. Evaluatorul nu negociază."
+  ],
+  "exemple": [
+    { "in": "6666", "out": "1:51:06", "expl": "6666 secunde = 1 oră, 51 de minute și 6 secunde. Cam cât ai stat pe problema anterioară." }
+  ]
+}

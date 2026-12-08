@@ -1,0 +1,24 @@
+{
+  "id": 21,
+  "titlu": "ȘirulFiarei",
+  "dificultate": "medie",
+  "capitol": "siruri-generate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": ["formulă", "radical", "capcană"],
+  "poveste": "Fiara scrie un șir pe zidul celulei tale: <code>1, 2, 2, 3, 3, 3, 4, 4, 4, 4, ...</code>. Fiecare număr <code>k</code> apare de exact <code>k</code> ori. Te întreabă ce număr se află pe o anumită poziție. Dacă greșești, mai scrie un rând.",
+  "cerinta": "Se consideră șirul în care fiecare număr natural nenul <code>k</code> apare de exact <code>k</code> ori, în ordine crescătoare. Se dau <code>T</code> poziții. Pentru fiecare poziție <code>n</code>, afișați termenul de pe poziția <code>n</code> a șirului (pozițiile încep de la 1).",
+  "intrare": "Programul citește de la tastatură numărul <code>T</code>, apoi <code>T</code> numere naturale reprezentând pozițiile.",
+  "iesire": "Programul va afișa pe ecran, pe o singură linie, termenii ceruți, separați prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ T ≤ 1000</code>",
+    "<code>1 ≤ n ≤ 1.000.000.000.000</code>",
+    "Generarea șirului termen cu termen pentru fiecare întrebare vă va da timp să reflectați la alegerile din viață.",
+    "<code>sqrt</code> pe <code>double</code> la numere mari poate greși cu 1. Verifică. Sau nu, și lasă-ne pe noi să ne distrăm."
+  ],
+  "exemple": [
+    { "in": "5\n1 2 3 4 10", "out": "1 2 2 3 4", "expl": "Șirul începe cu 1, 2, 2, 3, 3, 3, 4, 4, 4, 4. Pe poziția 10 se află ultimul 4." }
+  ]
+}

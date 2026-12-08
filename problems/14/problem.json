@@ -1,0 +1,22 @@
+{
+  "id": 14,
+  "titlu": "ScaraSpreIad",
+  "dificultate": "ușoară",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": ["while", "long long"],
+  "poveste": "Scara spre iad are trepte tot mai înalte: prima are 1 metru, a doua 2 metri, a treia 3 metri și așa mai departe. Ai o frânghie de <code>n</code> metri. Cobori cât te ține frânghia.",
+  "cerinta": "Se dă numărul natural <code>n</code>. Determinați cel mai mare număr natural <code>k</code> pentru care <code>1 + 2 + ... + k ≤ n</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran numărul <code>k</code>.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 1.000.000.000.000</code>",
+    "pentru <code>n = 0</code>, răspunsul este <code>0</code>. Nu cobori nicăieri. Rămâi aici, cu noi."
+  ],
+  "exemple": [
+    { "in": "10", "out": "4", "expl": "1 + 2 + 3 + 4 = 10 ≤ 10, dar 1 + 2 + 3 + 4 + 5 = 15 > 10. Treapta 5 rămâne pentru data viitoare." }
+  ]
+}

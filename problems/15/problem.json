@@ -1,0 +1,23 @@
+{
+  "id": 15,
+  "titlu": "CollatzBlestemat",
+  "dificultate": "medie",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": ["while", "long long", "capcană"],
+  "poveste": "Un număr blestemat sare la nesfârșit: dacă e par se înjumătățește, dacă e impar se triplează și mai primește 1. Matematicienii cred că ajunge mereu la 1. Nimeni n-a demonstrat. Noi știm, dar nu spunem.",
+  "cerinta": "Se dă un număr natural nenul <code>n</code>. Cât timp <code>n</code> este diferit de 1, se aplică regula: dacă <code>n</code> este par, devine <code>n / 2</code>; altfel devine <code>3 · n + 1</code>. Afișați numărul de pași până când <code>n</code> devine 1, precum și cea mai mare valoare atinsă pe parcurs (inclusiv valoarea inițială).",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran două numere separate printr-un spațiu: numărul de pași și valoarea maximă atinsă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000.000</code>",
+    "pentru toate testele, șirul ajunge la 1 în mai puțin de 1000 de pași",
+    "<code>n</code> încape într-un <code>int</code>. Valorile de pe parcurs, nu. Ai fost avertizat. O singură dată."
+  ],
+  "exemple": [
+    { "in": "6", "out": "8 16", "expl": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1: 8 pași, maximul este 16." }
+  ]
+}

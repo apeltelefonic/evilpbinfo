@@ -5,3 +5,6 @@ data/
 # executabile
 *.exe
 *.o
+
+# solutii si generatoare compilate
+.build/

@@ -12,6 +12,9 @@ $SourcesDir  = Join-Path $DataDir 'surse'
 $SubsFile    = Join-Path $DataDir 'evaluari.json'
 $Utf8        = New-Object System.Text.UTF8Encoding $false
 New-Item -ItemType Directory -Force -Path $SourcesDir | Out-Null
+# Cand consola e UTF-8, .NET scrie un BOM (EF BB BF) la inceputul stdin-ului fiecarui program evaluat,
+# iar cin/scanf se blocheaza in el. Codificarea fara BOM previne asta.
+try { [Console]::InputEncoding = $Utf8 } catch { }
 
 # ---------- g++ ----------
 $GPP = $null
@@ -25,12 +28,29 @@ else {
 if (-not $GPP) { Write-Host 'Nu gasesc g++. Instaleaza MSYS2/MinGW si adauga-l in PATH.' -ForegroundColor Red; exit 1 }
 $env:PATH = (Split-Path $GPP) + ';' + $env:PATH
 
+# ---------- capitole ----------
+$ChaptersFile = Join-Path $ProblemsDir 'capitole.json'
+$ChaptersJson = [IO.File]::ReadAllText($ChaptersFile, $Utf8)
+$Chapters = @{}
+foreach ($cls in ($ChaptersJson | ConvertFrom-Json).clase) {
+    foreach ($g in $cls.grupe) {
+        foreach ($c in $g.capitole) {
+            $Chapters[$c.id] = @{ clasa = $cls.clasa; grupa = $g.id; grupaTitlu = $g.titlu; capitolTitlu = $c.titlu }
+        }
+    }
+}
+
 # ---------- probleme ----------
 $Problems = @{}
 foreach ($dir in Get-ChildItem $ProblemsDir -Directory) {
     $json = Join-Path $dir.FullName 'problem.json'
     if (-not (Test-Path $json)) { continue }
     $meta = [IO.File]::ReadAllText($json, $Utf8) | ConvertFrom-Json
+    $ch = $Chapters[[string]$meta.capitol]
+    if (-not $ch) { Write-Host ("Problema {0}: capitol necunoscut '{1}'" -f $meta.id, $meta.capitol) -ForegroundColor Yellow; continue }
+    foreach ($k in 'clasa', 'grupa', 'grupaTitlu', 'capitolTitlu') {
+        $meta | Add-Member -NotePropertyName $k -NotePropertyValue $ch[$k] -Force
+    }
     $testDir = Join-Path $dir.FullName 'tests'
     $tests = New-Object System.Collections.ArrayList
     if (Test-Path $testDir) {
@@ -65,6 +85,9 @@ function Invoke-Proc([string]$exe, [string]$arguments, [string]$cwd, [string]$st
     $psi.RedirectStandardInput = $true
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
+    # codificare explicita: fara consola, Windows poate alege alta codificare si intrarea ajunge stricata
+    $psi.StandardOutputEncoding = $Utf8
+    $psi.StandardErrorEncoding = $Utf8
     $p = New-Object System.Diagnostics.Process
     $p.StartInfo = $psi
     $sw = [Diagnostics.Stopwatch]::StartNew()
@@ -72,11 +95,13 @@ function Invoke-Proc([string]$exe, [string]$arguments, [string]$cwd, [string]$st
     $outTask = $p.StandardOutput.ReadToEndAsync()
     $errTask = $p.StandardError.ReadToEndAsync()
     try {
+        $inStream = $p.StandardInput.BaseStream
         if ($stdin) {
-            $w = $p.StandardInput.WriteAsync($stdin)
+            $bytes = $Utf8.GetBytes($stdin)
+            $w = $inStream.WriteAsync($bytes, 0, $bytes.Length)
             [void]$w.Wait($timeoutMs)
         }
-        $p.StandardInput.Close()
+        $inStream.Close()
     } catch { }
     $remaining = [Math]::Max(1, $timeoutMs - [int]$sw.ElapsedMilliseconds)
     $done = $p.WaitForExit($remaining)
@@ -170,7 +195,7 @@ function Send-Bytes($ctx, [byte[]]$bytes, [string]$type, [int]$code) {
     $res.ContentType = $type
     $res.Headers['Cache-Control'] = 'no-store'
     $res.ContentLength64 = $bytes.Length
-    $res.OutputStream.Write($bytes, 0, $bytes.Length)
+    if ($ctx.Request.HttpMethod -ne 'HEAD') { $res.OutputStream.Write($bytes, 0, $bytes.Length) }
     $res.OutputStream.Close()
 }
 function Send-Json($ctx, $obj, [int]$code = 200) {
@@ -192,7 +217,8 @@ function Get-ProblemList {
         $m = $Problems[$id].meta
         $mine = @($Subs | Where-Object { $_.problema -eq $id })
         $full = @($mine | Where-Object { $_.scor -eq 100 })
-        [void]$list.Add(@{ id = $m.id; titlu = $m.titlu; dificultate = $m.dificultate; categorie = $m.categorie; clasa = $m.clasa;
+        [void]$list.Add(@{ id = $m.id; titlu = $m.titlu; dificultate = $m.dificultate; capitol = $m.capitol; capitolTitlu = $m.capitolTitlu;
+                           grupa = $m.grupa; grupaTitlu = $m.grupaTitlu; clasa = $m.clasa; cerinta = $m.cerinta;
                            fisier = $m.fisier; autor = $m.autor; evaluari = $mine.Count; corecte = $full.Count })
     }
     return , $list.ToArray()
@@ -295,6 +321,29 @@ function Handle-Request($ctx) {
 
     if ($path -eq '/api/clasament' -and $method -eq 'GET') { Send-Json $ctx (Get-Ranking); return }
 
+    if ($path -eq '/api/capitole' -and $method -eq 'GET') {
+        Send-Bytes $ctx ($Utf8.GetBytes($ChaptersJson)) 'application/json; charset=utf-8' 200
+        return
+    }
+
+    if ($path -match '^/api/utilizatori/([A-Za-z0-9_.\-]{1,24})$' -and $method -eq 'GET') {
+        $name = $Matches[1]
+        $mine = @($Subs | Where-Object { $_.user -eq $name })
+        $best = @{}
+        foreach ($s in $mine) {
+            $key = [string]$s.problema
+            if (-not $best.ContainsKey($key) -or $best[$key] -lt $s.scor) { $best[$key] = [int]$s.scor }
+        }
+        $rank = Get-Ranking
+        $loc = 0
+        for ($i = 0; $i -lt $rank.Count; $i++) { if ($rank[$i].user -eq $name) { $loc = $i + 1; break } }
+        $pts = 0; foreach ($v in $best.Values) { $pts += $v }
+        $first = $null; if ($mine.Count -gt 0) { $first = $mine[0].data }
+        Send-Json $ctx @{ user = $name; evaluari = $mine.Count; scoruri = $best; puncte = $pts; loc = $loc;
+                          rezolvate = @($best.Values | Where-Object { $_ -eq 100 }).Count; incercate = $best.Count; primaEvaluare = $first }
+        return
+    }
+
     if ($path -eq '/api/statistici' -and $method -eq 'GET') {
         $users = @($Subs | ForEach-Object { $_.user } | Sort-Object -Unique)
         Send-Json $ctx @{ probleme = $Problems.Count; evaluari = $Subs.Count; utilizatori = $users.Count;
@@ -305,7 +354,7 @@ function Handle-Request($ctx) {
     if ($path.StartsWith('/api/')) { Send-Error $ctx 'Ruta necunoscuta.' 404; return }
 
     # fisiere statice
-    if ($method -ne 'GET') { Send-Error $ctx 'Metoda nepermisa.' 405; return }
+    if ($method -ne 'GET' -and $method -ne 'HEAD') { Send-Error $ctx 'Metoda nepermisa.' 405; return }
     $rel = [Uri]::UnescapeDataString($path.TrimStart('/'))
     if ($rel -eq '') { $rel = 'index.html' }
     $full = [IO.Path]::GetFullPath((Join-Path $PublicDir $rel))

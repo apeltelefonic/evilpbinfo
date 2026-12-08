@@ -13,7 +13,7 @@ int solve(int n,int m,vector<string>&g){ const int INF=1e9; vector<int> F(n*m,IN
  while(!q.empty()){int u=q.front();q.pop();int x=u/m,y=u%m;for(int k=0;k<4;k++){int a=x+dx[k],b=y+dy[k];if(a<0||b<0||a>=n||b>=m||g[a][b]=='#')continue;int w=a*m+b;int t=D[u]+1;if(D[w]!=INF||t>=F[w])continue;D[w]=t;q.push(w);}}
  return D[E]==INF?-1:D[E]; }
 int main(int c,char**v){ int t=atoi(v[1]); mt19937 r(t*666);
- if(t==1){puts("5 6\nS..#..\n.#....\n.#.F..\n...#.E\n##....");return 0;}
+ if(t==1){puts("3 4\nS..E\n.##.\nF...");return 0;}
  int n,m; if(t<4){n=8;m=10;} else if(t<7){n=100;m=120;} else {n=1000;m=1000;}
  bool wantEscape = !(t==3||t==5||t==6);   // testele 3, 5, 6: ARZI permis/dorit
  int wall = (t==6)?35:22; int fires = (t==10)?0:(t%2==0?3:1);
