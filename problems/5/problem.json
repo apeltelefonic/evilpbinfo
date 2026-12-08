@@ -1,0 +1,23 @@
+{
+  "id": 5,
+  "titlu": "DivizorulRăului",
+  "dificultate": "medie",
+  "categorie": "Divizibilitate",
+  "clasa": 9,
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "poveste": "Răul are un cel mai mare divizor comun cu fiecare dintre noi. Pentru unii e 1. Pentru tine, din câte vedem, e destul de mare.",
+  "cerinta": "Se dau <code>n</code> numere naturale nenule. Afișați cel mai mare divizor comun al tuturor celor <code>n</code> numere.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale nenule.",
+  "iesire": "Programul va afișa pe ecran un singur număr, cel mai mare divizor comun al numerelor date.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>1</code> și <code>1.000.000.000</code>",
+    "Dacă scazi repetat în loc de algoritmul lui Euclid cu resturi, îți dorim succes. Ai nevoie."
+  ],
+  "exemple": [
+    { "in": "4\n666 999 333 1332", "out": "333", "expl": "Toate sunt multipli de 333. Coincidență? Nu există coincidențe aici." }
+  ]
+}

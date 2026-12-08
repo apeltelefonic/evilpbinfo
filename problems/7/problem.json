@@ -1,0 +1,24 @@
+{
+  "id": 7,
+  "titlu": "SecvențaDamnată",
+  "dificultate": "dificilă",
+  "categorie": "Programare dinamică",
+  "clasa": 10,
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "poveste": "Registrul faptelor tale este un șir de numere: fapte bune pozitive, fapte rele negative. Diavolul caută perioada din viața ta în care ai fost cel mai… productiv.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi. Determinați o secvență (subșir de elemente consecutive, nevidă) de sumă maximă. Dacă există mai multe, alegeți-o pe cea cu poziția de început minimă; dacă există tot mai multe, pe cea cu poziția de final minimă.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran trei numere: <code>S</code>, suma maximă, apoi <code>st</code> și <code>dr</code>, pozițiile de început și de final ale secvenței (indexate de la 1).",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "Soluțiile în <code>O(n²)</code> vor primi exact ce merită.",
+    "Există teste în care toate numerele sunt negative. Știm. Ne-am gândit la tine."
+  ],
+  "exemple": [
+    { "in": "8\n-6 6 -6 6 6 -66 6 6", "out": "12 2 5", "expl": "Secvențele 2..5, 4..5 și 7..8 au toate suma 12. Câștigă cea care începe primul, ca la coadă la cantină." }
+  ]
+}

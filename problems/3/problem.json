@@ -1,0 +1,23 @@
+{
+  "id": 3,
+  "titlu": "CifraFiarei",
+  "dificultate": "ușoară",
+  "categorie": "Cifrele unui număr",
+  "clasa": 9,
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "poveste": "Fiara a început să numere cifrele de 6 din registrul sufletelor. A obosit după primele trei. Acum e treaba ta.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Determinați:<br>1) numărul total de cifre egale cu <code>6</code> din toate numerele;<br>2) câte dintre numere conțin secvența <code>666</code> (trei cifre de 6 consecutive).",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe prima linie răspunsul la cerința 1, iar pe a doua linie răspunsul la cerința 2.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele au cel mult 19 cifre și nu depășesc <code>10<sup>18</sup></code>",
+    "Numărul <code>6666</code> conține secvența <code>666</code>. O singură dată se numără. Nu negocia."
+  ],
+  "exemple": [
+    { "in": "4\n666 1606 6666 7", "out": "9\n2", "expl": "Cifre de 6: 3 + 2 + 4 + 0 = 9. Conțin 666: numerele 666 și 6666." }
+  ]
+}

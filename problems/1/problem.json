@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "titlu": "SumaBlestemată",
+  "dificultate": "ușoară",
+  "categorie": "Elementar",
+  "clasa": 9,
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "poveste": "Toți încep cu suma a două numere. Toți cred că e ușor. Toți uită de <code>long long</code>. Tu vei fi diferit? Nu. Nu vei fi.",
+  "cerinta": "Se dau două numere întregi <code>a</code> și <code>b</code>. Afișați suma lor. Atât. Nu există nicio capcană. Probabil.",
+  "intrare": "Programul citește de la tastatură numerele <code>a</code> și <code>b</code>, separate printr-un spațiu.",
+  "iesire": "Programul va afișa pe ecran numărul <code>S</code>, suma celor două numere.",
+  "restrictii": [
+    "<code>-2.000.000.000 ≤ a, b ≤ 2.000.000.000</code>",
+    "Dacă ai folosit <code>int</code>, ai pierdut deja puncte. Nu spunem câte. Nici care teste."
+  ],
+  "exemple": [
+    { "in": "666 -660", "out": "6", "expl": "666 + (-660) = 6. Chiar și diavolul știe să adune." }
+  ]
+}

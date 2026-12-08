@@ -1,0 +1,7 @@
+# teste generate (se refac cu build-tests.sh)
+problems/*/tests/
+# evaluari si surse trimise
+data/
+# executabile
+*.exe
+*.o

@@ -1,0 +1,24 @@
+{
+  "id": 6,
+  "titlu": "SortareaSufletelor",
+  "dificultate": "medie",
+  "categorie": "Sortare",
+  "clasa": 9,
+  "fisier": "suflete",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "poveste": "Diavolul are un sistem de evidență. Sufletele pare intră primele, în ordine crescătoare. Cele impare așteaptă, în ordine descrescătoare, pentru că așa vrea el. Nu pune întrebări.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Afișați mai întâi numerele pare în ordine crescătoare, apoi numerele impare în ordine descrescătoare.",
+  "intrare": "Fișierul de intrare <code>suflete.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>suflete.out</code> va conține pe o singură linie cele <code>n</code> numere în ordinea cerută, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "În C++, <code>-7 % 2</code> este <code>-1</code>, nu <code>1</code>. Am pus asta aici din milă. Prima și ultima dată.",
+    "Bubble sort pe 100.000 de numere e o formă de penitență, nu o soluție."
+  ],
+  "exemple": [
+    { "in": "7\n5 -2 6 3 0 -7 8", "out": "-2 0 6 8 5 3 -7", "expl": "Pare crescător: -2 0 6 8. Impare descrescător: 5 3 -7." }
+  ]
+}

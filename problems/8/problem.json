@@ -1,0 +1,23 @@
+{
+  "id": 8,
+  "titlu": "FibonacciInfernal",
+  "dificultate": "dificilă",
+  "categorie": "Exponențiere rapidă",
+  "clasa": 11,
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "poveste": "Iepurii lui Fibonacci au ajuns în iad. Se înmulțesc în continuare. Nimeni nu i-a oprit. Modulo-ul a fost ales cu grijă de cineva care te urăște.",
+  "cerinta": "Se consideră șirul lui Fibonacci: <code>F(0) = 0</code>, <code>F(1) = 1</code>, <code>F(k) = F(k-1) + F(k-2)</code>. Se dă <code>n</code>. Afișați <code>F(n) mod 666013</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran valoarea <code>F(n) mod 666013</code>.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 10<sup>18</sup></code>",
+    "Pentru 60 de puncte, <code>n ≤ 10.000.000</code>. Pentru restul de 40, va trebui să suferi.",
+    "Un <code>for</code> până la <code>10<sup>18</sup></code> se termină cam când se termină și pedeapsa ta."
+  ],
+  "exemple": [
+    { "in": "10", "out": "55", "expl": "0 1 1 2 3 5 8 13 21 34 55. Primele unsprezece, cele ușoare." }
+  ]
+}

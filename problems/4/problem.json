@@ -1,0 +1,23 @@
+{
+  "id": 4,
+  "titlu": "OglindaNeagră",
+  "dificultate": "ușoară",
+  "categorie": "Cifrele unui număr",
+  "clasa": 9,
+  "fisier": "oglinda",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "poveste": "În oglinda neagră din subsolul liceului, fiecare număr se vede invers. Zerourile din față dispar. Ca speranțele tale la olimpiadă.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Afișați oglinditul (răsturnatul) fiecăruia.",
+  "intrare": "Fișierul de intrare <code>oglinda.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>oglinda.out</code> va conține pe o singură linie oglinditele celor <code>n</code> numere, în ordinea citirii, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>0</code> și <code>1.000.000.000</code>",
+    "Oglinditul lui <code>1000</code> este <code>1</code>, nu <code>0001</code>. Oglinda nu e proastă. Tu?"
+  ],
+  "exemple": [
+    { "in": "5\n666 120 7 1000 0", "out": "666 21 7 1 0", "expl": "666 rămâne 666. Unele lucruri nu se schimbă niciodată." }
+  ]
+}

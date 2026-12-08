@@ -1,0 +1,24 @@
+{
+  "id": 9,
+  "titlu": "EvadareaDinIad",
+  "dificultate": "concurs",
+  "categorie": "Grafuri — BFS",
+  "clasa": 11,
+  "fisier": "",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "Comisia Infernală",
+  "poveste": "Ai găsit ieșirea din iad. Problema e că iadul a observat. Focul se întinde, iar tu alergi. Ca în fiecare sesiune.",
+  "cerinta": "Se dă o hartă cu <code>N</code> linii și <code>M</code> coloane. Celulele pot fi: <code>.</code> liber, <code>#</code> zid, <code>S</code> poziția ta, <code>E</code> ieșirea, <code>F</code> foc.<br>La fiecare minut, te muți într-o celulă vecină pe linie sau pe coloană. Tot la fiecare minut, focul se extinde din fiecare celulă arzândă în toate celulele vecine care nu sunt ziduri. Focul nu trece prin ziduri; nici tu.<br>Poți ajunge într-o celulă la minutul <code>t</code> doar dacă focul ajunge acolo strict după minutul <code>t</code>. Determinați numărul minim de minute în care ajungi la ieșire.",
+  "intrare": "Programul citește de la tastatură numerele <code>N</code> și <code>M</code>, apoi <code>N</code> șiruri de câte <code>M</code> caractere, reprezentând harta.",
+  "iesire": "Programul va afișa pe ecran numărul minim de minute, sau mesajul <code>ARZI</code> dacă nu poți scăpa.",
+  "restrictii": [
+    "<code>1 ≤ N, M ≤ 1000</code>",
+    "harta conține exact o celulă <code>S</code> și exact o celulă <code>E</code>; poate conține oricâte celule <code>F</code>, inclusiv niciuna",
+    "Dacă ajungi la ieșire în același minut cu focul, arzi. Așa e regulamentul. Nu l-am scris noi. Ba da, noi l-am scris."
+  ],
+  "exemple": [
+    { "in": "3 4\nS..E\n.##.\nF...", "out": "3", "expl": "Mergi direct spre dreapta în 3 minute. Focul ajunge la ieșire abia la minutul 6. De data asta ai scăpat." },
+    { "in": "5 6\nS..#..\n.#....\n.#.F..\n...#.E\n##....", "out": "ARZI", "expl": "Focul ajunge la ieșire în 3 minute. Tu ai nevoie de cel puțin 8. Ne pare rău. Nu, nu ne pare." }
+  ]
+}
