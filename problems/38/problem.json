@@ -1,0 +1,29 @@
+{
+  "id": 38,
+  "titlu": "RearanjareaDamnată",
+  "dificultate": "medie",
+  "capitol": "cifre",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "cifre",
+    "frecvență"
+  ],
+  "poveste": "Un demon a amestecat cifrele numărului tău. Acum vrea să știe care e cea mai mare și cea mai mică valoare pe care le putea obține. Nu că ar conta. Numărul tău e deja pierdut.",
+  "cerinta": "Se dă un număr natural nenul <code>n</code>. Afișați cel mai mare și cel mai mic număr care se pot obține rearanjând cifrele lui <code>n</code>, astfel încât numărul obținut să nu înceapă cu cifra 0.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran cele două numere, separate printr-un spațiu: întâi cel mai mare, apoi cel mai mic.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 10<sup>18</sup></code>",
+    "Cel mai mic număr nu poate începe cu 0. Zerourile de la început sunt considerate trișare."
+  ],
+  "exemple": [
+    {
+      "in": "3051",
+      "out": "5310 1035",
+      "expl": "Cifrele 0, 1, 3, 5. Maximul: 5310. Minimul nu poate începe cu 0, deci începe cu 1: 1035."
+    }
+  ]
+}

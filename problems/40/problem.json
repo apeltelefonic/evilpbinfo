@@ -1,0 +1,29 @@
+{
+  "id": 40,
+  "titlu": "DescompunereaDamnată",
+  "dificultate": "medie",
+  "capitol": "divizibilitate",
+  "fisier": "descompunere",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "factori primi",
+    "radical"
+  ],
+  "poveste": "Orice număr poate fi rupt în bucăți prime. Diavolul face asta zilnic, cu suflete. Cu numere e mai curat.",
+  "cerinta": "Se dă un număr natural <code>n ≥ 2</code>. Afișați descompunerea lui <code>n</code> în factori primi: pentru fiecare factor prim <code>p</code>, în ordine crescătoare, se afișează <code>p</code> și exponentul lui.",
+  "intrare": "Fișierul de intrare <code>descompunere.in</code> conține numărul <code>n</code>.",
+  "iesire": "Fișierul de ieșire <code>descompunere.out</code> va conține câte o linie pentru fiecare factor prim, în ordine crescătoare, cu factorul și exponentul separate printr-un spațiu.",
+  "restrictii": [
+    "<code>2 ≤ n ≤ 10<sup>12</sup></code>",
+    "Dacă după ce ai încercat toți divizorii până la radical a mai rămas ceva mai mare decât 1, acel ceva e prim. Și singur. Nu-l uita."
+  ],
+  "exemple": [
+    {
+      "in": "666",
+      "out": "2 1\n3 2\n37 1",
+      "expl": "666 = 2 · 3<sup>2</sup> · 37. Fiecare bucată e primă. Fiara e descompusă."
+    }
+  ]
+}

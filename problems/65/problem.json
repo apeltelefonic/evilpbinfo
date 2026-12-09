@@ -1,0 +1,31 @@
+{
+  "id": 65,
+  "titlu": "GemeniiBlestemați",
+  "dificultate": "dificilă",
+  "capitol": "functii",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "funcții",
+    "ciurul lui Eratostene",
+    "sume parțiale"
+  ],
+  "poveste": "Doi primi care stau la distanță 2 unul de altul se numesc gemeni. În iad, gemenii sunt despărțiți la naștere și puși să se caute o veșnicie. Comisia Infernală vrea să știe, pentru fiecare interval, câte perechi de gemeni s-ar putea totuși regăsi.",
+  "cerinta": "Se dau <code>q</code> întrebări, fiecare formată din două numere <code>a</code> și <code>b</code>. Pentru fiecare întrebare determinați câte perechi de numere prime <code>(p, p+2)</code> există cu <code>a ≤ p</code> și <code>p + 2 ≤ b</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>q</code>, apoi <code>q</code> perechi de numere naturale <code>a b</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii; linia <code>i</code> conține răspunsul la întrebarea <code>i</code>.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ a ≤ b ≤ 1.000.000</code>",
+    "o soluție care testează primalitatea separat pentru fiecare întrebare va fi despărțită de punctaj, ca gemenii."
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 20\n5 13\n14 16",
+      "out": "4\n2\n0",
+      "expl": "În [1,20] sunt perechile (3,5), (5,7), (11,13), (17,19). În [5,13] rămân doar (5,7) și (11,13). În [14,16] nu e nicio pereche: 15 nu e prim, oricât s-ar strădui."
+    }
+  ]
+}

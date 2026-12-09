@@ -1,0 +1,30 @@
+{
+  "id": 72,
+  "titlu": "PactulComun",
+  "dificultate": "ușoară",
+  "capitol": "divide-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "divide et impera",
+    "cmmdc"
+  ],
+  "poveste": "Fiecare suflet a semnat un pact pentru un număr de ani. Diavolul vrea o singură unitate de măsură care să împartă exact toate pactele. Și o vrea calculată pe jumătăți, ca să-i ia mai mult timp contabilului.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere naturale nenule. Folosind metoda <i>divide et impera</i> (cmmdc-ul unei jumătăți, cmmdc-ul celeilalte, apoi cmmdc-ul lor), determinați cel mai mare divizor comun al tuturor elementelor.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale nenule.",
+  "iesire": "Programul va afișa pe ecran cel mai mare divizor comun al celor <code>n</code> numere.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>10<sup>18</sup></code>",
+    "Dacă răspunsul e 1, pactele nu au nimic în comun. Ca tine și nota 10."
+  ],
+  "exemple": [
+    {
+      "in": "6\n12 18 30 42 66 666",
+      "out": "6",
+      "expl": "Toate numerele se împart exact la 6 și la nimic mai mare. Contabilul a obosit oricum."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 56,
+  "titlu": "IzgonireaCelorMari",
+  "dificultate": "ușoară",
+  "capitol": "stergeri-inserari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "ștergere",
+    "maxim"
+  ],
+  "poveste": "Demonii cei mai mari se cred prea importanți. Lucifer a decis să-i izgonească pe toți cei care au puterea maximă. Ceilalți demoni aplaudă, dar în secret se tem că urmează ei.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Ștergeți din vector toate elementele egale cu valoarea maximă și afișați vectorul rezultat. Dacă vectorul devine vid, afișați <code>GOL</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran elementele rămase, în ordinea inițială, separate prin câte un spațiu, sau mesajul <code>GOL</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "dacă toți sunt egali, toți sunt maximi. Democrație infernală."
+  ],
+  "exemple": [
+    {
+      "in": "7\n3 9 1 9 -2 9 5",
+      "out": "3 1 -2 5",
+      "expl": "Maximul este 9 și apare de trei ori. Toți trei sunt izgoniți simultan, ca să nu se certe cine pleacă primul."
+    }
+  ]
+}

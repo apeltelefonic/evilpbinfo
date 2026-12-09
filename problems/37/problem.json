@@ -1,0 +1,34 @@
+{
+  "id": 37,
+  "titlu": "CifrelePare",
+  "dificultate": "ușoară",
+  "capitol": "cifre",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "cifre",
+    "construire număr"
+  ],
+  "poveste": "Cifrele impare au fost exilate. Doar cifrele pare au voie să rămână în număr, în aceeași ordine. Zerourile de la început dispar oricum. Nimeni nu le-a observat vreodată.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Construiți numărul format din cifrele pare ale lui <code>n</code>, în ordinea în care apar în <code>n</code>. Dacă <code>n</code> nu are nicio cifră pară, afișați <code>-1</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran numărul construit (fără zerouri nesemnificative), sau <code>-1</code>.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 10<sup>18</sup></code>",
+    "Cifra 0 este pară. Știm, e o surpriză pentru mulți."
+  ],
+  "exemple": [
+    {
+      "in": "1024",
+      "out": "24",
+      "expl": "Cifrele pare sunt 0, 2, 4. Numărul 024 se scrie 24. Zeroul a fost pară degeaba."
+    },
+    {
+      "in": "1357",
+      "out": "-1",
+      "expl": "Nicio cifră pară. Toate au fost exilate. Număr gol."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 42,
+  "titlu": "TribonacciDinIad",
+  "dificultate": "medie",
+  "capitol": "siruri-generate",
+  "fisier": "tribo",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "recurențe",
+    "modulo"
+  ],
+  "poveste": "Fibonacci aduna doi termeni. Diavolul a considerat că e prea puțin și a adăugat al treilea. Apoi a cerut termenul cu numărul un milion și a plecat la masă.",
+  "cerinta": "Șirul <code>T</code> este definit astfel: <code>T<sub>0</sub> = 0</code>, <code>T<sub>1</sub> = 0</code>, <code>T<sub>2</sub> = 1</code>, iar <code>T<sub>n</sub> = T<sub>n-1</sub> + T<sub>n-2</sub> + T<sub>n-3</sub></code> pentru <code>n ≥ 3</code>. Se dă <code>n</code>; afișați <code>T<sub>n</sub></code> modulo <code>666013</code>.",
+  "intrare": "Fișierul de intrare <code>tribo.in</code> conține numărul <code>n</code>.",
+  "iesire": "Fișierul de ieșire <code>tribo.out</code> va conține valoarea <code>T<sub>n</sub> mod 666013</code>.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 1.000.000</code>",
+    "Termenii cresc mai repede decât datoriile tale. Fără <code>mod</code> nu încap în nimic.",
+    "Pentru <code>n</code> cu adevărat mare, vezi capitolul de exponențiere. Dacă supraviețuiești până acolo."
+  ],
+  "exemple": [
+    {
+      "in": "10",
+      "out": "81",
+      "expl": "Șirul: 0, 0, 1, 1, 2, 4, 7, 13, 24, 44, 81. Al zecelea termen e 81, mult sub 666013."
+    }
+  ]
+}

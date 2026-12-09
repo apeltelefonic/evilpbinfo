@@ -1,0 +1,35 @@
+{
+  "id": 36,
+  "titlu": "ProfitulInfernal",
+  "dificultate": "dificilă",
+  "capitol": "maxime",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "minim prefix",
+    "o singură parcurgere"
+  ],
+  "poveste": "Diavolul face comerț cu suflete. Prețul unui suflet se schimbă în fiecare zi. Vrea să cumpere într-o zi și să vândă într-o zi ulterioară. Uneori pierde bani. Atunci cineva din contabilitate pierde altceva.",
+  "cerinta": "Se dau <code>n</code> numere întregi <code>a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub></code>, prețurile din fiecare zi. Determinați valoarea maximă a expresiei <code>a<sub>j</sub> - a<sub>i</sub></code>, cu <code>i &lt; j</code>. Atenție: tranzacția este obligatorie, deci rezultatul poate fi negativ.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi cele <code>n</code> numere.",
+  "iesire": "Programul va afișa pe ecran valoarea maximă cerută.",
+  "restrictii": [
+    "<code>2 ≤ n ≤ 1.000.000</code>",
+    "<code>-10<sup>9</sup> ≤ a<sub>i</sub> ≤ 10<sup>9</sup></code>",
+    "Două <code>for</code>-uri imbricate fac 10<sup>12</sup> pași. Contabilul care a încercat asta încă rulează."
+  ],
+  "exemple": [
+    {
+      "in": "6\n7 1 5 3 6 4",
+      "out": "5",
+      "expl": "Cumpără în ziua 2 la prețul 1, vinde în ziua 5 la prețul 6. Profit 5."
+    },
+    {
+      "in": "3\n5 4 1",
+      "out": "-1",
+      "expl": "Prețul doar scade. Cea mai mică pierdere: cumperi la 5, vinzi la 4. Contabilul trăiește. Deocamdată."
+    }
+  ]
+}

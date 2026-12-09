@@ -1,0 +1,31 @@
+{
+  "id": 81,
+  "titlu": "CatalogulPăcătoșilor",
+  "dificultate": "ușoară",
+  "capitol": "struct",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "struct",
+    "maxim"
+  ],
+  "poveste": "Fiecare păcătos are o fișă: numele și numărul de păcate. Prof. Belzebut vrea să-l premieze pe cel mai harnic. Premiul este, evident, încă o eternitate.",
+  "cerinta": "Se dau <code>n</code> păcătoși, fiecare cu un nume și un număr de păcate. Afișați numele și numărul de păcate ale păcătosului cu cele mai multe păcate. Dacă sunt mai mulți, se afișează primul în ordinea citirii.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> linii, fiecare conținând un nume și un număr natural, separate printr-un spațiu.",
+  "iesire": "Programul va afișa pe ecran numele și numărul de păcate cerute, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "numele conțin între <code>1</code> și <code>30</code> de litere mari și mici ale alfabetului englez",
+    "numărul de păcate este cuprins între <code>0</code> și <code>1.000.000.000</code>",
+    "un păcătos cu 0 păcate a ajuns aici din greșeală. Nu contează, rămâne."
+  ],
+  "exemple": [
+    {
+      "in": "4\nGigel 13\nIonel 666\nMaria 666\nCostel 7",
+      "out": "Ionel 666",
+      "expl": "Ionel și Maria au amândoi 666 de păcate, dar Ionel a fost citit primul. Maria va contesta. Contestațiile se soluționează în 1000 de ani."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 78,
+  "titlu": "CuvântulCelMaiLung",
+  "dificultate": "ușoară",
+  "capitol": "cuvinte",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "cuvinte",
+    "maxim"
+  ],
+  "poveste": "În iad, cine rostește cel mai lung cuvânt la judecată primește cel mai lung chin. Demonul grefier trebuie să găsească vinovatul repede, că are pauză de masă.",
+  "cerinta": "Se dă un text format din cuvinte. Afișați cel mai lung cuvânt din text. Dacă există mai multe cuvinte de lungime maximă, se afișează primul dintre ele.",
+  "intrare": "Programul citește de la tastatură o singură linie, conținând textul.",
+  "iesire": "Programul va afișa pe ecran cuvântul cerut.",
+  "restrictii": [
+    "textul conține între <code>1</code> și <code>10.000</code> de caractere",
+    "textul conține doar litere mari și mici ale alfabetului englez și spații",
+    "cuvintele sunt separate prin unul sau mai multe spații; pot exista spații la începutul și la sfârșitul liniei; textul conține cel puțin un cuvânt",
+    "grefierul nu face diferența între litere mari și mici. Le urăște pe toate la fel."
+  ],
+  "exemple": [
+    {
+      "in": "Iadul este Infinit si Eternal",
+      "out": "Infinit",
+      "expl": "„Infinit” și „Eternal” au câte 7 litere. Câștigă primul, cum e și corect: infinitul a fost primul."
+    }
+  ]
+}

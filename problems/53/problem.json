@@ -1,0 +1,30 @@
+{
+  "id": 53,
+  "titlu": "PăcatulPreferat",
+  "dificultate": "medie",
+  "capitol": "frecventa",
+  "fisier": "pacat",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "vector de frecvență",
+    "maxim"
+  ],
+  "poveste": "Fiecare suflet are un număr de păcat înscris în dosar. Lucifer vrea să știe care e păcatul cel mai popular din acest secol, ca să-i mărească prețul.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Determinați valoarea care apare de cele mai multe ori și numărul ei de apariții. Dacă mai multe valori au același număr maxim de apariții, se alege cea mai mică dintre ele.",
+  "intrare": "Fișierul de intrare <code>pacat.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>pacat.out</code> va conține valoarea cerută și numărul de apariții, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 500.000</code>",
+    "numerele sunt cel mult <code>1.000.000</code>",
+    "la egalitate câștigă cel mai mic. E singurul loc din iad unde contează să fii mic."
+  ],
+  "exemple": [
+    {
+      "in": "9\n3 66 3 66 1 66 3 0 0",
+      "out": "3 3",
+      "expl": "Atât 3 cât și 66 apar de trei ori. Câștigă 3, fiind mai mic. 66 face contestație. Respinsă."
+    }
+  ]
+}

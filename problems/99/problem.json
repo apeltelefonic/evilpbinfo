@@ -1,0 +1,32 @@
+{
+  "id": 99,
+  "titlu": "OrdineaChinurilor",
+  "dificultate": "concurs",
+  "capitol": "dfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "sortare topologică",
+    "coadă de priorități",
+    "grafuri orientate"
+  ],
+  "poveste": "Fiecare suflet trebuie să treacă prin n chinuri. Unele chinuri au condiții: nu poți fi fiert înainte să fi fost marinat. Lucifer, pedant, vrea programul de tortură cel mai mic lexicografic.",
+  "cerinta": "Se dau <code>n</code> chinuri numerotate de la <code>1</code> la <code>n</code> și <code>m</code> condiții de forma <code>x y</code>: chinul <code>x</code> trebuie aplicat înaintea chinului <code>y</code>. Determinați ordinea în care se aplică toate cele <code>n</code> chinuri, fiecare exact o dată, care respectă toate condițiile și este cea mai mică din punct de vedere lexicografic.",
+  "intrare": "Programul citește de la tastatură numerele <code>n m</code>, apoi <code>m</code> perechi <code>x y</code>.",
+  "iesire": "Programul va afișa pe ecran cele <code>n</code> numere ale ordinii cerute, separate prin câte un spațiu, sau mesajul <code>IMPOSIBIL</code> dacă nu există nicio ordine validă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>x ≠ y</code>; condițiile se pot repeta",
+    "Dacă nu există ordine validă, sufletul e scutit. Glumim. Primește toate chinurile deodată."
+  ],
+  "exemple": [
+    {
+      "in": "5 4\n3 1\n5 1\n1 2\n4 2",
+      "out": "3 4 5 1 2",
+      "expl": "La început pot începe doar 3, 4 sau 5. Alegem mereu cel mai mic chin disponibil: 3, apoi 4, apoi 5; abia acum 1 e permis, iar după el vine 2."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 43,
+  "titlu": "UltimulJudecător",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-vectori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "parcurgere",
+    "numărare"
+  ],
+  "poveste": "Sufletele stau la coadă în fața porții. Ultimul din coadă e judecătorul de serviciu (a pierdut la zaruri). El vrea să știe câți dintre cei din fața lui au mai puține păcate decât el, ca să-i invidieze.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Determinați câte elemente ale vectorului sunt strict mai mici decât ultimul element.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran un singur număr, reprezentând răspunsul.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "ultimul element nu se numără pe sine. Nici măcar în iad nu ești mai mic decât tine însuți."
+  ],
+  "exemple": [
+    {
+      "in": "7\n13 4 66 7 1 9 8",
+      "out": "3",
+      "expl": "Ultimul element este 8. Mai mici decât el sunt 4, 7 și 1. Judecătorul e mulțumit: are pe cine să disprețuiască."
+    }
+  ]
+}

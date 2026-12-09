@@ -1,0 +1,30 @@
+{
+  "id": 93,
+  "titlu": "RătăcireaCondamnatului",
+  "dificultate": "dificilă",
+  "capitol": "backtracking-diverse",
+  "fisier": "drumuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "backtracking",
+    "labirint",
+    "drumuri"
+  ],
+  "poveste": "Un condamnat intră în labirintul iadului prin colțul stânga-sus și trebuie să iasă prin colțul dreapta-jos. Nu are voie să treacă de două ori prin aceeași cameră (camerele se închid în urma lui). Diavolul pariază pe numărul de trasee posibile.",
+  "cerinta": "Se dă o matrice <code>n × m</code> cu celule libere (<code>.</code>) și ziduri (<code>#</code>). Din celula curentă se poate merge în una dintre cele 4 celule vecine pe linie sau coloană, dacă este liberă. Determinați numărul de drumuri de la celula <code>(1, 1)</code> la celula <code>(n, m)</code> care nu trec de două ori prin aceeași celulă.",
+  "intrare": "Fișierul de intrare <code>drumuri.in</code> conține pe prima linie <code>n</code> și <code>m</code>, apoi <code>n</code> linii a câte <code>m</code> caractere din mulțimea <code>{. #}</code>, fără spații.",
+  "iesire": "Fișierul de ieșire <code>drumuri.out</code> va conține numărul de drumuri. Dacă celula de start sau cea de final este zid, răspunsul este <code>0</code>. Dacă <code>n = m = 1</code> și celula este liberă, răspunsul este <code>1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 6</code>",
+    "Ieșirea există. Uneori. Nu te baza pe asta."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n...\n.#.\n...",
+      "out": "2",
+      "expl": "Zidul din mijloc lasă doar două trasee: pe marginea de sus și dreapta, sau pe marginea din stânga și jos."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 50,
+  "titlu": "ChinulMaxim",
+  "dificultate": "medie",
+  "capitol": "secvente",
+  "fisier": "chin",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "secvență de sumă maximă",
+    "Kadane"
+  ],
+  "poveste": "Fiecare zi din iad aduce o cantitate de suferință (uneori negativă, când diavolul e în concediu). Inspectorul vrea perioada continuă cu suferința totală maximă, ca s-o pună pe afiș.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi. Determinați suma maximă a unei secvențe nevide de elemente consecutive.",
+  "intrare": "Fișierul de intrare <code>chin.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>chin.out</code> va conține suma maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 300.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "secvența vidă nu există. Nu poți scăpa nefăcând nimic."
+  ],
+  "exemple": [
+    {
+      "in": "8\n-2 6 -1 6 -20 3 3 1",
+      "out": "11",
+      "expl": "Secvența 6 -1 6 are suma 11. Zilele 3 3 1 au doar 7, deci afișul rămâne la prima."
+    }
+  ]
+}

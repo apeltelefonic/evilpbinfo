@@ -1,0 +1,30 @@
+{
+  "id": 47,
+  "titlu": "RegistrulDamnaților",
+  "dificultate": "medie",
+  "capitol": "cautare-binara",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "căutare binară",
+    "prima apariție"
+  ],
+  "poveste": "Registrul damnaților e sortat după numărul de păcate. Când cineva întreabă de un număr, arhivarul trebuie să spună pe ce poziție apare prima dată. Arhivarul e leneș și nu citește registrul de la cap.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi, ordonat crescător (nu neapărat strict), și <code>q</code> întrebări. Pentru fiecare întrebare <code>x</code>, afișați poziția primei apariții a lui <code>x</code> în vector (pozițiile sunt numerotate de la <code>1</code>), sau <code>-1</code> dacă <code>x</code> nu apare.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi ordonate crescător, apoi numărul <code>q</code>, apoi <code>q</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran răspunsurile la întrebări, câte unul pe linie.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "toate numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "căutarea liniară e permisă doar în purgatoriu."
+  ],
+  "exemple": [
+    {
+      "in": "7\n1 3 3 3 6 6 9\n4\n3 6 2 9",
+      "out": "2\n5\n-1\n7",
+      "expl": "3 apare prima dată pe poziția 2, 6 pe poziția 5, 2 nu există (norocosul), iar 9 e ultimul, pe poziția 7."
+    }
+  ]
+}

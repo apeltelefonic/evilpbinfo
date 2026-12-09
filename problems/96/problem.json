@@ -1,0 +1,33 @@
+{
+  "id": 96,
+  "titlu": "ZvonulInfernal",
+  "dificultate": "medie",
+  "capitol": "bfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "BFS",
+    "mai multe surse",
+    "grafuri neorientate"
+  ],
+  "poveste": "În iad, bârfa circulă mai repede decât focul. Câțiva demoni au aflat că lucrarea de control se dă mâine și fiecare spune vestea tuturor cunoscuților, în fiecare minut. Vrem să știm cât durează până când nimeni nu mai doarme liniștit.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri (demoni) și <code>m</code> muchii (cunoștințe). La minutul <code>0</code>, <code>k</code> demoni dați cunosc zvonul. La fiecare minut, fiecare demon care cunoaște zvonul îl transmite tuturor vecinilor săi. Determinați după câte minute cunosc zvonul toți demonii.",
+  "intrare": "Programul citește de la tastatură numerele <code>n m k</code>, apoi <code>k</code> numere reprezentând demonii care cunosc inițial zvonul, apoi <code>m</code> perechi <code>x y</code>, reprezentând muchiile.",
+  "iesire": "Programul va afișa pe ecran numărul minim de minute după care toți demonii cunosc zvonul, sau <code>-1</code> dacă există demoni la care zvonul nu ajunge niciodată.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ k ≤ n</code>; demonii inițiali pot apărea de mai multe ori în listă",
+    "pot exista muchii multiple și bucle",
+    "Demonii fără prieteni nu află nimic. E singurul avantaj al singurătății."
+  ],
+  "exemple": [
+    {
+      "in": "7 7 2\n1 6\n1 2\n2 3\n3 4\n4 5\n6 7\n7 5\n2 6",
+      "out": "3",
+      "expl": "Minutul 1: află 2 și 7. Minutul 2: află 3 și 5. Minutul 3: află și 4, ultimul care încă spera la o noapte liniștită."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 107,
+  "titlu": "DiametrulIadului",
+  "dificultate": "dificilă",
+  "capitol": "arbori",
+  "fisier": "diametru",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "arbori ponderați",
+    "diametru",
+    "parcurgeri"
+  ],
+  "poveste": "Tunelurile iadului formează un arbore: între oricare două peșteri există un singur drum. Lucifer vrea să organizeze un maraton pe cel mai lung traseu posibil. Participarea e obligatorie.",
+  "cerinta": "Se dă un arbore cu <code>n</code> noduri și muchii cu lungimi pozitive. Determinați lungimea celui mai lung drum dintre două noduri ale arborelui.",
+  "intrare": "Fișierul de intrare <code>diametru.in</code> conține pe prima linie numărul <code>n</code>, iar pe următoarele <code>n - 1</code> linii câte un triplet <code>x y c</code>, reprezentând o muchie între <code>x</code> și <code>y</code> de lungime <code>c</code>.",
+  "iesire": "Fișierul de ieșire <code>diametru.out</code> va conține lungimea maximă cerută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>",
+    "dacă <code>n = 1</code>, răspunsul este <code>0</code>",
+    "Rezultatul poate depăși int. Maratonul, la fel, depășește orice limită de bun-simț."
+  ],
+  "exemple": [
+    {
+      "in": "6\n1 2 3\n2 3 4\n2 4 2\n4 5 6\n1 6 1",
+      "out": "12",
+      "expl": "Traseul cel mai lung este 3 → 2 → 4 → 5, de lungime 4 + 2 + 6 = 12. Apă se dă la kilometrul 13."
+    }
+  ]
+}

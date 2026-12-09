@@ -1,0 +1,32 @@
+{
+  "id": 106,
+  "titlu": "IerarhiaDiavolească",
+  "dificultate": "medie",
+  "capitol": "arbori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "arbori cu rădăcină",
+    "vector de tați",
+    "înălțime"
+  ],
+  "poveste": "Organigrama iadului e un arbore: fiecare demon are exact un șef, mai puțin Șeful Suprem. Departamentul de resurse inumane vrea trei cifre pentru raportul anual.",
+  "cerinta": "Se dă un arbore cu rădăcină cu <code>n</code> noduri, prin vectorul de tați. Determinați rădăcina, numărul de frunze (noduri fără fii) și înălțimea arborelui (numărul maxim de muchii de pe un drum de la rădăcină la un nod).",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere: al <code>i</code>-lea este tatăl nodului <code>i</code>, sau <code>0</code> dacă <code>i</code> este rădăcina.",
+  "iesire": "Programul va afișa pe ecran, pe trei linii: rădăcina, numărul de frunze și înălțimea arborelui.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "vectorul dat descrie corect un arbore cu exact o rădăcină",
+    "dacă <code>n = 1</code>, rădăcina este și frunză, iar înălțimea este <code>0</code>",
+    "Frunzele fac toată munca. Ca în orice ierarhie."
+  ],
+  "exemple": [
+    {
+      "in": "7\n2 0 2 1 1 3 4",
+      "out": "2\n3\n3",
+      "expl": "Șeful Suprem este 2. Frunzele (cei care muncesc) sunt 5, 6 și 7. Cel mai lung lanț de comandă este 2 → 1 → 4 → 7, adică 3 muchii de birocrație."
+    }
+  ]
+}

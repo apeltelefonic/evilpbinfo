@@ -1,0 +1,29 @@
+{
+  "id": 52,
+  "titlu": "SufleteSolitare",
+  "dificultate": "ușoară",
+  "capitol": "frecventa",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "vector de frecvență"
+  ],
+  "poveste": "Majoritatea sufletelor vin în iad în grup (familii, colegi de birou, comisii de examen). Câteva vin singure. Pe acelea demonii le găsesc mai interesante.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Afișați, în ordine crescătoare, valorile care apar exact o dată. Dacă nu există nicio astfel de valoare, afișați <code>NIMENI</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran valorile care apar o singură dată, în ordine crescătoare, separate prin câte un spațiu, sau mesajul <code>NIMENI</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1000</code>",
+    "să nu sortezi. Te vede Prof. Belzebut."
+  ],
+  "exemple": [
+    {
+      "in": "8\n6 13 6 0 666 13 7 6",
+      "out": "0 7 666",
+      "expl": "6 vine în grup de trei, 13 în pereche. Singuri: 0, 7 și 666. 666 e singur prin alegere."
+    }
+  ]
+}

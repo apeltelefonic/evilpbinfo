@@ -1,0 +1,30 @@
+{
+  "id": 85,
+  "titlu": "UrmătorulDemonMaiMare",
+  "dificultate": "medie",
+  "capitol": "stive-cozi",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "stivă",
+    "next greater element"
+  ],
+  "poveste": "<code>n</code> demoni stau la coadă, fiecare cu o putere. Fiecare demon vrea să știe primul demon din spatele lui care e mai puternic decât el, ca să știe de cine să se teamă.",
+  "cerinta": "Se dă un șir de <code>n</code> numere naturale. Pentru fiecare poziție <code>i</code>, afișați valoarea primului element aflat la dreapta lui <code>i</code> care este strict mai mare decât elementul de pe poziția <code>i</code>, sau <code>-1</code> dacă nu există un astfel de element.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran <code>n</code> numere, separate prin câte un spațiu, reprezentând răspunsurile pentru pozițiile <code>1, 2, ..., n</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>1</code> și <code>1.000.000.000</code>",
+    "soluția cu două for-uri merge excelent pe șiruri descrescătoare. Ghici ce teste avem."
+  ],
+  "exemple": [
+    {
+      "in": "6\n3 1 4 1 5 9",
+      "out": "4 4 5 5 9 -1",
+      "expl": "Primul mai mare decât 3 este 4, decât 1 este 4, decât 4 este 5 și tot așa. Demonul cu puterea 9 nu se teme de nimeni. Deocamdată."
+    }
+  ]
+}

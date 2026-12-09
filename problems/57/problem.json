@@ -1,0 +1,31 @@
+{
+  "id": 57,
+  "titlu": "RădăcinileRăului",
+  "dificultate": "medie",
+  "capitol": "stergeri-inserari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "inserare",
+    "pătrate perfecte"
+  ],
+  "poveste": "Orice rău are o rădăcină. Inspectorii iadului au decis ca, lângă fiecare număr care este pătrat perfect, să fie scrisă și rădăcina lui, ca să știe toată lumea de unde a pornit totul.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere naturale. După fiecare element care este pătrat perfect, inserați în vector rădăcina lui pătrată. Afișați vectorul obținut.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran elementele vectorului obținut, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000</code>",
+    "elementele inserate nu se mai verifică. Rădăcina rădăcinii e treaba altui departament.",
+    "<code>sqrt</code> pe numere mari minte uneori. Ca toată lumea pe aici."
+  ],
+  "exemple": [
+    {
+      "in": "5\n16 7 1 0 10",
+      "out": "16 4 7 1 1 0 0 10",
+      "expl": "16 primește un 4, iar 1 și 0 sunt pătrate perfecte și își sunt singuri rădăcină. 7 și 10 rămân fără rădăcini, ca niște buruieni."
+    }
+  ]
+}

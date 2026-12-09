@@ -1,0 +1,30 @@
+{
+  "id": 70,
+  "titlu": "UltimaCifrăDinCazan",
+  "dificultate": "medie",
+  "capitol": "exponentiere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "exponențiere rapidă",
+    "ultima cifră"
+  ],
+  "poveste": "Fiecare cazan are o putere <code>a<sup>b</sup></code> de ardere. Comisia Infernală adună puterile tuturor cazanelor, dar contabilul are un calculator cu un singur ecran de o cifră. Restul cifrelor ard oricum.",
+  "cerinta": "Se dau <code>n</code> perechi de numere naturale <code>(a<sub>i</sub>, b<sub>i</sub>)</code>. Determinați ultima cifră a sumei <code>a<sub>1</sub><sup>b<sub>1</sub></sup> + a<sub>2</sub><sup>b<sub>2</sub></sup> + ... + a<sub>n</sub><sup>b<sub>n</sub></sup></code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> perechi de numere naturale <code>a b</code>.",
+  "iesire": "Programul va afișa pe ecran ultima cifră a sumei.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ a, b ≤ 10<sup>18</sup></code>",
+    "<code>0<sup>0</sup> = 1</code>. Nu face scandal."
+  ],
+  "exemple": [
+    {
+      "in": "3\n2 10\n7 3\n0 0",
+      "out": "8",
+      "expl": "1024 + 343 + 1 = 1368, cu ultima cifră 8. Contabilul a ghicit-o din prima și a fost retrogradat pentru noroc."
+    }
+  ]
+}

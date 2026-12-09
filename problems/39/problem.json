@@ -1,0 +1,35 @@
+{
+  "id": 39,
+  "titlu": "MultipliiFiarei",
+  "dificultate": "ușoară",
+  "capitol": "divizibilitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "divizibilitate",
+    "numărare"
+  ],
+  "poveste": "Fiara iubește multiplii lui <code>k</code>. Ți-a dat un interval și vrea să știe câți multipli are acolo. Dacă îi numeri pe rând, vei termina după ce se răcește iadul.",
+  "cerinta": "Se dau numerele naturale <code>a</code>, <code>b</code>, <code>k</code>. Determinați câte numere din intervalul <code>[a, b]</code> sunt divizibile cu <code>k</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>a</code>, <code>b</code>, <code>k</code>.",
+  "iesire": "Programul va afișa pe ecran numărul cerut.",
+  "restrictii": [
+    "<code>1 ≤ a ≤ b ≤ 10<sup>18</sup></code>",
+    "<code>1 ≤ k ≤ 10<sup>18</sup></code>",
+    "Iadul nu se răcește. Am verificat. Folosește formula."
+  ],
+  "exemple": [
+    {
+      "in": "1 1000 666",
+      "out": "1",
+      "expl": "În [1, 1000] singurul multiplu de 666 este chiar 666. Fiara e mulțumită."
+    },
+    {
+      "in": "10 100 7",
+      "out": "13",
+      "expl": "Multiplii lui 7 între 10 și 100: 14, 21, …, 98. Sunt 13."
+    }
+  ]
+}

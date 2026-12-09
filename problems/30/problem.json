@@ -1,0 +1,35 @@
+{
+  "id": 30,
+  "titlu": "IntervaleleDamnării",
+  "dificultate": "medie",
+  "capitol": "decizie",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "intervale",
+    "intersecție",
+    "long long"
+  ],
+  "poveste": "Doi demoni păzesc fiecare câte o porțiune din Drumul Pierzaniei. Sufletele de pe porțiunea comună sunt păzite de amândoi și, deci, de niciunul, pentru că fiecare crede că le păzește celălalt.",
+  "cerinta": "Se dau patru numere întregi <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>. Primul demon păzește toate numerele întregi dintre <code>a</code> și <code>b</code> (inclusiv), al doilea pe cele dintre <code>c</code> și <code>d</code> (inclusiv). Atenție: capetele nu sunt neapărat date în ordine crescătoare. Determinați câte numere întregi sunt păzite de ambii demoni.",
+  "intrare": "Programul citește de la tastatură numerele <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de numere întregi comune, sau mesajul <code>DISJUNCTE</code> dacă nu există niciunul.",
+  "restrictii": [
+    "<code>-10<sup>18</sup> ≤ a, b, c, d ≤ 10<sup>18</sup></code>",
+    "Răspunsul poate depăși 10<sup>18</sup>, dar încape în <code>long long</code>. La limită. Ca tine la examen."
+  ],
+  "exemple": [
+    {
+      "in": "1 10 15 5",
+      "out": "6",
+      "expl": "Primul păzește [1, 10], al doilea [5, 15]. Comune: 5, 6, 7, 8, 9, 10."
+    },
+    {
+      "in": "3 -2 4 8",
+      "out": "DISJUNCTE",
+      "expl": "[-2, 3] și [4, 8] nu au nimic în comun. Ca demonii între ei."
+    }
+  ]
+}

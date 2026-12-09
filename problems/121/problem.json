@@ -1,0 +1,30 @@
+{
+  "id": 121,
+  "titlu": "NumărulFiarei",
+  "dificultate": "dificilă",
+  "capitol": "greedy-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "greedy",
+    "stivă",
+    "cifre"
+  ],
+  "poveste": "Fiara are un număr uriaș tatuat pe frunte și i se permite să-și ardă exact <code>k</code> cifre. Vrea ca ce rămâne să fie cât mai mare, ca să intimideze.",
+  "cerinta": "Se dă un număr cu <code>n</code> cifre (fără zerouri la început). Ștergeți exact <code>k</code> cifre, fără a schimba ordinea celorlalte, astfel încât numărul rămas să fie maxim. Afișați cele <code>n − k</code> cifre rămase.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>, apoi numărul de <code>n</code> cifre.",
+  "iesire": "Programul va afișa pe ecran cifrele rămase, fără spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>, <code>0 ≤ k &lt; n</code>",
+    "Numărul nu încape în niciun tip de date. Nici în <code>long double</code>. Nici în suflet."
+  ],
+  "exemple": [
+    {
+      "in": "6 2\n616166",
+      "out": "6666",
+      "expl": "Ștergem cei doi de 1. Rămâne 6666, cel mai mare număr posibil din 4 cifre."
+    }
+  ]
+}

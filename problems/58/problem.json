@@ -1,0 +1,30 @@
+{
+  "id": 58,
+  "titlu": "RândulFierbinte",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-matrice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "matrice",
+    "sume pe linii"
+  ],
+  "poveste": "În sala cazanelor, cazanele sunt așezate pe <code>n</code> rânduri a câte <code>m</code> cazane. Lucifer vrea să stea lângă rândul cel mai fierbinte. Are reumatism.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, cu elemente numere întregi. Determinați linia cu suma elementelor maximă. Dacă sunt mai multe, se alege cea cu indicele cel mai mic. Liniile sunt numerotate de la <code>1</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>m</code>, apoi elementele matricei, linie cu linie.",
+  "iesire": "Programul va afișa pe ecran indicele liniei și suma elementelor ei, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 500</code>",
+    "elementele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "temperaturile negative există. E iadul de la etajul 9, unde e frig."
+  ],
+  "exemple": [
+    {
+      "in": "3 4\n1 2 3 4\n10 -5 0 5\n6 6 -6 4",
+      "out": "1 10",
+      "expl": "Sumele sunt 10, 10 și 10. Toate egale! Câștigă linia 1 pentru că a venit prima. Lucifer e dezamăgit de lipsa de dramă."
+    }
+  ]
+}

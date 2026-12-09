@@ -1,0 +1,30 @@
+{
+  "id": 91,
+  "titlu": "DameleDinCazane",
+  "dificultate": "medie",
+  "capitol": "backtracking-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "backtracking",
+    "dame",
+    "tablă de șah"
+  ],
+  "poveste": "Pe o tablă <code>n × n</code> din iad trebuie așezate <code>n</code> dame care să nu se atace. Unele pătrățele sunt cazane cu smoală clocotită și nicio damă nu vrea să stea acolo, oricât ar fi de rea.",
+  "cerinta": "Se dă o tablă <code>n × n</code> în care unele celule sunt interzise. Determinați în câte moduri se pot plasa <code>n</code> dame pe celule permise astfel încât oricare două să nu se atace (nu sunt pe aceeași linie, coloană sau diagonală).",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> linii, fiecare cu <code>n</code> caractere: <code>.</code> pentru celulă permisă, <code>#</code> pentru cazan.",
+  "iesire": "Programul va afișa pe ecran numărul de moduri.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 13</code>",
+    "Damele nu se atacă între ele. Se atacă doar pe tine, la ora de informatică."
+  ],
+  "exemple": [
+    {
+      "in": "4\n.#..\n....\n....\n....",
+      "out": "1",
+      "expl": "Pe tabla 4×4 există 2 așezări: una folosește celula (1,2), care e cazan. Rămâne una singură: damele pe coloanele 3, 1, 4, 2."
+    }
+  ]
+}

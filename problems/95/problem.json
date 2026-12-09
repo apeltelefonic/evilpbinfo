@@ -1,0 +1,31 @@
+{
+  "id": 95,
+  "titlu": "CalulLuiLucifer",
+  "dificultate": "medie",
+  "capitol": "bfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "BFS",
+    "matrice",
+    "săritura calului"
+  ],
+  "poveste": "Lucifer joacă șah singur, pentru că nimeni nu vrea să piardă sufletul la remiză. Calul lui a rămas blocat pe o tablă plină de gropi cu smoală și vrea să ajungă la regele advers cât mai repede. Regele advers ești tu.",
+  "cerinta": "Se dă o tablă pătratică cu <code>N</code> linii și <code>N</code> coloane. Fiecare celulă este liberă (<code>.</code>) sau groapă (<code>#</code>). Un cal se află în celula (<code>x1</code>, <code>y1</code>) și vrea să ajungă în celula (<code>x2</code>, <code>y2</code>). La o mutare, calul sare ca la șah: două celule pe o direcție și una pe direcția perpendiculară. Calul nu poate ieși de pe tablă și nu poate ateriza într-o groapă (poate însă sări peste ea).<br>Determinați numărul minim de mutări necesare.",
+  "intrare": "Programul citește de la tastatură numărul <code>N</code>, apoi <code>N</code> șiruri de câte <code>N</code> caractere, reprezentând tabla, apoi numerele <code>x1 y1 x2 y2</code>. Liniile și coloanele sunt numerotate de la <code>1</code>.",
+  "iesire": "Programul va afișa pe ecran numărul minim de mutări, sau <code>-1</code> dacă calul nu poate ajunge niciodată la destinație.",
+  "restrictii": [
+    "<code>1 ≤ N ≤ 1000</code>",
+    "celulele de start și de destinație sunt libere; ele pot coincide, caz în care răspunsul este 0",
+    "Calul nu obosește. Nici Lucifer. Tu da."
+  ],
+  "exemple": [
+    {
+      "in": "5\n.....\n.#...\n.....\n...#.\n.....\n1 1 5 5",
+      "out": "4",
+      "expl": "Un drum minim: (1,1) → (3,2) → (5,3) → (3,4) → (5,5). În 2 mutări nu se poate, oricât de frumos te-ai ruga."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 54,
+  "titlu": "CoadaUnită",
+  "dificultate": "ușoară",
+  "capitol": "interclasare",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "interclasare"
+  ],
+  "poveste": "Două porți ale iadului se unesc într-una singură, din motive de buget. Cozile de suflete, fiecare ordonată după vechimea păcatelor, trebuie unite într-o singură coadă ordonată. Fără sortare: buget, am spus.",
+  "cerinta": "Se dau doi vectori ordonați crescător (nu neapărat strict), cu <code>n</code> și respectiv <code>m</code> elemente. Afișați elementele ambilor vectori, în ordine crescătoare.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code> și cele <code>n</code> elemente ale primului vector, apoi numărul <code>m</code> și cele <code>m</code> elemente ale celui de-al doilea.",
+  "iesire": "Programul va afișa pe ecran cele <code>n + m</code> valori, în ordine crescătoare, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 100.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "valorile egale rămân pe rând amândouă. Nimeni nu e scutit."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 4 4 9\n3\n2 4 10",
+      "out": "1 2 4 4 4 9 10",
+      "expl": "Cele două cozi se întrepătrund. Cei trei de 4 stau umăr la umăr, cum stăteau și la examen."
+    }
+  ]
+}

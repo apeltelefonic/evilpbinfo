@@ -1,0 +1,31 @@
+{
+  "id": 122,
+  "titlu": "FuziuneaSufletelor",
+  "dificultate": "concurs",
+  "capitol": "greedy-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "greedy",
+    "heap",
+    "Huffman"
+  ],
+  "poveste": "Iadul comasează grămezi de suflete. La o comasare se unesc două grămezi, iar costul este numărul total de suflete din ele (toate țipă). Comisia vrea o singură grămadă la cost total minim.",
+  "cerinta": "Se dau <code>n</code> grămezi cu <code>a<sub>1</sub>, …, a<sub>n</sub></code> suflete. La un pas se aleg două grămezi oarecare și se unesc, costul pasului fiind suma lor. Determinați costul total minim pentru a obține o singură grămadă.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran costul total minim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ a<sub>i</sub> ≤ 1.000.000.000</code>",
+    "Dacă <code>n = 1</code>, costul este <code>0</code>. Singurătatea e gratuită."
+  ],
+  "exemple": [
+    {
+      "in": "4\n6 6 6 1",
+      "out": "38",
+      "expl": "1+6 = 7, apoi 6+6 = 12, apoi 7+12 = 19. Total 7 + 12 + 19 = 38."
+    }
+  ]
+}

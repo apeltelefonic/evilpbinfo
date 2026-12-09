@@ -1,0 +1,32 @@
+{
+  "id": 89,
+  "titlu": "BlestemulAlternant",
+  "dificultate": "ușoară",
+  "capitol": "generari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "produs cartezian",
+    "backtracking",
+    "șiruri"
+  ],
+  "poveste": "Vrăjitoarele iadului scriu blesteme din primele <code>k</code> litere ale alfabetului. Dacă două litere vecine sunt egale, blestemul se întoarce împotriva autoarei. S-a întâmplat. De multe ori.",
+  "cerinta": "Se dau <code>n</code> și <code>k</code>. Generați, în ordine lexicografică, toate cuvintele de lungime <code>n</code> formate cu primele <code>k</code> litere mici ale alfabetului englez, în care oricare două litere vecine sunt diferite.",
+  "intrare": "Programul citește de la tastatură numerele naturale <code>n</code> și <code>k</code>.",
+  "iesire": "Programul va afișa pe ecran cuvintele cerute, câte unul pe linie.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 10</code>",
+    "<code>2 ≤ k ≤ 26</code>",
+    "<code>k · (k - 1)<sup>n-1</sup> ≤ 120.000</code>",
+    "Cuvântul „aa” este interzis. A fost ultimul cuvânt al unei vrăjitoare."
+  ],
+  "exemple": [
+    {
+      "in": "2 3",
+      "out": "ab\nac\nba\nbc\nca\ncb",
+      "expl": "Toate cuvintele de 2 litere din {a,b,c} fără litere vecine egale. aa, bb și cc au fost confiscate."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 80,
+  "titlu": "AnagrameleIadului",
+  "dificultate": "dificilă",
+  "capitol": "cuvinte",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "anagrame",
+    "sortare",
+    "numărare perechi"
+  ],
+  "poveste": "Doi păcătoși sunt considerați complici dacă numele lor sunt anagrame. Comisia Infernală vrea să știe câte perechi de complici sunt în coadă. Pedeapsa se dă la pachet.",
+  "cerinta": "Se dau <code>n</code> cuvinte. Determinați numărul de perechi <code>(i, j)</code>, cu <code>i &lt; j</code>, pentru care cuvântul <code>i</code> și cuvântul <code>j</code> sunt anagrame (conțin exact aceleași litere, de același număr de ori, posibil în altă ordine). Două cuvinte identice sunt și ele anagrame.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> cuvinte, separate prin spații sau linii noi.",
+  "iesire": "Programul va afișa pe ecran numărul de perechi cerut.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "fiecare cuvânt are între <code>1</code> și <code>20</code> de litere mici ale alfabetului englez",
+    "rezultatul poate depăși <code>int</code>. Iadul are mulți complici."
+  ],
+  "exemple": [
+    {
+      "in": "6\niad dai aid rai ira lucifer",
+      "out": "4",
+      "expl": "Grupul {iad, dai, aid} dă 3 perechi, grupul {rai, ira} dă încă una. Lucifer nu are complici, lucrează singur."
+    }
+  ]
+}

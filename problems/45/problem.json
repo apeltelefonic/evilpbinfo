@@ -1,0 +1,30 @@
+{
+  "id": 45,
+  "titlu": "OrdineaPăcatelor",
+  "dificultate": "medie",
+  "capitol": "sortare",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sortare",
+    "criteriu compus"
+  ],
+  "poveste": "Arhiva iadului sortează păcatele după un criteriu inventat de un funcționar plictisit: întâi după câte cifre are numărul păcatului, apoi descrescător. Nimeni nu știe de ce. Nimeni nu întreabă.",
+  "cerinta": "Se dau <code>n</code> numere naturale nenule. Ordonați-le crescător după numărul de cifre, iar numerele cu același număr de cifre ordonați-le descrescător după valoare.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale nenule.",
+  "iesire": "Programul va afișa pe ecran numerele ordonate după regula de mai sus, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>1</code> și <code>1.000.000.000</code>",
+    "bubble sort va fi sortat și el, direct în cazan."
+  ],
+  "exemple": [
+    {
+      "in": "6\n100 7 66 9 1000 13",
+      "out": "9 7 66 13 100 1000",
+      "expl": "Cu o cifră: 9, 7 (descrescător). Cu două: 66, 13. Apoi 100 și 1000. Funcționarul aprobă."
+    }
+  ]
+}

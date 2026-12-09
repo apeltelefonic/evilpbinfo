@@ -1,0 +1,29 @@
+{
+  "id": 87,
+  "titlu": "NimeniLaLoculLui",
+  "dificultate": "ușoară",
+  "capitol": "generari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "permutări",
+    "backtracking"
+  ],
+  "poveste": "Diavolul reorganizează biroul: <code>n</code> demoni, <code>n</code> birouri. Regula nouă: niciun demon nu are voie să stea la biroul lui. Nu e eficient, dar e enervant, deci se aprobă.",
+  "cerinta": "Se dă <code>n</code>. Generați, în ordine lexicografică, toate permutările <code>p</code> ale mulțimii <code>{1, 2, ..., n}</code> cu proprietatea că <code>p[i] ≠ i</code> pentru orice <code>i</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran permutările cerute, câte una pe linie, cu elementele separate prin câte un spațiu. Dacă nu există nicio astfel de permutare, se va afișa <code>NIMENI</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 8</code>",
+    "Demonul de la biroul 1 a cerut transfer. A fost transferat la biroul 1."
+  ],
+  "exemple": [
+    {
+      "in": "3",
+      "out": "2 3 1\n3 1 2",
+      "expl": "Permutările lui {1,2,3} în care nimeni nu stă pe locul său. Restul au fost arse pentru nesupunere."
+    }
+  ]
+}

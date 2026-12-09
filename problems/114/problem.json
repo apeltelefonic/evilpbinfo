@@ -1,0 +1,29 @@
+{
+  "id": 114,
+  "titlu": "DistanțaDintreRaiȘiIad",
+  "dificultate": "dificilă",
+  "capitol": "pd-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "distanță de editare",
+    "pd"
+  ],
+  "poveste": "Un funcționar infernal trebuie să transforme un cuvânt în altul, literă cu literă. Fiecare inserare, ștergere sau înlocuire de literă îl costă o semnătură. Urăște semnăturile.",
+  "cerinta": "Se dau două cuvinte <code>a</code> și <code>b</code>, formate din litere mici. Determinați numărul minim de operații prin care <code>a</code> devine <code>b</code>, o operație fiind inserarea unei litere, ștergerea unei litere sau înlocuirea unei litere cu alta.",
+  "intrare": "Programul citește de la tastatură cuvintele <code>a</code> și <code>b</code>, separate prin spațiu sau linie nouă.",
+  "iesire": "Programul va afișa pe ecran numărul minim de operații.",
+  "restrictii": [
+    "fiecare cuvânt are între <code>1</code> și <code>3000</code> de litere",
+    "Distanța dintre rai și iad este mai mică decât ai crede."
+  ],
+  "exemple": [
+    {
+      "in": "rai\niad",
+      "out": "2",
+      "expl": "Înlocuim r cu i și i cu d: rai → iai → iad. Cu o singură operație nu se poate."
+    }
+  ]
+}

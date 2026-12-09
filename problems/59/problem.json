@@ -1,0 +1,30 @@
+{
+  "id": 59,
+  "titlu": "SpiralaDamnării",
+  "dificultate": "medie",
+  "capitol": "parcurgere-matrice",
+  "fisier": "spirala",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "matrice",
+    "parcurgere în spirală"
+  ],
+  "poveste": "Coborârea în iad se face în spirală, cerc după cerc. Un ghid turistic (neautorizat) vrea să știe în ce ordine vizitezi celulele, ca să vândă bilete pe bucăți.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane. Afișați elementele ei parcurse în spirală, în sensul acelor de ceasornic, începând din colțul din stânga-sus: prima linie de la stânga la dreapta, ultima coloană de sus în jos, ultima linie de la dreapta la stânga, prima coloană de jos în sus, apoi se continuă la fel cu matricea rămasă în interior.",
+  "intrare": "Fișierul de intrare <code>spirala.in</code> conține numerele <code>n</code> și <code>m</code>, apoi elementele matricei, linie cu linie.",
+  "iesire": "Fișierul de ieșire <code>spirala.out</code> va conține cele <code>n · m</code> elemente, în ordinea parcurgerii, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 300</code>",
+    "elementele sunt numere naturale cel mult <code>1.000.000</code>",
+    "fiecare element se afișează exact o dată. Dacă afișezi ceva de două ori, ai coborât prea adânc."
+  ],
+  "exemple": [
+    {
+      "in": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+      "out": "1 2 3 4 8 12 11 10 9 5 6 7",
+      "expl": "Cercul exterior: 1 2 3 4, apoi 8 12, apoi 11 10 9, apoi 5. În interior rămân 6 și 7. Bilet complet."
+    }
+  ]
+}

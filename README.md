@@ -65,7 +65,7 @@ Dacă ai Node.js, poți porni și `node server.js` (tot fără sandbox pe Window
 
 Câmpul `"fisier"` din `problem.json`: gol = tastatură/ecran, altfel numele fișierelor (`"oglinda"` → `oglinda.in`/`oglinda.out`).
 
-Problemele se adaugă pe loturi, pe capitole. Lotul 1: clasa a IX-a (#10–#26).
+Problemele se adaugă pe loturi, pe capitole. Lotul 1: clasa a IX-a (#10–#26). Lotul 2: #27–#122, câte 2–4 probleme în fiecare capitol, de la clasa a IX-a până la grafuri, programare dinamică și Greedy (capitole noi: interclasare, ștergeri și inserări, matrice diverse, struct, stive și cozi, conexitate, arbori, Greedy).
 
 ## Identitate și răutăți
 

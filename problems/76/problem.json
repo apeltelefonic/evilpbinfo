@@ -1,0 +1,31 @@
+{
+  "id": 76,
+  "titlu": "CifrulLuiLucifer",
+  "dificultate": "medie",
+  "capitol": "caractere",
+  "fisier": "cifru",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "caractere",
+    "cifrul lui Cezar",
+    "modulo"
+  ],
+  "poveste": "Lucifer își trimite ordinele criptate: fiecare literă este mutată cu <code>k</code> poziții mai departe în alfabet, circular. Spionii raiului știu metoda, dar <code>k</code> e uriaș și ei încă numără pe degete.",
+  "cerinta": "Se dă un număr natural <code>k</code> și un mesaj criptat. La criptare, fiecare literă a fost înlocuită cu litera aflată la <code>k</code> poziții după ea în alfabet, circular (după <code>z</code> urmează <code>a</code>); spațiile au rămas neschimbate. Afișați mesajul original.",
+  "intrare": "Fișierul de intrare <code>cifru.in</code> conține pe prima linie numărul <code>k</code>, iar pe a doua linie mesajul criptat.",
+  "iesire": "Fișierul de ieșire <code>cifru.out</code> va conține pe o singură linie mesajul decriptat.",
+  "restrictii": [
+    "<code>0 ≤ k ≤ 1.000.000.000</code>",
+    "mesajul conține între <code>1</code> și <code>100.000</code> de caractere: litere mici ale alfabetului englez și spații; nu începe și nu se termină cu spațiu",
+    "dacă scazi <code>k</code> dintr-un <code>char</code> fără modulo, obții caractere pe care nici iadul nu le poate afișa."
+  ],
+  "exemple": [
+    {
+      "in": "29\nvxiohwhoh vxqw dlfl",
+      "out": "sufletele sunt aici",
+      "expl": "Deplasarea cu 29 poziții e totuna cu deplasarea cu 3. Deci v→s, x→u, i→f și așa mai departe. Mesajul nu e o surpriză pentru nimeni."
+    }
+  ]
+}

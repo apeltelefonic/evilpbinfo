@@ -1,0 +1,30 @@
+{
+  "id": 44,
+  "titlu": "StăpâniiDinDreapta",
+  "dificultate": "medie",
+  "capitol": "parcurgere-vectori",
+  "fisier": "stapani",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "parcurgere de la dreapta",
+    "maxim"
+  ],
+  "poveste": "Demonii stau într-un șir și privesc spre dreapta. Un demon se consideră stăpân dacă toți demonii din dreapta lui sunt strict mai slabi. Ceilalți se consideră doar „în curs de evaluare”.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere naturale. Un element este <i>stăpân</i> dacă este strict mai mare decât toate elementele aflate după el în vector. Ultimul element este mereu stăpân. Afișați stăpânii, în ordinea în care apar în vector.",
+  "intrare": "Fișierul de intrare <code>stapani.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale separate prin spații.",
+  "iesire": "Fișierul de ieșire <code>stapani.out</code> va conține pe o singură linie stăpânii, în ordinea din vector, separați prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "elementele sunt cel mult <code>1.000.000.000</code>",
+    "o soluție în <code>O(n²)</code> va fi și ea stăpână. Pe timpul tău."
+  ],
+  "exemple": [
+    {
+      "in": "7\n5 16 3 16 7 2 1",
+      "out": "16 7 2 1",
+      "expl": "Al doilea 16 e stăpân. Primul 16 nu e, pentru că în dreapta lui stă un alt 16, iar egalitatea nu înseamnă dominație."
+    }
+  ]
+}

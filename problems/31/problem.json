@@ -1,0 +1,29 @@
+{
+  "id": 31,
+  "titlu": "ÎnjumătățireaPăcatelor",
+  "dificultate": "ușoară",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "while",
+    "paritate"
+  ],
+  "poveste": "Pedeapsa ta are <code>n</code> ani. Dacă <code>n</code> e par, un demon milos o înjumătățește. Dacă e impar, un demon pedant scade un an, ca să fie par. Se repetă până la zero. Fiecare pas durează o veșnicie.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Cât timp <code>n &gt; 0</code>: dacă <code>n</code> este par, se împarte la 2; altfel, se scade 1. Afișați numărul de pași efectuați.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de pași.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 10<sup>18</sup></code>",
+    "Pentru <code>n = 0</code> ești deja liber. Felicitări. Nu există <code>n = 0</code>."
+  ],
+  "exemple": [
+    {
+      "in": "13",
+      "out": "6",
+      "expl": "13 → 12 → 6 → 3 → 2 → 1 → 0. Șase pași. Șase veșnicii."
+    }
+  ]
+}

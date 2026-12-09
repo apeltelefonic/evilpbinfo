@@ -1,0 +1,30 @@
+{
+  "id": 28,
+  "titlu": "OrologiulInfernal",
+  "dificultate": "ușoară",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "împărțire",
+    "rest",
+    "timp"
+  ],
+  "poveste": "În iad, o zi are 13 ore, o oră are 66 de minute, iar un minut are 66 de secunde. Nimeni nu știe de ce. Ceasornicarul care a întrebat lucrează acum ca pendul.",
+  "cerinta": "Au trecut <code>s</code> secunde de la începutul eternității (ziua 0, ora 0, minutul 0, secunda 0). Știind că o zi infernală are 13 ore, o oră 66 de minute și un minut 66 de secunde, afișați câte zile complete au trecut și ora, minutul și secunda curentă din ziua în curs.",
+  "intrare": "Programul citește de la tastatură numărul <code>s</code>.",
+  "iesire": "Programul va afișa pe ecran patru numere separate prin câte un spațiu: zilele complete, ora, minutul și secunda.",
+  "restrictii": [
+    "<code>0 ≤ s ≤ 10<sup>18</sup></code>",
+    "Eternitatea a început la secunda 0. Înainte de asta era doar coada la ghișeu."
+  ],
+  "exemple": [
+    {
+      "in": "100000",
+      "out": "1 9 63 10",
+      "expl": "O zi are 13 · 66 · 66 = 56628 secunde. Rămân 43372 de secunde: 9 ore (39204 s), apoi 63 de minute (4158 s) și 10 secunde."
+    }
+  ]
+}

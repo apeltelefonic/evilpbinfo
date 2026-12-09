@@ -1,0 +1,30 @@
+{
+  "id": 75,
+  "titlu": "VocaleleBlestemate",
+  "dificultate": "ușoară",
+  "capitol": "caractere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "caractere",
+    "vocale"
+  ],
+  "poveste": "Diavolul a decretat că vocalele sunt prea vesele. De azi, fiecare vocală dintr-un text este înlocuită cu o stea neagră. Cine protestează primește doar consoane la masă.",
+  "cerinta": "Se dă un text format din litere mici ale alfabetului englez și spații. Afișați numărul de vocale din text (vocalele sunt <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code>), apoi textul în care fiecare vocală a fost înlocuită cu caracterul <code>*</code>.",
+  "intrare": "Programul citește de la tastatură o singură linie, conținând textul.",
+  "iesire": "Programul va afișa pe ecran, pe prima linie, numărul de vocale, iar pe a doua linie textul transformat.",
+  "restrictii": [
+    "textul conține între <code>1</code> și <code>1000</code> de caractere",
+    "textul conține doar litere mici ale alfabetului englez și spații; nu începe și nu se termină cu spațiu",
+    "litera <code>y</code> nu este vocală. Nici măcar în iad nu știe nimeni ce este."
+  ],
+  "exemple": [
+    {
+      "in": "diavolul te iubeste",
+      "out": "9\nd**v*l*l t* **b*st*",
+      "expl": "Vocale: i, a, o, u din „diavolul”, e din „te”, i, u, e, e din „iubeste”. În total 9, toate transformate în stele. Iubirea a dispărut odată cu ele."
+    }
+  ]
+}

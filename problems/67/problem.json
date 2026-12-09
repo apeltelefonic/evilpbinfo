@@ -1,0 +1,30 @@
+{
+  "id": 67,
+  "titlu": "ProcesulVerbalInvers",
+  "dificultate": "medie",
+  "capitol": "recursivitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "recursivitate",
+    "fără tablouri"
+  ],
+  "poveste": "Grefierul iadului scrie procesele-verbale de la coadă la cap, ca să fie sigur că nu le înțelege nimeni. I s-au confiscat toate tablourile, vectorii și stivele. I-a rămas doar recursivitatea. Și tu.",
+  "cerinta": "Se citesc numere întregi nenule, până la întâlnirea numărului <code>0</code> (care nu face parte din șir). Afișați numerele citite în ordinea inversă citirii, fără a folosi tablouri sau alte structuri de date: doar un subprogram recursiv.",
+  "intrare": "Programul citește de la tastatură un șir de numere întregi nenule, terminat cu <code>0</code>.",
+  "iesire": "Programul va afișa pe ecran numerele șirului în ordine inversă, separate prin câte un spațiu. Dacă șirul este vid, nu se afișează nimic.",
+  "restrictii": [
+    "șirul conține cel mult <code>100.000</code> de numere",
+    "valorile absolute ale numerelor sunt cel mult <code>10<sup>9</sup></code>",
+    "evaluatorul nu verifică dacă ai folosit vectori. Belzebut verifică. Personal."
+  ],
+  "exemple": [
+    {
+      "in": "3 -7 12 5 0",
+      "out": "5 12 -7 3",
+      "expl": "Citit de la coadă, procesul-verbal spune exact același lucru: ești vinovat."
+    }
+  ]
+}

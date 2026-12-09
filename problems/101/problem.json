@@ -1,0 +1,34 @@
+{
+  "id": 101,
+  "titlu": "TaxaPeSuflet",
+  "dificultate": "medie",
+  "capitol": "drumuri-minime",
+  "fisier": "taxa",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "Roy-Floyd",
+    "drumuri minime",
+    "interogări"
+  ],
+  "poveste": "Între cercurile iadului circulă feriboturi cu sens unic, iar fiecare cursă costă un număr de suflete. Funcționarii primesc zilnic sute de mii de întrebări „cât mă costă să ajung din cercul a în cercul b?”. Le răspund cu plăcere. Tu răspunzi pentru ei.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce cu costuri pozitive. Răspundeți la <code>q</code> întrebări: pentru o pereche <code>a b</code>, care este costul minim al unui drum de la <code>a</code> la <code>b</code>?",
+  "intrare": "Fișierul de intrare <code>taxa.in</code> conține pe prima linie numerele <code>n m</code>, pe următoarele <code>m</code> linii câte un triplet <code>x y c</code> (arc de la <code>x</code> la <code>y</code> cu costul <code>c</code>), apoi numărul <code>q</code> și <code>q</code> linii cu câte o pereche <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>taxa.out</code> va conține <code>q</code> linii: pe fiecare, costul minim de la <code>a</code> la <code>b</code>, sau <code>-1</code> dacă <code>b</code> nu poate fi atins din <code>a</code>. Costul de la un nod la el însuși este <code>0</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100</code>",
+    "<code>0 ≤ m ≤ 10.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>",
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "pot exista arce multiple și bucle",
+    "Bacșișul pentru luntraș nu e inclus. Se ia separat, în ani."
+  ],
+  "exemple": [
+    {
+      "in": "4 5\n1 2 5\n2 3 1\n1 3 9\n3 4 2\n4 1 1\n3\n1 3\n4 2\n2 2",
+      "out": "6\n6\n0",
+      "expl": "De la 1 la 3: ocolul prin 2 costă 5 + 1 = 6, mai puțin decât feribotul direct. De la 4 la 2: 4 → 1 → 2, cost 6. De la 2 la 2: stai pe loc și nu plătești nimic. Momentan."
+    }
+  ]
+}

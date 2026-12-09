@@ -1,0 +1,31 @@
+{
+  "id": 109,
+  "titlu": "PactulRucsacului",
+  "dificultate": "medie",
+  "capitol": "pd-clasice",
+  "fisier": "pacte",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "rucsac",
+    "pd 0/1"
+  ],
+  "poveste": "Lucifer are în birou o servietă blestemată în care încap doar <code>G</code> kilograme de contracte. Fiecare pact cântărește ceva și aduce un număr de suflete. Nu le poate lua pe toate, iar asta îl enervează teribil.",
+  "cerinta": "Se dau <code>n</code> pacte; pactul <code>i</code> are greutatea <code>g<sub>i</sub></code> și valoarea <code>v<sub>i</sub></code>. Alegeți o submulțime de pacte (fiecare cel mult o dată) cu greutatea totală cel mult <code>G</code> și valoarea totală maximă. Afișați această valoare.",
+  "intrare": "Fișierul de intrare <code>pacte.in</code> conține pe prima linie numerele <code>n</code> și <code>G</code>, iar pe următoarele <code>n</code> linii câte două numere <code>g<sub>i</sub> v<sub>i</sub></code>.",
+  "iesire": "Fișierul de ieșire <code>pacte.out</code> va conține valoarea totală maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>, <code>1 ≤ G ≤ 10.000</code>",
+    "<code>1 ≤ g<sub>i</sub> ≤ 10.000</code>, <code>1 ≤ v<sub>i</sub> ≤ 1.000.000.000</code>",
+    "Rezultatul poate depăși <code>int</code>. Sufletele nu încap în 32 de biți.",
+    "Un pact nu se poate rupe în bucăți. Am încercat. Avocații au plâns."
+  ],
+  "exemple": [
+    {
+      "in": "4 10\n5 10\n4 40\n6 30\n3 50",
+      "out": "90",
+      "expl": "Luăm pactele 2 și 4: greutate 4 + 3 = 7 ≤ 10, valoare 40 + 50 = 90. Nicio altă combinație nu aduce mai multe suflete."
+    }
+  ]
+}

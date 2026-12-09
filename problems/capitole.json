@@ -9,39 +9,96 @@
           "id": "elemente-baza",
           "titlu": "Elemente de bază ale limbajului",
           "capitole": [
-            { "id": "operatori", "titlu": "Operatori și expresii" },
-            { "id": "decizie", "titlu": "Structura de decizie" },
-            { "id": "repetitive", "titlu": "Structuri repetitive" }
+            {
+              "id": "operatori",
+              "titlu": "Operatori și expresii"
+            },
+            {
+              "id": "decizie",
+              "titlu": "Structura de decizie"
+            },
+            {
+              "id": "repetitive",
+              "titlu": "Structuri repetitive"
+            }
           ]
         },
         {
           "id": "algoritmi-elementari",
           "titlu": "Algoritmi elementari",
           "capitole": [
-            { "id": "sume", "titlu": "Sume, produse, numărări" },
-            { "id": "maxime", "titlu": "Maxime și minime" },
-            { "id": "cifre", "titlu": "Cifrele unui număr" },
-            { "id": "divizibilitate", "titlu": "Divizibilitate" },
-            { "id": "siruri-generate", "titlu": "Generarea unor șiruri" }
+            {
+              "id": "sume",
+              "titlu": "Sume, produse, numărări"
+            },
+            {
+              "id": "maxime",
+              "titlu": "Maxime și minime"
+            },
+            {
+              "id": "cifre",
+              "titlu": "Cifrele unui număr"
+            },
+            {
+              "id": "divizibilitate",
+              "titlu": "Divizibilitate"
+            },
+            {
+              "id": "siruri-generate",
+              "titlu": "Generarea unor șiruri"
+            }
           ]
         },
         {
           "id": "vectori",
           "titlu": "Tablouri unidimensionale (vectori)",
           "capitole": [
-            { "id": "parcurgere-vectori", "titlu": "Parcurgerea vectorilor" },
-            { "id": "sortare", "titlu": "Sortarea vectorilor" },
-            { "id": "cautare-binara", "titlu": "Căutare binară" },
-            { "id": "secvente", "titlu": "Probleme cu secvențe" },
-            { "id": "frecventa", "titlu": "Vectori de frecvență" }
+            {
+              "id": "parcurgere-vectori",
+              "titlu": "Parcurgerea vectorilor"
+            },
+            {
+              "id": "sortare",
+              "titlu": "Sortarea vectorilor"
+            },
+            {
+              "id": "cautare-binara",
+              "titlu": "Căutare binară"
+            },
+            {
+              "id": "secvente",
+              "titlu": "Probleme cu secvențe"
+            },
+            {
+              "id": "frecventa",
+              "titlu": "Vectori de frecvență"
+            },
+            {
+              "id": "interclasare",
+              "titlu": "Interclasarea vectorilor"
+            },
+            {
+              "id": "stergeri-inserari",
+              "titlu": "Ștergeri și inserări"
+            }
           ]
         },
         {
           "id": "matrice",
           "titlu": "Tablouri bidimensionale (matrice)",
           "capitole": [
-            { "id": "parcurgere-matrice", "titlu": "Parcurgerea matricelor oarecare" },
-            { "id": "matrice-patratice", "titlu": "Matrice pătratice" }
+            {
+              "id": "parcurgere-matrice",
+              "titlu": "Parcurgerea matricelor oarecare"
+            },
+            {
+              "id": "matrice-patratice",
+              "titlu": "Matrice pătratice"
+            },
+            {
+              "id": "matrice-diverse",
+              "titlu": "Probleme diverse cu matrice"
+            }
           ]
         }
       ]
@@ -55,32 +112,70 @@
           "id": "subprograme",
           "titlu": "Subprograme",
           "capitole": [
-            { "id": "functii", "titlu": "Funcții definite de utilizator" },
-            { "id": "recursivitate", "titlu": "Recursivitate" }
+            {
+              "id": "functii",
+              "titlu": "Funcții definite de utilizator"
+            },
+            {
+              "id": "recursivitate",
+              "titlu": "Recursivitate"
+            }
           ]
         },
         {
           "id": "divide-impera",
           "titlu": "Metoda Divide et Impera",
           "capitole": [
-            { "id": "exponentiere", "titlu": "Exponențiere rapidă" },
-            { "id": "divide-diverse", "titlu": "Probleme diverse" }
+            {
+              "id": "exponentiere",
+              "titlu": "Exponențiere rapidă"
+            },
+            {
+              "id": "divide-diverse",
+              "titlu": "Probleme diverse"
+            }
           ]
         },
         {
           "id": "siruri-caractere",
           "titlu": "Șiruri de caractere",
           "capitole": [
-            { "id": "caractere", "titlu": "Prelucrarea caracterelor" },
-            { "id": "cuvinte", "titlu": "Cuvinte și propoziții" }
+            {
+              "id": "caractere",
+              "titlu": "Prelucrarea caracterelor"
+            },
+            {
+              "id": "cuvinte",
+              "titlu": "Cuvinte și propoziții"
+            }
           ]
         },
         {
           "id": "backtracking",
           "titlu": "Metoda Backtracking",
           "capitole": [
-            { "id": "generari", "titlu": "Permutări, aranjamente, combinări" },
-            { "id": "backtracking-diverse", "titlu": "Probleme diverse" }
+            {
+              "id": "generari",
+              "titlu": "Permutări, aranjamente, combinări"
+            },
+            {
+              "id": "backtracking-diverse",
+              "titlu": "Probleme diverse"
+            }
+          ]
+        },
+        {
+          "id": "structuri-date",
+          "titlu": "Structuri de date",
+          "capitole": [
+            {
+              "id": "struct",
+              "titlu": "Tipul struct"
+            },
+            {
+              "id": "stive-cozi",
+              "titlu": "Stive și cozi"
+            }
           ]
         }
       ]
@@ -94,17 +189,54 @@
           "id": "grafuri",
           "titlu": "Teoria grafurilor",
           "capitole": [
-            { "id": "bfs", "titlu": "Parcurgerea în lățime (BFS)" },
-            { "id": "dfs", "titlu": "Parcurgerea în adâncime (DFS)" },
-            { "id": "drumuri-minime", "titlu": "Drumuri minime" }
+            {
+              "id": "bfs",
+              "titlu": "Parcurgerea în lățime (BFS)"
+            },
+            {
+              "id": "dfs",
+              "titlu": "Parcurgerea în adâncime (DFS)"
+            },
+            {
+              "id": "drumuri-minime",
+              "titlu": "Drumuri minime"
+            },
+            {
+              "id": "conexitate",
+              "titlu": "Conexitate și componente"
+            },
+            {
+              "id": "arbori",
+              "titlu": "Arbori"
+            }
           ]
         },
         {
           "id": "programare-dinamica",
           "titlu": "Programare dinamică",
           "capitole": [
-            { "id": "pd-clasice", "titlu": "Probleme clasice" },
-            { "id": "pd-diverse", "titlu": "Probleme diverse" }
+            {
+              "id": "pd-clasice",
+              "titlu": "Probleme clasice"
+            },
+            {
+              "id": "pd-diverse",
+              "titlu": "Probleme diverse"
+            }
+          ]
+        },
+        {
+          "id": "greedy",
+          "titlu": "Metoda Greedy",
+          "capitole": [
+            {
+              "id": "greedy-clasice",
+              "titlu": "Probleme clasice"
+            },
+            {
+              "id": "greedy-diverse",
+              "titlu": "Probleme diverse"
+            }
           ]
         }
       ]

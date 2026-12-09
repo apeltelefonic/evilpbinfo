@@ -1,0 +1,30 @@
+{
+  "id": 27,
+  "titlu": "SufleteÎnCazane",
+  "dificultate": "ușoară",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "împărțire",
+    "rest"
+  ],
+  "poveste": "Diavolul are <code>n</code> suflete și cazane de câte <code>k</code> locuri. Cazanele pline îl bucură. Sufletele rămase pe dinafară îl enervează. Cazanele pe jumătate goale îl enervează și mai tare.",
+  "cerinta": "Se dau numerele naturale <code>n</code> și <code>k</code>. Afișați numărul de cazane complet pline, numărul de suflete rămase pe dinafară după umplerea lor și numărul minim de cazane necesare pentru a încăpea toate sufletele.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>.",
+  "iesire": "Programul va afișa pe ecran trei numere separate prin câte un spațiu: <code>n / k</code> (cât), restul împărțirii și numărul minim de cazane.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 10<sup>18</sup></code>",
+    "<code>1 ≤ k ≤ 10<sup>18</sup></code>",
+    "Folosește <code>long long</code>. Cazanele cu <code>int</code> dau pe dinafară."
+  ],
+  "exemple": [
+    {
+      "in": "666 100",
+      "out": "6 66 7",
+      "expl": "Șase cazane pline cu 600 de suflete, 66 rămân afară, deci mai trebuie un cazan. Total 7. Unul dintre ele va fi foarte gol și foarte trist."
+    }
+  ]
+}

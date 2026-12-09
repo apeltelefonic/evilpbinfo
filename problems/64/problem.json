@@ -1,0 +1,31 @@
+{
+  "id": 64,
+  "titlu": "OglindaPăcătosului",
+  "dificultate": "medie",
+  "capitol": "functii",
+  "fisier": "oglinda",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "funcții",
+    "oglindit",
+    "palindrom"
+  ],
+  "poveste": "În iad, fiecare număr are un geamăn răsturnat care îl privește din oglindă. Când un număr se adună cu imaginea lui și rezultatul e palindrom, Lucifer îl declară „suflet echilibrat” și îl pedepsește dublu, din principiu.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Pentru fiecare număr <code>x</code> se calculează <code>x + oglindit(x)</code>, unde <code>oglindit(x)</code> este numărul obținut scriind cifrele lui <code>x</code> în ordine inversă (zerourile de la început dispar, de exemplu <code>oglindit(120) = 21</code>). Determinați câte dintre numere au proprietatea că această sumă este palindrom. Se recomandă scrierea a două funcții: <code>oglindit</code> și <code>palindrom</code>.",
+  "intrare": "Fișierul de intrare <code>oglinda.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale separate prin spații.",
+  "iesire": "Fișierul de ieșire <code>oglinda.out</code> va conține un singur număr: câte numere au proprietatea cerută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ x ≤ 1.000.000.000</code>",
+    "oglinzile din iad nu mint. Doar te fac să arăți mai bătrân."
+  ],
+  "exemple": [
+    {
+      "in": "4\n12 120 89 0",
+      "out": "3",
+      "expl": "12+21=33 (palindrom), 120+21=141 (palindrom), 89+98=187 (nu), 0+0=0 (palindrom). Trei suflete echilibrate, trei pedepse duble."
+    }
+  ]
+}

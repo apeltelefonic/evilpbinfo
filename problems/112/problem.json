@@ -1,0 +1,31 @@
+{
+  "id": 112,
+  "titlu": "DrumulPrinCazane",
+  "dificultate": "medie",
+  "capitol": "pd-clasice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "pd pe matrice",
+    "numărare",
+    "modulo"
+  ],
+  "poveste": "Iadul are forma unei matrice. Un păcătos pleacă din colțul stânga-sus spre colțul dreapta-jos, mergând doar la dreapta sau în jos. Unele celule conțin cazane în fierbere, prin care nu se trece (în teorie).",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, în care <code>.</code> înseamnă celulă liberă, iar <code>#</code> înseamnă cazan. Numărați drumurile de la celula <code>(1,1)</code> la celula <code>(n,m)</code> care trec doar prin celule libere, la fiecare pas mergând cu o celulă la dreapta sau în jos. Afișați rezultatul modulo <code>666013</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii a câte <code>m</code> caractere (<code>.</code> sau <code>#</code>), fără spații.",
+  "iesire": "Programul va afișa pe ecran numărul de drumuri modulo <code>666013</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "celulele <code>(1,1)</code> și <code>(n,m)</code> sunt mereu libere",
+    "Dacă nu există niciun drum, afișați <code>0</code>. Păcătosul rămâne pe loc pentru eternitate."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n...\n.#.\n...",
+      "out": "2",
+      "expl": "Cazanul din mijloc blochează toate drumurile prin centru. Rămân doar marginea de sus-dreapta și marginea de stânga-jos."
+    }
+  ]
+}

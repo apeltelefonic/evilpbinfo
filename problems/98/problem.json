@@ -1,0 +1,32 @@
+{
+  "id": 98,
+  "titlu": "BirocrațiaCirculară",
+  "dificultate": "dificilă",
+  "capitol": "dfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "DFS",
+    "ciclu",
+    "grafuri orientate"
+  ],
+  "poveste": "La ghișeele iadului, fiecare funcționar te trimite la alt funcționar. Dacă ajungi vreodată înapoi la un ghișeu prin care ai mai trecut, ești prins pentru eternitate. Asta e și ideea.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce. Stabiliți dacă graful conține cel puțin un circuit (un drum de lungime cel puțin 1 care pleacă dintr-un nod și se întoarce în același nod).",
+  "intrare": "Programul citește de la tastatură numerele <code>n m</code>, apoi <code>m</code> perechi <code>x y</code>, cu semnificația că există arc de la <code>x</code> la <code>y</code>.",
+  "iesire": "Programul va afișa pe ecran mesajul <code>DA</code> dacă graful conține un circuit, altfel <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "pot exista arce multiple; o buclă <code>x x</code> este un circuit",
+    "Recursivitatea adâncă e interzisă. Nu de noi, de stivă."
+  ],
+  "exemple": [
+    {
+      "in": "5 5\n1 2\n2 3\n3 4\n4 2\n5 1",
+      "out": "DA",
+      "expl": "Ghișeul 2 te trimite la 3, 3 la 4, iar 4 înapoi la 2. Felicitări, ai un dosar pe viață."
+    }
+  ]
+}

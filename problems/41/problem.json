@@ -1,0 +1,29 @@
+{
+  "id": 41,
+  "titlu": "ScaraLuiLucifer",
+  "dificultate": "ușoară",
+  "capitol": "siruri-generate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "generare șir",
+    "for imbricat"
+  ],
+  "poveste": "Lucifer a construit o scară: o treaptă cu numărul 1, două trepte cu numărul 2, trei trepte cu numărul 3 și așa mai departe. Tu trebuie să o cobori. Și să notezi fiecare treaptă. De mână.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Afișați primii <code>n</code> termeni ai șirului 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …, în care fiecare număr natural <code>k</code> apare de exact <code>k</code> ori.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran primii <code>n</code> termeni ai șirului, separați prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "Ultima treaptă poate fi incompletă. Ca și construcția scării."
+  ],
+  "exemple": [
+    {
+      "in": "7",
+      "out": "1 2 2 3 3 3 4",
+      "expl": "Un 1, doi de 2, trei de 3, apoi începe treapta 4, dar ne oprim după 7 termeni. Treapta 4 rămâne neterminată."
+    }
+  ]
+}

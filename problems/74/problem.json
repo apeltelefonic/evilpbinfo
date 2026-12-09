@@ -1,0 +1,31 @@
+{
+  "id": 74,
+  "titlu": "TurnurileLuiLucifer",
+  "dificultate": "dificilă",
+  "capitol": "divide-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "divide et impera",
+    "turnurile din Hanoi"
+  ],
+  "poveste": "Lucifer a pedepsit un călugăr să mute <code>n</code> discuri de pe tija 1 pe tija 3, după regulile turnurilor din Hanoi, în numărul minim de mutări. Călugărul e la mutarea <code>k</code> și a uitat ce urmează. Nu are voie să o ia de la capăt. Ajută-l.",
+  "cerinta": "Se consideră problema clasică a turnurilor din Hanoi cu <code>n</code> discuri, mutate de pe tija <code>1</code> pe tija <code>3</code> folosind tija <code>2</code> ca intermediar, prin algoritmul recursiv standard: se mută cele <code>n-1</code> discuri de sus de pe tija sursă pe tija intermediară, apoi discul cel mai mare pe tija destinație, apoi cele <code>n-1</code> discuri de pe tija intermediară pe tija destinație. Pentru fiecare dintre cele <code>q</code> întrebări <code>k</code>, afișați a <code>k</code>-a mutare a acestui algoritm.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>q</code>, apoi <code>q</code> numere naturale <code>k</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii; pe fiecare linie, trei numere: discul mutat (discurile sunt numerotate de la <code>1</code>, cel mai mic, la <code>n</code>, cel mai mare), tija de pe care se mută și tija pe care se mută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 60</code>",
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ k ≤ 2<sup>n</sup> - 1</code>",
+    "simularea tuturor mutărilor durează mai mult decât universul. Călugărul știe, a încercat."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1\n4\n7",
+      "out": "1 1 3\n3 1 3\n1 1 3",
+      "expl": "Mutările pentru 3 discuri sunt: 1:1→3, 2:1→2, 1:3→2, 3:1→3, 1:2→1, 2:2→3, 1:1→3. Călugărul a ajuns la a șaptea și, surpriză, a primit încă 61 de discuri."
+    }
+  ]
+}

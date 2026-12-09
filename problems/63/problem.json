@@ -1,0 +1,30 @@
+{
+  "id": 63,
+  "titlu": "GreutateaPăcatelor",
+  "dificultate": "ușoară",
+  "capitol": "functii",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "funcții",
+    "suma cifrelor"
+  ],
+  "poveste": "Fiecare suflet ajuns la poarta iadului primește un număr de dosar. Greutatea păcatelor sale este suma cifrelor acestui număr. Prof. Belzebut vrea să-l chinuie primul pe cel mai greu, și te obligă să scrii o funcție pentru asta.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Scrieți o funcție care calculează suma cifrelor unui număr și determinați numărul cu cea mai mare sumă a cifrelor. Dacă mai multe numere au aceeași sumă maximă, se afișează cel care apare primul.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran numărul cerut.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt mai mici sau egale cu <code>10<sup>18</sup></code>",
+    "un suflet cu numărul <code>0</code> are greutatea <code>0</code>. Nu-l invidia, e la coadă de 3000 de ani."
+  ],
+  "exemple": [
+    {
+      "in": "5\n123 99 909 18 990",
+      "out": "99",
+      "expl": "Sumele sunt 6, 18, 18, 9, 18. Primul cu suma 18 este 99, deci el intră primul în cazan. Felicitări."
+    }
+  ]
+}

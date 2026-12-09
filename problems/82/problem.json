@@ -1,0 +1,32 @@
+{
+  "id": 82,
+  "titlu": "ClasamentulDamnaților",
+  "dificultate": "medie",
+  "capitol": "struct",
+  "fisier": "clasament",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "struct",
+    "sortare",
+    "comparator"
+  ],
+  "poveste": "La examenul de final din iad, fiecare elev primește trei note. Clasamentul se afișează pe peretele de foc. Cei de sus primesc cazanul cu vedere la lava.",
+  "cerinta": "Se dau <code>n</code> elevi, fiecare cu un nume și trei note. Afișați numele elevilor în ordinea descrescătoare a sumei celor trei note. La sumă egală, elevii se afișează în ordine lexicografică crescătoare a numelor.",
+  "intrare": "Fișierul de intrare <code>clasament.in</code> conține pe prima linie numărul <code>n</code>, iar pe fiecare dintre următoarele <code>n</code> linii un nume și trei numere naturale, separate prin câte un spațiu.",
+  "iesire": "Fișierul de ieșire <code>clasament.out</code> va conține <code>n</code> linii, pe fiecare câte un nume, în ordinea cerută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numele sunt distincte și conțin între <code>1</code> și <code>20</code> de litere mici ale alfabetului englez",
+    "notele sunt numere naturale între <code>1</code> și <code>10</code>",
+    "nota 10 se dă doar în iad, și doar ca ironie."
+  ],
+  "exemple": [
+    {
+      "in": "4\nana 10 9 8\nbogdan 5 5 5\ncezar 9 9 9\ndan 1 1 1",
+      "out": "ana\ncezar\nbogdan\ndan",
+      "expl": "Ana și Cezar au câte 27 de puncte, așa că decide alfabetul. Bogdan are 15, iar Dan are 3 și o viitoare carieră de demon."
+    }
+  ]
+}

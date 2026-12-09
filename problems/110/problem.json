@@ -1,0 +1,31 @@
+{
+  "id": 110,
+  "titlu": "ScaraLuiScaraoschi",
+  "dificultate": "dificilă",
+  "capitol": "pd-clasice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "subșir crescător maximal",
+    "căutare binară"
+  ],
+  "poveste": "Scaraoschi urcă pe o scară ale cărei trepte au înălțimi aleatoare. Are voie să sară peste trepte, dar refuză să coboare sau să stea pe loc. Vrea să calce pe cât mai multe trepte, ca să pară că muncește.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi. Determinați lungimea celui mai lung subșir strict crescător (elementele subșirului nu trebuie să fie consecutive în șir, dar își păstrează ordinea).",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran lungimea maximă cerută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "„Strict” înseamnă strict. Două trepte egale nu sunt urcare, sunt stagnare.",
+    "Soluția în <code>O(n²)</code> face 40 de miliarde de pași. Scaraoschi nu are atâta răbdare."
+  ],
+  "exemple": [
+    {
+      "in": "8\n6 1 6 2 6 3 9 4",
+      "out": "4",
+      "expl": "De exemplu subșirul 1 2 3 4 (sau 1 2 3 9). Nu există unul strict crescător de lungime 5."
+    }
+  ]
+}

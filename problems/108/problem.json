@@ -1,0 +1,31 @@
+{
+  "id": 108,
+  "titlu": "StrămoșulVinovat",
+  "dificultate": "concurs",
+  "capitol": "arbori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "LCA",
+    "binary lifting",
+    "arbori cu rădăcină"
+  ],
+  "poveste": "În arborele genealogic al demonilor, orice ceartă între doi urmași e vina celui mai apropiat strămoș comun. Tribunalul infernal primește multe plângeri și vrea vinovatul rapid. Procesul e o formalitate.",
+  "cerinta": "Se dă un arbore cu rădăcină cu <code>n</code> noduri, prin vectorul de tați, și <code>q</code> întrebări de forma <code>a b</code>. Pentru fiecare întrebare, determinați cel mai apropiat strămoș comun al nodurilor <code>a</code> și <code>b</code>: nodul de adâncime maximă care este strămoș atât pentru <code>a</code>, cât și pentru <code>b</code> (un nod este considerat strămoș al lui însuși).",
+  "intrare": "Programul citește de la tastatură numerele <code>n q</code>, apoi <code>n</code> numere: al <code>i</code>-lea este tatăl nodului <code>i</code>, sau <code>0</code> pentru rădăcină; apoi <code>q</code> perechi <code>a b</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare răspunsul la întrebarea corespunzătoare.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 100.000</code>",
+    "vectorul dat descrie corect un arbore cu exact o rădăcină; arborele poate fi un lanț lung",
+    "Dacă a și b sunt același demon, e vina lui. Ca de obicei."
+  ],
+  "exemple": [
+    {
+      "in": "8 4\n0 1 1 2 2 3 5 5\n7 8\n4 8\n6 8\n3 3",
+      "out": "5\n2\n1\n3",
+      "expl": "7 și 8 sunt frați, deci vinovat e tatăl lor, 5. Pentru 4 și 8 urcăm până la 2. Pentru 6 și 8 doar rădăcina 1 îi mai leagă. Iar 3 cu 3 e vina lui 3."
+    }
+  ]
+}

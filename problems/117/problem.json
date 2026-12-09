@@ -1,0 +1,31 @@
+{
+  "id": 117,
+  "titlu": "TermeneleIadului",
+  "dificultate": "dificilă",
+  "capitol": "greedy-clasice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "greedy",
+    "heap",
+    "termene"
+  ],
+  "poveste": "Biroul de Torturi primește <code>n</code> comenzi. Fiecare durează exact o zi, are un termen limită și aduce un profit. Comenzile nefăcute la timp se pierd; diavolul nu acceptă întârzieri, doar le provoacă.",
+  "cerinta": "Se dau <code>n</code> lucrări; lucrarea <code>i</code> are termenul <code>d<sub>i</sub></code> și profitul <code>p<sub>i</sub></code>. Fiecare lucrare durează o zi; zilele sunt numerotate de la <code>1</code> și în fiecare zi se poate face cel mult o lucrare. Lucrarea <code>i</code> aduce profitul doar dacă e făcută într-o zi <code>≤ d<sub>i</sub></code>. Determinați profitul total maxim.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> perechi <code>d<sub>i</sub> p<sub>i</sub></code>.",
+  "iesire": "Programul va afișa pe ecran profitul maxim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ d<sub>i</sub>, p<sub>i</sub> ≤ 1.000.000.000</code>",
+    "Rezultatul nu încape în <code>int</code>. Nici lăcomia diavolului."
+  ],
+  "exemple": [
+    {
+      "in": "4\n2 100\n1 19\n2 27\n1 25",
+      "out": "127",
+      "expl": "În ziua 1 facem lucrarea cu profit 27, în ziua 2 pe cea cu 100. Lucrările cu termen 1 se pierd."
+    }
+  ]
+}

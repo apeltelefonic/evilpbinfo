@@ -1,0 +1,31 @@
+{
+  "id": 116,
+  "titlu": "AudiențeLaLucifer",
+  "dificultate": "medie",
+  "capitol": "greedy-clasice",
+  "fisier": "audiente",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "greedy",
+    "intervale",
+    "sortare"
+  ],
+  "poveste": "Toată lumea vrea o audiență la Lucifer: păcătoși, demoni, un avocat foarte insistent. Fiecare cerere are o oră de început și una de sfârșit. Lucifer vrea să primească cât mai mulți, ca să-i poată refuza personal.",
+  "cerinta": "Se dau <code>n</code> intervale <code>[s<sub>i</sub>, f<sub>i</sub>)</code>. Alegeți un număr maxim de intervale care nu se suprapun. Două intervale se pot atinge: un interval care se termină la momentul <code>t</code> este compatibil cu unul care începe la momentul <code>t</code>.",
+  "intrare": "Fișierul de intrare <code>audiente.in</code> conține pe prima linie numărul <code>n</code>, iar pe următoarele <code>n</code> linii câte două numere <code>s<sub>i</sub> f<sub>i</sub></code>.",
+  "iesire": "Fișierul de ieșire <code>audiente.out</code> va conține numărul maxim de audiențe.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>0 ≤ s<sub>i</sub> &lt; f<sub>i</sub> ≤ 1.000.000.000</code>",
+    "Lucifer nu poate fi în două locuri deodată. Încă."
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 4\n3 5\n0 6\n5 7\n8 9",
+      "out": "3",
+      "expl": "Alegem [1,4), [5,7) și [8,9). Patru audiențe disjuncte nu există."
+    }
+  ]
+}

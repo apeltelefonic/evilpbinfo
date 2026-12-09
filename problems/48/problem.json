@@ -1,0 +1,30 @@
+{
+  "id": 48,
+  "titlu": "ÎmpărțireaChinurilor",
+  "dificultate": "dificilă",
+  "capitol": "cautare-binara",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "căutare binară pe rezultat",
+    "greedy"
+  ],
+  "poveste": "Avem <code>n</code> chinuri așezate în ordine pe o bandă rulantă și <code>k</code> demoni torționari. Fiecare demon primește o bucată continuă din bandă. Sindicatul demonilor cere ca cel mai obosit demon să fie cât mai puțin obosit. Sindicatul e singura instituție eficientă din iad.",
+  "cerinta": "Se dau <code>n</code> numere naturale <code>a<sub>1</sub>, …, a<sub>n</sub></code> și un număr <code>k</code>. Împărțiți șirul în exact <code>k</code> secvențe nevide de elemente consecutive astfel încât suma maximă a unei secvențe să fie cât mai mică. Afișați această valoare minimă.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>, apoi cele <code>n</code> numere.",
+  "iesire": "Programul va afișa pe ecran valoarea minimă a celei mai mari sume dintre secvențe.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 100.000</code>",
+    "<code>1 ≤ a<sub>i</sub> ≤ 1.000.000.000</code>",
+    "nu poți reordona chinurile. Ordinea lor a fost stabilită printr-o ședință de 400 de ani."
+  ],
+  "exemple": [
+    {
+      "in": "5 2\n7 2 5 10 8",
+      "out": "18",
+      "expl": "Împărțirea (7 2 5) și (10 8) dă sumele 14 și 18. Nicio altă împărțire nu obosește mai puțin cel mai obosit demon."
+    }
+  ]
+}

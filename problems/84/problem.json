@@ -1,0 +1,34 @@
+{
+  "id": 84,
+  "titlu": "ParantezeleIadului",
+  "dificultate": "ușoară",
+  "capitol": "stive-cozi",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "stivă",
+    "paranteze"
+  ],
+  "poveste": "Contractele cu diavolul sunt scrise numai cu paranteze. Un contract e valid doar dacă parantezele sunt corect închise. Cele invalide sunt totuși semnate, dar cu lacrimi.",
+  "cerinta": "Se dă un șir format din caracterele <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>{</code>, <code>}</code>. Stabiliți dacă șirul este corect parantezat: fiecare paranteză deschisă se închide cu paranteza de același tip, iar perechile nu se intersectează.",
+  "intrare": "Programul citește de la tastatură șirul, pe o singură linie, fără spații.",
+  "iesire": "Programul va afișa pe ecran <code>DA</code> dacă șirul este corect parantezat, respectiv <code>NU</code> în caz contrar.",
+  "restrictii": [
+    "șirul are între <code>1</code> și <code>100.000</code> de caractere",
+    "numărul de paranteze deschise egal cu numărul de paranteze închise nu garantează nimic. Exact ca promisiunile diavolului."
+  ],
+  "exemple": [
+    {
+      "in": "{[()]}()",
+      "out": "DA",
+      "expl": "Totul se închide frumos, în ordinea corectă. Contractul e valid. Sufletul e pierdut."
+    },
+    {
+      "in": "([)]",
+      "out": "NU",
+      "expl": "„[” se deschide în interiorul lui „(”, dar „(” se închide primul. Perechile se intersectează."
+    }
+  ]
+}

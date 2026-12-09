@@ -1,0 +1,31 @@
+{
+  "id": 32,
+  "titlu": "TreptelePurgatoriului",
+  "dificultate": "medie",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "while",
+    "secvențe",
+    "citire până la 0"
+  ],
+  "poveste": "Sufletele urcă scările Purgatoriului. Fiecare treaptă trebuie să fie mai sus decât cea anterioară, altfel o iei de la capăt. Arhitectul scării a fost concediat. Apoi angajat în iad.",
+  "cerinta": "Se citesc numere naturale nenule până la întâlnirea numărului 0 (care nu face parte din șir). Determinați lungimea celei mai lungi secvențe de numere consecutive în șir, strict crescătoare.",
+  "intrare": "Programul citește de la tastatură numere naturale separate prin spații, ultimul fiind 0.",
+  "iesire": "Programul va afișa pe ecran lungimea maximă cerută.",
+  "restrictii": [
+    "șirul conține cel puțin un număr nenul și cel mult <code>1.000.000</code> de numere nenule",
+    "numerele nenule sunt cel mult <code>10<sup>9</sup></code>",
+    "Nu știi câte numere vin. Nici noi. Citește până la 0 și nu pune întrebări."
+  ],
+  "exemple": [
+    {
+      "in": "3 5 7 2 4 6 8 1 0",
+      "out": "4",
+      "expl": "Secvența 2 4 6 8 are lungimea 4. Apoi 1 te aruncă înapoi la parter."
+    }
+  ]
+}

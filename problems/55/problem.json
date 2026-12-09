@@ -1,0 +1,35 @@
+{
+  "id": 55,
+  "titlu": "DamnațiComuni",
+  "dificultate": "medie",
+  "capitol": "interclasare",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "interclasare",
+    "intersecție"
+  ],
+  "poveste": "Două tribunale infernale au fiecare lista lor de condamnați, ordonată strict crescător după numărul de dosar. Sufletele condamnate de ambele tribunale primesc pedeapsă dublă și o diplomă.",
+  "cerinta": "Se dau doi vectori ordonați strict crescător, cu <code>n</code> și respectiv <code>m</code> elemente. Afișați, în ordine crescătoare, valorile care apar în ambii vectori. Dacă nu există nicio valoare comună, afișați <code>NIMIC</code>.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code> și cele <code>n</code> elemente ale primului vector, apoi numărul <code>m</code> și cele <code>m</code> elemente ale celui de-al doilea.",
+  "iesire": "Programul va afișa pe ecran valorile comune, separate prin câte un spațiu, sau mesajul <code>NIMIC</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 200.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "o căutare pentru fiecare pereche ar dura cât o pedeapsă dublă."
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 3 6 13 66\n4\n2 6 66 100",
+      "out": "6 66",
+      "expl": "Dosarele 6 și 66 apar la ambele tribunale. Felicitări pentru diplomă."
+    },
+    {
+      "in": "2\n1 2\n2\n3 4",
+      "out": "NIMIC",
+      "expl": "Nimeni nu e condamnat de două ori. O eroare administrativă, cu siguranță."
+    }
+  ]
+}

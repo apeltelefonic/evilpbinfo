@@ -1,0 +1,32 @@
+{
+  "id": 105,
+  "titlu": "ConsiliulDemonilor",
+  "dificultate": "concurs",
+  "capitol": "conexitate",
+  "fisier": "consiliu",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "componente tare conexe",
+    "Kosaraju",
+    "grafuri orientate"
+  ],
+  "poveste": "Demonii își trimit ordine unii altora, dar numai într-un sens. Doi demoni fac parte din același consiliu dacă fiecare îi poate transmite (direct sau prin alții) ordine celuilalt. Ceilalți doar execută.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce. Determinați numărul de componente tare conexe și numărul de noduri din cea mai mare dintre ele.",
+  "intrare": "Fișierul de intrare <code>consiliu.in</code> conține pe prima linie numerele <code>n m</code>, iar pe următoarele <code>m</code> linii câte o pereche <code>x y</code>, cu semnificația că există arc de la <code>x</code> la <code>y</code>.",
+  "iesire": "Fișierul de ieșire <code>consiliu.out</code> va conține numărul de componente tare conexe și dimensiunea celei mai mari dintre ele, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "pot exista arce multiple și bucle",
+    "Fiecare demon e cel puțin în consiliul propriu. Acolo are mereu majoritatea."
+  ],
+  "exemple": [
+    {
+      "in": "7 9\n1 2\n2 3\n3 1\n3 4\n4 5\n5 4\n6 5\n6 7\n7 6",
+      "out": "3 3",
+      "expl": "Consiliile sunt {1, 2, 3}, {4, 5} și {6, 7}. Cel mai mare are 3 membri, care se ceartă în cerc de la începutul timpului."
+    }
+  ]
+}

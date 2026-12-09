@@ -1,0 +1,35 @@
+{
+  "id": 120,
+  "titlu": "SalturiPeLavă",
+  "dificultate": "medie",
+  "capitol": "greedy-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "greedy",
+    "salturi"
+  ],
+  "poveste": "Un demon stagiar trebuie să traverseze un râu de lavă pe <code>n</code> pietre. De pe fiecare piatră poate sări înainte cel mult un anumit număr de pietre. Fiecare salt îl arde la tălpi, deci vrea cât mai puține.",
+  "cerinta": "Se dau <code>n</code> numere <code>a<sub>1</sub>, …, a<sub>n</sub></code>. De pe piatra <code>i</code> se poate sări pe orice piatră <code>j</code> cu <code>i &lt; j ≤ i + a<sub>i</sub></code>. Determinați numărul minim de salturi de pe piatra <code>1</code> pe piatra <code>n</code>, sau <code>-1</code> dacă nu se poate ajunge.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran numărul minim de salturi sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 500.000</code>",
+    "<code>0 ≤ a<sub>i</sub> ≤ 1.000.000</code>",
+    "Dacă <code>n = 1</code>, răspunsul este <code>0</code>. Ești deja pe malul celălalt. Și tot în iad."
+  ],
+  "exemple": [
+    {
+      "in": "6\n2 3 1 1 4 0",
+      "out": "3",
+      "expl": "1 → 2 → 5 → 6. Din piatra 1 nu se poate ajunge direct mai departe de piatra 3."
+    },
+    {
+      "in": "4\n1 0 2 1",
+      "out": "-1",
+      "expl": "De pe piatra 2 nu se poate sări nicăieri. Demonul rămâne acolo și se prăjește."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 33,
+  "titlu": "ZeciuialaDiavolului",
+  "dificultate": "ușoară",
+  "capitol": "sume",
+  "fisier": "zeciuiala",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "sumă",
+    "numărare",
+    "paritate"
+  ],
+  "poveste": "Diavolul ia taxă din fiecare număr par. Numerele impare nu plătesc nimic, dar sunt numărate. Și trecute pe o listă. Lista e foarte lungă.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Afișați suma numerelor pare și câte numere impare există.",
+  "intrare": "Fișierul de intrare <code>zeciuiala.in</code> conține numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>zeciuiala.out</code> va conține suma numerelor pare și numărul numerelor impare, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cuprinse între <code>-10<sup>9</sup></code> și <code>10<sup>9</sup></code>",
+    "Numerele negative impare sunt tot impare. Și în iad, și în C++, unde <code>-3 % 2</code> dă <code>-1</code>, nu 1."
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 2 3 4 -6",
+      "out": "0 2",
+      "expl": "Pare: 2 + 4 + (-6) = 0. Impare: 1 și 3. Diavolul a încasat zero. E furios."
+    }
+  ]
+}

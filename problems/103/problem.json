@@ -1,0 +1,32 @@
+{
+  "id": 103,
+  "titlu": "InsuleleDeFoc",
+  "dificultate": "medie",
+  "capitol": "conexitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "componente conexe",
+    "grafuri neorientate",
+    "union-find"
+  ],
+  "poveste": "Lacul de lavă e presărat cu insule legate prin poduri de oase. Demonii care pot ajunge unii la alții formează un clan. Clanul cel mai mare câștigă dreptul de a te chinui primul.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Determinați numărul de componente conexe și numărul de noduri din cea mai mare componentă conexă.",
+  "intrare": "Programul citește de la tastatură numerele <code>n m</code>, apoi <code>m</code> perechi <code>x y</code>, reprezentând muchiile.",
+  "iesire": "Programul va afișa pe ecran numărul de componente conexe și dimensiunea celei mai mari componente, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "pot exista muchii multiple și bucle",
+    "Un nod izolat este și el o componentă. Trist, dar numărat."
+  ],
+  "exemple": [
+    {
+      "in": "8 6\n1 2\n2 3\n3 1\n4 5\n6 7\n7 6",
+      "out": "4 3",
+      "expl": "Clanurile sunt {1, 2, 3}, {4, 5}, {6, 7} și {8}, care stă singur și se uită urât la toți. Cel mai mare clan are 3 demoni."
+    }
+  ]
+}

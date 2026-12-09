@@ -1,0 +1,30 @@
+{
+  "id": 60,
+  "titlu": "TriunghiulDeSus",
+  "dificultate": "ușoară",
+  "capitol": "matrice-patratice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "matrice pătratică",
+    "diagonala principală"
+  ],
+  "poveste": "Diagonala principală împarte iadul în două: deasupra stau demonii, dedesubt stau damnații. Pe diagonală stau funcționarii, care nu aparțin nimănui. Cine are mai multă putere?",
+  "cerinta": "Se dă o matrice pătratică de ordin <code>n</code> cu elemente numere întregi. Calculați diferența dintre suma elementelor aflate strict deasupra diagonalei principale și suma elementelor aflate strict sub diagonala principală.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi elementele matricei, linie cu linie.",
+  "iesire": "Programul va afișa pe ecran diferența cerută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 500</code>",
+    "elementele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "elementele de pe diagonală nu contează. Ca funcționarii."
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 6 6\n2 5 6\n0 3 9",
+      "out": "13",
+      "expl": "Deasupra: 6 + 6 + 6 = 18. Dedesubt: 2 + 0 + 3 = 5. Diferența: 13. Demonii câștigă, ca de obicei."
+    }
+  ]
+}

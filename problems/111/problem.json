@@ -1,0 +1,29 @@
+{
+  "id": 111,
+  "titlu": "ContracteleGemene",
+  "dificultate": "dificilă",
+  "capitol": "pd-clasice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "cel mai lung subșir comun",
+    "pd"
+  ],
+  "poveste": "Doi demoni au scris fiecare câte un contract și se acuză reciproc de plagiat. Comisia Infernală măsoară plagiatul ca lungimea celui mai lung subșir comun al celor două texte. Cine pierde, scrie contractul următor de mână.",
+  "cerinta": "Se dau două cuvinte formate din litere mici ale alfabetului englez. Determinați lungimea celui mai lung subșir comun al lor (un subșir se obține ștergând zero sau mai multe litere, fără a schimba ordinea celorlalte).",
+  "intrare": "Programul citește de la tastatură cele două cuvinte, separate prin spațiu sau linie nouă.",
+  "iesire": "Programul va afișa pe ecran lungimea celui mai lung subșir comun.",
+  "restrictii": [
+    "fiecare cuvânt are între <code>1</code> și <code>5000</code> de litere",
+    "Dacă nu au nicio literă comună, răspunsul este <code>0</code>. Felicitări, demonii sunt originali."
+  ],
+  "exemple": [
+    {
+      "in": "lucifer\nbelzebut",
+      "out": "2",
+      "expl": "De exemplu „lu” sau „le” apar ca subșiruri în ambele cuvinte. Unul de lungime 3 nu există."
+    }
+  ]
+}

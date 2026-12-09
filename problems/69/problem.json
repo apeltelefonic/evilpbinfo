@@ -1,0 +1,30 @@
+{
+  "id": 69,
+  "titlu": "PutereaÎntunericului",
+  "dificultate": "ușoară",
+  "capitol": "exponentiere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "exponențiere rapidă",
+    "modulo"
+  ],
+  "poveste": "Întunericul se înmulțește cu el însuși de <code>b</code> ori în fiecare noapte. Lucifer vrea să știe cât de întuneric e, dar numerele mari îl deprimă, așa că se mulțumește cu restul împărțirii la <code>1.000.000.007</code>.",
+  "cerinta": "Se dau două numere naturale <code>a</code> și <code>b</code>. Calculați <code>a<sup>b</sup> mod 1.000.000.007</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>a</code> și <code>b</code>.",
+  "iesire": "Programul va afișa pe ecran valoarea cerută.",
+  "restrictii": [
+    "<code>0 ≤ a, b ≤ 10<sup>18</sup></code>",
+    "prin convenție, <code>0<sup>0</sup> = 1</code>. Singurul lucru convenit vreodată în iad.",
+    "un <code>for</code> de la 1 la <code>b</code> se va termina cam odată cu pedeapsa ta."
+  ],
+  "exemple": [
+    {
+      "in": "2 10",
+      "out": "1024",
+      "expl": "2<sup>10</sup> = 1024, care e mai mic decât modulul, deci Lucifer nu a avut ce tăia."
+    }
+  ]
+}

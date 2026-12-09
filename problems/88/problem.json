@@ -1,0 +1,30 @@
+{
+  "id": 88,
+  "titlu": "PactulCuSumăFixă",
+  "dificultate": "medie",
+  "capitol": "generari",
+  "fisier": "pact",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "combinări",
+    "backtracking"
+  ],
+  "poveste": "Un pact cu diavolul se semnează cu exact <code>k</code> suflete diferite, numerotate de la 1 la <code>n</code>, iar suma numerelor lor trebuie să fie exact <code>S</code>. Contabilitatea infernală vrea toate variantele, ca să aleagă cea mai dureroasă.",
+  "cerinta": "Se dau <code>n</code>, <code>k</code> și <code>S</code>. Generați toate submulțimile de <code>k</code> elemente ale mulțimii <code>{1, 2, ..., n}</code> care au suma elementelor egală cu <code>S</code>.",
+  "intrare": "Fișierul de intrare <code>pact.in</code> conține pe prima linie numerele naturale <code>n</code>, <code>k</code> și <code>S</code>, separate prin spații.",
+  "iesire": "Fișierul de ieșire <code>pact.out</code> va conține submulțimile cerute, câte una pe linie, cu elementele scrise în ordine strict crescătoare și separate prin câte un spațiu. Liniile vor fi în ordine lexicografică. Dacă nu există nicio submulțime, se va scrie <code>IMPOSIBIL</code>.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 18</code>",
+    "<code>1 ≤ S ≤ 200</code>",
+    "Pactele sunt irevocabile. Și submulțimile la fel."
+  ],
+  "exemple": [
+    {
+      "in": "5 3 9",
+      "out": "1 3 5\n2 3 4",
+      "expl": "Din sufletele 1..5, doar aceste două triplete au suma 9. Tripletul 1 2 6 ar fi mers, dar sufletul 6 e încă în viață."
+    }
+  ]
+}

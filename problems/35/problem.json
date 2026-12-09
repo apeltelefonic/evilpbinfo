@@ -1,0 +1,30 @@
+{
+  "id": 35,
+  "titlu": "DemonulSuprem",
+  "dificultate": "ușoară",
+  "capitol": "maxime",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "maxim",
+    "numărare"
+  ],
+  "poveste": "La concursul anual de răutate, câștigă demonul cu cel mai mare scor. Dacă sunt mai mulți la egalitate, toți câștigă, iar apoi se luptă între ei. Asta e partea preferată a publicului.",
+  "cerinta": "Se dau <code>n</code> numere întregi, scorurile demonilor. Afișați scorul maxim și de câte ori apare.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran scorul maxim și numărul de apariții, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "scorurile sunt cuprinse între <code>-10<sup>9</sup></code> și <code>10<sup>9</sup></code>",
+    "Toate scorurile pot fi negative. Unii demoni sunt, surprinzător, buni. Nu mai mult de un an."
+  ],
+  "exemple": [
+    {
+      "in": "6\n3 9 -2 9 1 9",
+      "out": "9 3",
+      "expl": "Scorul maxim e 9, obținut de trei demoni. Lupta începe imediat după afișare."
+    }
+  ]
+}

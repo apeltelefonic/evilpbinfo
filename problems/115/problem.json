@@ -1,0 +1,30 @@
+{
+  "id": 115,
+  "titlu": "ParantezeleBlestemate",
+  "dificultate": "concurs",
+  "capitol": "pd-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "pd",
+    "paranteze",
+    "modulo"
+  ],
+  "poveste": "Lucifer colecționează șiruri corecte de paranteze. Totuși, parantezele imbricate prea adânc îi dau amețeli, așa că acceptă doar șiruri cu adâncimea cel mult <code>k</code>.",
+  "cerinta": "Numărați șirurile corecte de paranteze de lungime <code>n</code> (formate din <code>(</code> și <code>)</code>) a căror adâncime maximă de imbricare este cel mult <code>k</code>. Adâncimea într-o poziție este numărul de paranteze deschise și încă neînchise. Afișați rezultatul modulo <code>1.000.000.007</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>.",
+  "iesire": "Programul va afișa pe ecran numărul cerut modulo <code>1.000.000.007</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, k ≤ 5000</code>",
+    "Dacă <code>n</code> este impar, răspunsul este <code>0</code>. O paranteză fără pereche e ca un suflet fără stăpân."
+  ],
+  "exemple": [
+    {
+      "in": "6 2",
+      "out": "4",
+      "expl": "Există 5 șiruri corecte de lungime 6, dar ((())) are adâncimea 3. Rămân ()()(), (())(), ()(()) și (()())."
+    }
+  ]
+}

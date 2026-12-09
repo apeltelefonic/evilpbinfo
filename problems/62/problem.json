@@ -1,0 +1,32 @@
+{
+  "id": 62,
+  "titlu": "ParceleleIadului",
+  "dificultate": "medie",
+  "capitol": "matrice-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "sume parțiale 2D",
+    "matrice"
+  ],
+  "poveste": "Iadul a fost parcelat ca un teren intravilan. Fiecare parcelă are o valoare (uneori negativă, din cauza vecinilor). Agentul imobiliar Lucifer primește întrebări despre valoarea totală a unor dreptunghiuri și nu are chef să adune de fiecare dată de la zero.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, cu elemente numere întregi, și <code>q</code> întrebări. Fiecare întrebare conține patru numere <code>l1 c1 l2 c2</code> și cere suma elementelor din dreptunghiul cu colțul stânga-sus în <code>(l1, c1)</code> și colțul dreapta-jos în <code>(l2, c2)</code>. Liniile și coloanele sunt numerotate de la <code>1</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>m</code>, apoi elementele matricei, linie cu linie, apoi numărul <code>q</code>, apoi <code>q</code> linii cu câte patru numere <code>l1 c1 l2 c2</code>.",
+  "iesire": "Programul va afișa pe ecran răspunsurile la întrebări, câte unul pe linie.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 500</code>",
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ l1 ≤ l2 ≤ n</code>, <code>1 ≤ c1 ≤ c2 ≤ m</code>",
+    "elementele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "cine adună de la zero la fiecare întrebare va fi parcelat și el."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 3\n4 -5 6\n7 8 9\n3\n1 1 3 3\n2 2 2 2\n2 1 3 2",
+      "out": "35\n-5\n14",
+      "expl": "Toată matricea are suma 35. Parcela (2,2) are valoarea -5 (vecini zgomotoși). Dreptunghiul de pe liniile 2-3 și coloanele 1-2: 4 - 5 + 7 + 8 = 14."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": 94,
+  "titlu": "UniformeleDemonilor",
+  "dificultate": "dificilă",
+  "capitol": "backtracking-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "backtracking",
+    "colorare",
+    "grafuri"
+  ],
+  "poveste": "Iadul are <code>n</code> demoni și <code>k</code> culori de uniformă. Unele perechi de demoni se urăsc și refuză să poarte aceeași culoare. Ceilalți se urăsc și ei, dar mai discret.",
+  "cerinta": "Se dau <code>n</code> demoni numerotați de la 1 la <code>n</code>, <code>m</code> perechi de demoni care se urăsc și <code>k</code> culori numerotate de la 1 la <code>k</code>. Atribuiți fiecărui demon o culoare astfel încât oricare doi demoni care se urăsc să aibă culori diferite. Determinați numărul total de atribuiri valide și cea mai mică atribuire în ordine lexicografică (privită ca șirul culorilor demonilor 1, 2, ..., n).",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code>, <code>m</code> și <code>k</code>, apoi <code>m</code> perechi <code>a b</code>, cu semnificația că demonii <code>a</code> și <code>b</code> se urăsc.",
+  "iesire": "Programul va afișa pe prima linie numărul de atribuiri valide. Dacă acesta este nenul, pe a doua linie se afișează cele <code>n</code> culori ale atribuirii minime lexicografic, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 10</code>",
+    "<code>1 ≤ k ≤ 6</code>",
+    "<code>k<sup>n</sup> ≤ 10.000.000</code>",
+    "<code>a ≠ b</code>; nicio pereche nu apare de două ori",
+    "Doi demoni cu aceeași uniformă și care se urăsc formează o singură gaură neagră."
+  ],
+  "exemple": [
+    {
+      "in": "4 4 3\n1 2\n2 3\n3 4\n4 1",
+      "out": "18\n1 2 1 2",
+      "expl": "Demonii stau în cerc. Un ciclu de 4 cu 3 culori se poate colora în 18 feluri; cel mai mic lexicografic alternează culorile 1 și 2."
+    }
+  ]
+}

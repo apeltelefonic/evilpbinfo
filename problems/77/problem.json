@@ -1,0 +1,36 @@
+{
+  "id": 77,
+  "titlu": "PalindromulDamnat",
+  "dificultate": "dificilă",
+  "capitol": "caractere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "palindrom",
+    "KMP",
+    "prefix function"
+  ],
+  "poveste": "Porțile iadului se deschid doar cu parole palindrom. Un suflet a ales parola greșit și acum trebuie să adauge litere la final până când se citește la fel din ambele părți. Fiecare literă costă un secol.",
+  "cerinta": "Se dă un cuvânt <code>s</code> format din litere mici. Determinați numărul minim de litere care trebuie adăugate la sfârșitul lui <code>s</code> astfel încât cuvântul obținut să fie palindrom, precum și palindromul obținut (acesta este unic pentru numărul minim de litere).",
+  "intrare": "Programul citește de la tastatură cuvântul <code>s</code>.",
+  "iesire": "Programul va afișa pe ecran, pe prima linie, numărul minim de litere adăugate, iar pe a doua linie palindromul obținut.",
+  "restrictii": [
+    "<code>1 ≤ lungimea lui s ≤ 200.000</code>",
+    "<code>s</code> conține doar litere mici ale alfabetului englez",
+    "verificarea fiecărui sufix cu două for-uri are complexitate pătratică. Iar sufletul are doar câteva secole."
+  ],
+  "exemple": [
+    {
+      "in": "iad",
+      "out": "2\niadai",
+      "expl": "Cel mai lung sufix palindrom este „d”. Adăugăm „a” și „i” în oglindă. Rezultatul sună ca un strigăt de durere, deci e corect."
+    },
+    {
+      "in": "abaca",
+      "out": "2\nabacaba",
+      "expl": "Sufixul „aca” este deja palindrom, deci mai trebuie oglindit doar „ab”."
+    }
+  ]
+}

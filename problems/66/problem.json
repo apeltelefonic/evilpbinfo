@@ -1,0 +1,29 @@
+{
+  "id": 66,
+  "titlu": "ReducereaSufletului",
+  "dificultate": "ușoară",
+  "capitol": "recursivitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "recursivitate",
+    "suma cifrelor"
+  ],
+  "poveste": "Sufletele mari ocupă prea mult loc în cazan. De aceea, fiecare număr de suflet este redus la suma cifrelor lui, iar apoi din nou, și din nou, până rămâne o singură cifră amărâtă.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Afișați, folosind un subprogram recursiv, șirul de numere obținut pornind de la <code>n</code> și înlocuind repetat numărul curent cu suma cifrelor sale, până se obține un număr de o singură cifră. Primul număr afișat este <code>n</code>, ultimul este cifra finală.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran numerele șirului, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 10<sup>18</sup></code>",
+    "dacă <code>n</code> are deja o cifră, se afișează doar <code>n</code>. Unii sunt deja mici de la natură."
+  ],
+  "exemple": [
+    {
+      "in": "987654321",
+      "out": "987654321 45 9",
+      "expl": "9+8+7+6+5+4+3+2+1 = 45, apoi 4+5 = 9. Sufletul a fost comprimat cu succes, cu pierderi."
+    }
+  ]
+}

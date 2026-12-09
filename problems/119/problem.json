@@ -1,0 +1,30 @@
+{
+  "id": 119,
+  "titlu": "CoadaLaCazan",
+  "dificultate": "medie",
+  "capitol": "greedy-clasice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "greedy",
+    "sortare"
+  ],
+  "poveste": "La cazanul central se stă la coadă. Fiecare suflet are nevoie de un anumit timp de fierbere. Lucifer poate reordona coada și vrea ca suma timpilor de așteptare să fie minimă, nu din milă, ci pentru statistici.",
+  "cerinta": "Se dau <code>n</code> timpi de servire <code>t<sub>i</sub></code>. Sufletele sunt servite pe rând, într-o ordine aleasă de voi; timpul de așteptare al unui suflet este suma timpilor de servire ai celor serviți înaintea lui. Afișați suma minimă a timpilor de așteptare.",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran suma minimă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ t<sub>i</sub> ≤ 1.000.000</code>",
+    "Folosiți <code>long long</code>. Eternitatea are multe cifre."
+  ],
+  "exemple": [
+    {
+      "in": "4\n6 1 6 3",
+      "out": "15",
+      "expl": "Ordinea 1, 3, 6, 6 dă așteptările 0, 1, 4, 10, cu suma 15."
+    }
+  ]
+}

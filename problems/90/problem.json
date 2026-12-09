@@ -1,0 +1,29 @@
+{
+  "id": 90,
+  "titlu": "ImpozitulPeSuflete",
+  "dificultate": "medie",
+  "capitol": "generari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "partiții",
+    "backtracking"
+  ],
+  "poveste": "Fiscul iadului cere un impozit de <code>n</code> suflete, plătit în tranșe de mărimi diferite (nu acceptă două tranșe egale, ar fi prea puțin chinuitor). Vrea lista tuturor modurilor de plată, ca să le respingă pe rând.",
+  "cerinta": "Se dă <code>n</code>. Generați toate modurile de a scrie <code>n</code> ca sumă de numere naturale nenule, distincte două câte două. Fiecare descompunere se scrie cu termenii în ordine strict descrescătoare; două descompuneri care diferă doar prin ordinea termenilor sunt considerate identice.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran descompunerile, câte una pe linie, cu termenii separați prin câte un spațiu, în ordine strict descrescătoare. Liniile vor fi ordonate lexicografic, privind fiecare linie ca șir de numere (de exemplu <code>3 2 1</code> este înaintea lui <code>4 2</code>).",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 80</code>",
+    "Descompunerea cu un singur termen, <code>n</code>, este și ea validă. Fiscul o preferă."
+  ],
+  "exemple": [
+    {
+      "in": "6",
+      "out": "3 2 1\n4 2\n5 1\n6",
+      "expl": "6 = 3+2+1 = 4+2 = 5+1 = 6. Variante ca 3+3 sau 2+2+2 sunt respinse pentru lipsă de originalitate."
+    }
+  ]
+}

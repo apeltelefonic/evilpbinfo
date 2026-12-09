@@ -1,0 +1,32 @@
+{
+  "id": 61,
+  "titlu": "RotireaPedepsei",
+  "dificultate": "dificilă",
+  "capitol": "matrice-patratice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "matrice pătratică",
+    "rotație",
+    "modulo"
+  ],
+  "poveste": "Pedeapsa de azi: o tablă pătratică de chinuri care se rotește de <code>k</code> ori cu 90° în sensul acelor de ceasornic. Comisia a ales un <code>k</code> uriaș, ca să pară mai înfricoșător pe hârtie.",
+  "cerinta": "Se dă o matrice pătratică de ordin <code>n</code> și un număr natural <code>k</code>. Afișați matricea obținută după ce aceasta este rotită de <code>k</code> ori cu 90° în sensul acelor de ceasornic.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>, apoi elementele matricei, linie cu linie.",
+  "iesire": "Programul va afișa pe ecran matricea rezultată, câte o linie a matricei pe fiecare rând, elementele separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 300</code>",
+    "<code>0 ≤ k ≤ 1.000.000.000</code>",
+    "elementele sunt numere întregi cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "a roti efectiv de un miliard de ori este o pedeapsă. Pentru tine."
+  ],
+  "exemple": [
+    {
+      "in": "3 5\n1 2 3\n4 5 6\n7 8 9",
+      "out": "7 4 1\n8 5 2\n9 6 3",
+      "expl": "Patru rotații aduc tabla înapoi de unde a plecat. A cincea e singura care contează: o rotație simplă spre dreapta."
+    }
+  ]
+}

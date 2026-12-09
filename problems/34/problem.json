@@ -1,0 +1,35 @@
+{
+  "id": 34,
+  "titlu": "SumaFărăMultipli",
+  "dificultate": "medie",
+  "capitol": "sume",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sumă Gauss",
+    "formule",
+    "long long"
+  ],
+  "poveste": "Diavolul adună numerele de la 1 la <code>n</code>. Dar urăște multiplii lui <code>k</code>, așa că îi sare. Cu un <code>for</code> ar dura prea mult, iar diavolul nu așteaptă.",
+  "cerinta": "Se dau numerele naturale <code>n</code> și <code>k</code>. Calculați suma numerelor naturale de la 1 la <code>n</code> care nu sunt divizibile cu <code>k</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>.",
+  "iesire": "Programul va afișa pe ecran suma cerută.",
+  "restrictii": [
+    "<code>1 ≤ n, k ≤ 10<sup>9</sup></code>",
+    "Un <code>for</code> până la 10<sup>9</sup> e prea lent de mai multe ori. Gauss știa asta pe la 9 ani. Tu ai mai mult."
+  ],
+  "exemple": [
+    {
+      "in": "10 3",
+      "out": "37",
+      "expl": "1 + 2 + … + 10 = 55. Multiplii lui 3: 3 + 6 + 9 = 18. Rămâne 37."
+    },
+    {
+      "in": "5 1",
+      "out": "0",
+      "expl": "Toate numerele sunt divizibile cu 1. Diavolul nu adună nimic. Ca la tine pe lucrare."
+    }
+  ]
+}

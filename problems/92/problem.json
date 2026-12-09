@@ -1,0 +1,30 @@
+{
+  "id": 92,
+  "titlu": "ParantezeleÎnghesuite",
+  "dificultate": "medie",
+  "capitol": "backtracking-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "backtracking",
+    "paranteze"
+  ],
+  "poveste": "Demonii stau în cutii (paranteze), iar cutiile stau în alte cutii. Iadul are tavanul jos, deci nu se pot stivui mai mult de <code>d</code> cutii una în alta.",
+  "cerinta": "Se dau <code>n</code> și <code>d</code>. Generați toate șirurile corect parantezate formate din <code>n</code> paranteze deschise și <code>n</code> închise, în care adâncimea maximă a imbricării nu depășește <code>d</code>. Adâncimea unei poziții este numărul de paranteze deschise și încă neînchise după acea poziție.",
+  "intrare": "Programul citește de la tastatură numerele naturale <code>n</code> și <code>d</code>.",
+  "iesire": "Programul va afișa pe ecran șirurile, câte unul pe linie, în ordine lexicografică, considerând <code>(</code> mai mic decât <code>)</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 11</code>",
+    "<code>1 ≤ d ≤ n</code>",
+    "O paranteză neînchisă duce la condamnare veșnică. Și la eroare de compilare."
+  ],
+  "exemple": [
+    {
+      "in": "3 2",
+      "out": "(()())\n(())()\n()(())\n()()()",
+      "expl": "Din cele 5 șiruri corecte de 6 paranteze, doar ((())) are adâncimea 3 și a lovit tavanul."
+    }
+  ]
+}

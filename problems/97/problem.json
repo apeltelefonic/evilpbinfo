@@ -1,0 +1,32 @@
+{
+  "id": 97,
+  "titlu": "ToboganeleIadului",
+  "dificultate": "medie",
+  "capitol": "dfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "DFS",
+    "grafuri orientate",
+    "accesibilitate"
+  ],
+  "poveste": "Iadul are o rețea de tobogane cu sens unic între cazane. Un păcătos pornește din cazanul lui și alunecă pe unde apucă. Contabilul infernal vrea lista tuturor cazanelor în care ar putea ajunge, ca să le pregătească factura.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce și un nod <code>s</code>. Determinați toate nodurile, diferite de <code>s</code>, în care se poate ajunge din <code>s</code> mergând pe arce în sensul lor.",
+  "intrare": "Programul citește de la tastatură numerele <code>n m s</code>, apoi <code>m</code> perechi <code>x y</code>, cu semnificația că există arc de la <code>x</code> la <code>y</code>.",
+  "iesire": "Programul va afișa pe prima linie numărul <code>c</code> de noduri găsite. Dacă <code>c &gt; 0</code>, pe a doua linie se vor afișa aceste noduri, în ordine crescătoare, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ s ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "pot exista arce multiple și bucle",
+    "Toboganele nu au frână. Nici întoarcere."
+  ],
+  "exemple": [
+    {
+      "in": "6 6 1\n1 2\n2 3\n3 1\n4 1\n3 5\n6 5",
+      "out": "3\n2 3 5",
+      "expl": "Din 1 aluneci în 2, apoi în 3, de unde poți ajunge în 5 (sau înapoi în 1, ca să suferi încă o tură). În 4 și 6 nu ajungi niciodată: toboganele lor duc doar spre tine."
+    }
+  ]
+}

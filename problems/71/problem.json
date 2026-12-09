@@ -1,0 +1,30 @@
+{
+  "id": 71,
+  "titlu": "TribonacciulPedepsei",
+  "dificultate": "concurs",
+  "capitol": "exponentiere",
+  "fisier": "pedeapsa",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "exponențiere de matrice",
+    "recurențe"
+  ],
+  "poveste": "Pedeapsa unui păcătos în ziua <code>n</code> este suma pedepselor din ultimele trei zile. Comisia vrea să știe pedeapsa din ziua <code>10<sup>18</sup></code>, ca să-și facă planificarea bugetară din timp.",
+  "cerinta": "Se definește șirul <code>p</code>: <code>p(1) = 1</code>, <code>p(2) = 1</code>, <code>p(3) = 2</code> și <code>p(n) = p(n-1) + p(n-2) + p(n-3)</code> pentru <code>n ≥ 4</code>. Pentru fiecare dintre cele <code>q</code> valori <code>n</code> date, calculați <code>p(n) mod 666013</code>.",
+  "intrare": "Fișierul de intrare <code>pedeapsa.in</code> conține pe prima linie numărul <code>q</code>, iar pe următoarele <code>q</code> linii câte un număr natural <code>n</code>.",
+  "iesire": "Fișierul de ieșire <code>pedeapsa.out</code> va conține <code>q</code> linii; linia <code>i</code> conține <code>p(n) mod 666013</code> pentru a <code>i</code>-a valoare.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 1.000</code>",
+    "<code>1 ≤ n ≤ 10<sup>18</sup></code>",
+    "666013 este prim. Coincidența cu 666 este pur diabolică."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1\n4\n7\n10",
+      "out": "1\n4\n24\n149",
+      "expl": "Șirul începe cu 1, 1, 2, 4, 7, 13, 24, 44, 81, 149. Pedeapsa crește aproape la fel de repede ca birocrația."
+    }
+  ]
+}

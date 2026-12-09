@@ -1,0 +1,31 @@
+{
+  "id": 86,
+  "titlu": "FereastraFlăcărilor",
+  "dificultate": "dificilă",
+  "capitol": "stive-cozi",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "deque",
+    "fereastră glisantă",
+    "maxim"
+  ],
+  "poveste": "Lucifer privește iadul printr-o fereastră care cuprinde <code>k</code> cazane consecutive și se mută cu câte un cazan la dreapta. La fiecare poziție vrea să știe cea mai mare temperatură pe care o vede. Restul nu-l interesează.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi și un număr <code>k</code>. Pentru fiecare secvență de <code>k</code> elemente consecutive, în ordinea pozițiilor de început, afișați valoarea maximă din secvență.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>k</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran <code>n - k + 1</code> numere, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 500.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "<code>n · k</code> poate ajunge la <code>62.500.000.000</code>. Lucifer nu așteaptă atât."
+  ],
+  "exemple": [
+    {
+      "in": "7 3\n2 6 -1 -6 4 0 1",
+      "out": "6 6 4 4 4",
+      "expl": "Ferestrele sunt [2, 6, -1], [6, -1, -6], [-1, -6, 4], [-6, 4, 0], [4, 0, 1]. Maximele: 6, 6, 4, 4, 4."
+    }
+  ]
+}

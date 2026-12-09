@@ -1,0 +1,30 @@
+{
+  "id": 68,
+  "titlu": "FuncțiaLuiBelzebut",
+  "dificultate": "dificilă",
+  "capitol": "recursivitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "recursivitate",
+    "memoizare"
+  ],
+  "poveste": "Prof. Belzebut a inventat o funcție care se apelează pe ea însăși în ea însăși. Studenții care au încercat să o calculeze de mână sunt încă la apelul 400. Tu trebuie să afli nu doar rezultatul, ci și câte apeluri le-au mai rămas.",
+  "cerinta": "Se definește funcția <code>f</code> pentru numere naturale astfel: <code>f(n) = n - 6</code> dacă <code>n &gt; 666</code>, iar altfel <code>f(n) = f(f(n + 7))</code>. Pentru fiecare dintre cele <code>q</code> valori <code>n</code> date, afișați <code>f(n)</code> și numărul total de apeluri ale funcției <code>f</code> efectuate la calculul direct, după definiție, al lui <code>f(n)</code> (inclusiv apelul inițial).",
+  "intrare": "Programul citește de la tastatură numărul <code>q</code>, apoi <code>q</code> numere naturale <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii; pe fiecare linie, două numere: <code>f(n)</code> și numărul de apeluri.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>0 ≤ n ≤ 10<sup>9</sup></code>",
+    "definiția nu este o recomandare de implementare. Este o capcană."
+  ],
+  "exemple": [
+    {
+      "in": "3\n666\n700\n660",
+      "out": "661 3\n694 1\n661 15",
+      "expl": "f(666) = f(f(673)) = f(667) = 661, adică 3 apeluri. f(700) = 694 dintr-o lovitură. Pentru 660 sunt 15 apeluri; număra-le, ai timp, ești în iad."
+    }
+  ]
+}

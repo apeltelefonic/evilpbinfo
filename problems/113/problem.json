@@ -1,0 +1,31 @@
+{
+  "id": 113,
+  "titlu": "MonedeleLuiCharon",
+  "dificultate": "medie",
+  "capitol": "pd-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "pd",
+    "numărare",
+    "modulo"
+  ],
+  "poveste": "Charon cere taxă pentru trecerea Styxului și acceptă doar anumite tipuri de monede, din care sufletele au oricâte. Plictisit pe barcă, s-a întrebat în câte feluri i se poate plăti exact.",
+  "cerinta": "Se dau <code>n</code> valori distincte de monede și o sumă <code>S</code>. Din fiecare tip de monedă se pot folosi oricâte. Numărați în câte moduri se poate obține exact suma <code>S</code>; două moduri diferă dacă diferă numărul de monede de cel puțin un tip (ordinea nu contează). Afișați rezultatul modulo <code>1.000.000.007</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>S</code>, apoi cele <code>n</code> valori ale monedelor.",
+  "iesire": "Programul va afișa pe ecran numărul de moduri, modulo <code>1.000.000.007</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100</code>, <code>1 ≤ S ≤ 100.000</code>",
+    "valorile monedelor sunt distincte, între <code>1</code> și <code>100.000</code>",
+    "Dacă suma nu se poate obține, răspunsul e <code>0</code> și sufletul înoată."
+  ],
+  "exemple": [
+    {
+      "in": "3 6\n1 2 3",
+      "out": "7",
+      "expl": "Modurile: 3+3, 3+2+1, 3+1+1+1, 2+2+2, 2+2+1+1, 2+1+1+1+1, 1+1+1+1+1+1. Ordinea nu contează, Charon nu e pretențios."
+    }
+  ]
+}

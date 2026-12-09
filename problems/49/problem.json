@@ -1,0 +1,30 @@
+{
+  "id": 49,
+  "titlu": "MonotoniaEternă",
+  "dificultate": "ușoară",
+  "capitol": "secvente",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "secvențe",
+    "elemente egale consecutive"
+  ],
+  "poveste": "În iad, cea mai mare pedeapsă e monotonia: aceeași zi, din nou și din nou. Inspectorul vrea să găsească cea mai lungă perioadă în care s-a întâmplat exact același lucru.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Determinați lungimea maximă a unei secvențe de elemente consecutive egale și valoarea acestor elemente. Dacă există mai multe secvențe de lungime maximă, se alege prima dintre ele (cea mai din stânga).",
+  "intrare": "Programul citește de la tastatură numărul <code>n</code>, apoi <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran lungimea maximă și valoarea, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "dacă ți se pare problema monotonă, ai înțeles tema."
+  ],
+  "exemple": [
+    {
+      "in": "9\n4 4 6 6 6 1 6 6 6",
+      "out": "3 6",
+      "expl": "Există două secvențe de trei de 6. Se alege prima. Valoarea e aceeași oricum, dar regula e regulă."
+    }
+  ]
+}
