@@ -1124,6 +1124,7 @@ async function pageAbout() {
 }
 
 /* ---------------- start ---------------- */
+document.getElementById('fhost').textContent = location.hostname;
 renderNavUser();
 initTheme();
 cookieBar();
