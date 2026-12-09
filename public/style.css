@@ -248,7 +248,7 @@ textarea.code { flex: 1; min-height: 340px; resize: vertical; border: 0; outline
 /* ---------- evaluare ---------- */
 .v-OK { color: var(--bs-success); }
 .v-WA, .v-RE, .v-MISSING { color: var(--bs-danger); }
-.v-TLE { color: #d48806; }
+.v-TLE, .v-MLE { color: #d48806; }
 .verdict-card { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 .ring { width: 128px; height: 128px; flex: none; }
 .ring .bg { fill: none; stroke: var(--bs-secondary-bg); stroke-width: 10; }
@@ -261,7 +261,7 @@ textarea.code { flex: 1; min-height: 340px; resize: vertical; border: 0; outline
 .tt i { font-size: 1.15rem; display: block; }
 .tt-OK { color: #46c47a; border-color: rgba(70, 196, 122, .5); background: rgba(70, 196, 122, .1); }
 .tt-WA, .tt-RE, .tt-MISSING { color: #ff5a6a; border-color: rgba(255, 90, 106, .5); background: rgba(255, 90, 106, .1); }
-.tt-TLE { color: #e5a33a; border-color: rgba(229, 163, 58, .5); background: rgba(229, 163, 58, .1); }
+.tt-TLE, .tt-MLE { color: #e5a33a; border-color: rgba(229, 163, 58, .5); background: rgba(229, 163, 58, .1); }
 
 .pentagram { width: 80px; height: 80px; animation: spin 2.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
