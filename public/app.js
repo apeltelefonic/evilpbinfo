@@ -409,7 +409,7 @@ async function pageHome() {
     <section class="hero">
       <div class="embers" aria-hidden="true">${embers(26)}</div>
       <div class="container"><div class="row align-items-center g-4">
-        <div class="col-lg-6">
+        <div class="col-lg-8">
           <div class="ev-kicker"><i class="bi bi-fire"></i> Arhivă de probleme · ediția infernală</div>
           <h1 class="hero-title">Probleme de informatică.<br><span>Și de conștiință.</span></h1>
           <p class="hero-sub">${st.probleme} probleme originale, un evaluator C++ adevărat și mesaje de eroare scrise de cineva care nu te place.</p>
@@ -424,10 +424,7 @@ async function pageHome() {
             <div class="hero-stat"><b>${surv}</b><span>rată de supraviețuire</span></div>
           </div>
         </div>
-        <div class="col-8 col-sm-6 col-lg-3 mx-auto text-center">
-          <img class="hero-mascot" src="/mascota.svg" alt="Drăcușorul programator, mascota evilpbinfo" title="Salut. Ți-am stricat deja testul 7.">
-        </div>
-        <div class="col-lg-3 text-center d-none d-lg-block">
+        <div class="col-lg-4 text-center d-none d-lg-block">
           ${EYE_SVG}
           <div class="doom">Judecata de apoi în<b id="doom">--:--:--</b></div>
         </div>
