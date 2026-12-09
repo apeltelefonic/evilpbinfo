@@ -61,6 +61,60 @@ install -m 644 "$APP_DIR/deploy/evilpbinfo.service" /etc/systemd/system/evilpbin
 systemctl daemon-reload
 systemctl enable evilpbinfo.service
 systemctl restart evilpbinfo.service
+
+echo "==> Caddy (HTTPS)"
+# Adresa site-ului: SITE_ADDR=www.domeniu.ro sau SITE_ADDR=1.2.3.4. Se ține minte în /etc/evilpbinfo-site.
+[ -n "${SITE_ADDR:-}" ] && echo "$SITE_ADDR" > /etc/evilpbinfo-site
+SITE_ADDR=$(cat /etc/evilpbinfo-site 2>/dev/null || true)
+if [ -z "$SITE_ADDR" ]; then
+  echo "    SITE_ADDR nu e setat: rulează o dată cu SITE_ADDR=<ip sau www.domeniu> ca să activezi HTTPS."
+else
+  if ! command -v caddy >/dev/null; then
+    apt-get install -yq --no-install-recommends debian-keyring debian-archive-keyring apt-transport-https curl gnupg
+    curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+    curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list
+    apt-get update -q
+    apt-get install -yq caddy
+  fi
+  if [[ "$SITE_ADDR" =~ ^[0-9.]+$ ]]; then
+    # certificat Let's Encrypt pentru adresă IP: doar cu profilul "shortlived" (~6 zile, reînnoit automat)
+    # browserele nu trimit SNI pentru adrese IP: default_sni îi spune lui Caddy ce certificat să folosească
+    cat > /etc/caddy/Caddyfile <<EOF
+{
+	default_sni $SITE_ADDR
+}
+
+$SITE_ADDR {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}
+EOF
+  else
+    BARE=${SITE_ADDR#www.}
+    cat > /etc/caddy/Caddyfile <<EOF
+$SITE_ADDR {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}
+EOF
+    if [ "$BARE" != "$SITE_ADDR" ]; then
+      cat >> /etc/caddy/Caddyfile <<EOF
+
+$BARE {
+	redir https://$SITE_ADDR{uri} permanent
+}
+EOF
+    fi
+  fi
+  caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
+  systemctl enable caddy.service
+  systemctl restart caddy.service
+fi
 sleep 2
-systemctl --no-pager --lines=5 status evilpbinfo.service || true
-echo "==> Gata. Site-ul rulează pe portul 80."
+systemctl --no-pager --lines=3 status evilpbinfo.service caddy.service 2>/dev/null | grep -E "●|Active:" || true
+echo "==> Gata. https://${SITE_ADDR:-<adresa>}/"

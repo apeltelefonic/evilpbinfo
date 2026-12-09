@@ -11,11 +11,16 @@ Evaluările trec printr-o coadă, așa că site-ul rămâne rapid chiar dacă mu
 Instalare sau actualizare pe un server Ubuntu 24.04 (o singură comandă, se poate rula oricând din nou):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/apeltelefonic/evilpbinfo/main/deploy/setup.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/apeltelefonic/evilpbinfo/main/deploy/setup.sh | sudo SITE_ADDR=<ip sau www.domeniu> bash
 ```
 
-Scriptul instalează g++, Node.js și isolate, aduce codul în `/opt/evilpbinfo`, generează testele și pornește serviciul
-`evilpbinfo` pe portul 80. Evaluările se păstrează în `/var/lib/evilpbinfo`.
+Scriptul instalează g++, Node.js, isolate și Caddy, aduce codul în `/opt/evilpbinfo`, generează testele și pornește
+serviciul `evilpbinfo` (doar local, pe `127.0.0.1:3000`). Caddy stă în față pe porturile 80/443: ia singur certificatul
+HTTPS de la Let's Encrypt și redirecționează `http` spre `https`. Evaluările se păstrează în `/var/lib/evilpbinfo`.
+
+- `SITE_ADDR` se dă o singură dată; scriptul îl ține minte în `/etc/evilpbinfo-site`. La actualizări ajunge `sudo bash /opt/evilpbinfo/deploy/setup.sh`.
+- Pentru o adresă IP se folosește profilul Let's Encrypt `shortlived` (certificat de ~6 zile, reînnoit automat).
+- Pentru `www.domeniu`, varianta fără `www` redirecționează spre ea. Înainte, înregistrările DNS de tip A pentru `@` și `www` trebuie să arate spre server.
 
 - loguri: `journalctl -u evilpbinfo -f`
 - setări suplimentare (de ex. `TIME_FACTOR=2` pe un server lent): în `/etc/evilpbinfo.env`, apoi `sudo systemctl restart evilpbinfo`
