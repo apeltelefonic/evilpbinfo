@@ -93,7 +93,7 @@ textarea.code { flex: 1; min-height: 340px; resize: vertical; border: 0; outline
 /* ---------- evaluare ---------- */
 .v-OK { color: var(--bs-success); }
 .v-WA, .v-RE, .v-MISSING { color: var(--bs-danger); }
-.v-TLE { color: #d48806; }
+.v-TLE, .v-MLE { color: #d48806; }
 
 .pentagram { width: 80px; height: 80px; animation: spin 2.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

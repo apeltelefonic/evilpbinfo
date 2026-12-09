@@ -15,11 +15,17 @@ async function api(path, opts) {
 }
 
 /* ---------------- cache ---------------- */
-const cache = { probs: null, cap: null, me: null };
+const cache = { probs: null, cap: null, me: null, info: null };
 async function base() {
   if (!cache.probs || !cache.cap) [cache.probs, cache.cap] = await Promise.all([api('/probleme'), api('/capitole')]);
   return cache;
 }
+// /api/info există doar pe serverul Node (cu sandbox); serverul local PowerShell nu verifică memoria
+async function info() {
+  if (!cache.info) cache.info = await api('/info').catch(() => ({ judge: 'local', memorieVerificata: false }));
+  return cache.info;
+}
+const pending = s => s && s.stare && s.stare !== 'gata';
 async function me() {
   if (!user) return null;
   if (!cache.me) cache.me = await api('/utilizatori/' + encodeURIComponent(user));
@@ -168,13 +174,14 @@ const DIFF = {
 const DIFF_TIP = { 'ușoară': 'minciună', 'medie': 'adică grea', 'dificilă': 'abandonează', 'concurs': 'nici nu te uita' };
 const diffBadge = d => { const [c, l] = DIFF[d] || ['text-bg-secondary', d]; return `<span class="badge ${c}" title="${esc(DIFF_TIP[d] || '')}">${esc(l)}</span>`; };
 
-const VERDICT = { OK: 'OK.', WA: 'Răspuns greșit.', TLE: 'Timp de execuție depășit.', RE: 'Eroare la execuție.', MISSING: 'Fișier de ieșire lipsă.' };
+const VERDICT = { OK: 'OK.', WA: 'Răspuns greșit.', TLE: 'Timp de execuție depășit.', RE: 'Eroare la execuție.', MISSING: 'Fișier de ieșire lipsă.', MLE: 'Memorie depășită.' };
 const TESTCOMMENT = {
   OK: ['Ok. Nu te obișnui.', 'Corect. Probabil din greșeală.', 'Trecut. Testul era ușor, oricum.', 'Bine. Următorul e mai rău.'],
   WA: ['Nu.', 'Aproape. Adică deloc.', 'Ai afișat ceva. Nu ce trebuia.', 'Răspunsul tău e o opinie, nu un rezultat.', 'Off-by-one? Off-by-everything.'],
   TLE: ['Încă rulează în sufletul nostru.', 'Am așteptat. Am îmbătrânit.', 'O(n²)? Curajos.', 'Procesorul a cerut pensionare anticipată.'],
   RE: ['Programul s-a sinucis.', 'Segmentation fault. Ai atins ce nu trebuia.', 'A crăpat. Ca și moralul tău.', 'Vectorul de 10 elemente plânge.'],
   MISSING: ['Unde e fișierul? Scria în enunț.', 'cin/cout la o problemă cu fișiere. Clasic.', 'Fișierul de ieșire a fugit. Îl înțelegem.'],
+  MLE: ['Ai cerut prea multă memorie. Ca de obicei, prea mult.', 'Vectorul de 10⁹ elemente nu a încăput. Surpriză.', 'Memoria e limitată. Ca și răbdarea noastră.'],
 };
 const ROAST = {
   ce: ['Nici măcar nu compilează. Compilatorul și-a luat concediu medical.', 'Eroare de compilare. Ai uitat ceva. Poate un „;”, poate talentul.',
@@ -205,6 +212,7 @@ function roastFor(sub) {
   return pick(ROAST[key], sub.id * 7).replace('{s}', sub.scor);
 }
 const scoreBadge = (sub) => {
+  if (pending(sub)) return `<span class="badge text-bg-info score-badge"><span class="spinner-border spinner-border-sm" style="width:.7rem;height:.7rem"></span> ${sub.stare === 'in_evaluare' ? 'se evaluează' : 'în coadă'}</span>`;
   if (!sub.compilat) return '<span class="badge text-bg-secondary score-badge">CE</span>';
   const c = sub.scor === 100 ? 'text-bg-success' : sub.scor === 0 ? 'text-bg-danger' : 'text-bg-warning';
   return `<span class="badge ${c} score-badge">${sub.scor}</span>`;
@@ -475,9 +483,8 @@ const LOCKED = {
 
 async function pageProblem(id, tab, params) {
   tab = tab || 'enunt';
-  const [data, profile] = await Promise.all([api('/probleme/' + id), me()]);
+  const [data, profile, judgeInfo] = await Promise.all([api('/probleme/' + id), me(), info()]);
   const p = data.problema;
-  const fis = p.fisier;
   const my = profile?.scoruri?.[p.id];
   setTitle('Problema ' + p.titlu);
   const tabs = [['enunt', 'Enunț'], ['evaluari', 'Evaluări'], ['statistici', 'Statistici'], ['solutii', 'Soluții']];
@@ -486,7 +493,7 @@ async function pageProblem(id, tab, params) {
     <div class="table-responsive"><table class="table table-bordered table-sm pb-info mb-3 align-middle">
       <thead><tr><th>Postată de</th><th>Intrare/ieșire</th><th>Limită timp</th><th>Limită memorie</th><th>Sursa problemei</th><th>Autor</th><th>Dificultate</th><th>Scorul tău</th></tr></thead>
       <tbody><tr><td>${avatar(p.autor)} <a href="javascript:void 0" class="text-decoration-none">${esc(p.autor)}</a></td><td>${ioText(p)}</td>
-        <td>${p.timp} secunde</td><td>${esc(p.memorie)} <span class="text-body-secondary small">(nu verificăm)</span></td><td>evil pbinfo</td><td>-</td>
+        <td>${p.timp} secunde</td><td>${esc(p.memorie)}${judgeInfo.memorieVerificata ? '' : ' <span class="text-body-secondary small">(nu verificăm)</span>'}</td><td>evil pbinfo</td><td>-</td>
         <td>${diffBadge(p.dificultate)}</td><td>${my === undefined ? '<span class="text-body-secondary">N/A</span>' : bestBadge(my)}</td></tr></tbody>
     </table></div>
     <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
@@ -614,15 +621,22 @@ function renderStatement(body, p, data) {
     const src = ta.value;
     if (!src.trim()) { toast('Sursa e goală. Ca și speranța.'); return; }
     if (src === TEMPLATE) toast('Ai trimis șablonul. Curajos. Prost, dar curajos.');
-    const stop = judgingOverlay();
+    const ov = judgingOverlay();
     try {
-      const res = await api('/evaluari', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user, problema: p.id, sursa: src }) });
+      let res = await api('/evaluari', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user, problema: p.id, sursa: src }) });
+      // serverul Node răspunde imediat și evaluează în coadă; serverul local răspunde abia la final
+      const until = Date.now() + 10 * 60 * 1000;
+      while (pending(res) && Date.now() < until) {
+        ov.update(res);
+        await new Promise(r => setTimeout(r, 800));
+        res = await api('/evaluari/' + res.id);
+      }
       invalidate();
-      stop();
+      ov.close();
       location.hash = '#/detalii-evaluare/' + res.id;
     } catch (e) {
-      stop();
-      toast('Eroare: ' + e.message, 6000);
+      ov.close();
+      toast(e.message, 6000);
     }
   };
 }
@@ -669,12 +683,23 @@ function judgingOverlay() {
       <svg class="pentagram mb-3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#dc2f45" stroke-width="3"/>
         <polygon points="50,6 76,86 8,36 92,36 24,86" fill="none" stroke="#dc2f45" stroke-width="3" stroke-linejoin="round"/></svg>
       <h5>Evaluare în curs</h5>
-      <div class="fw-bold text-danger">Ești al <span id="qn">666</span>-lea la coadă</div>
+      <div class="fw-bold text-danger" id="qs">Ești al <span id="qn">666</span>-lea la coadă</div>
       <p class="fst-italic text-body-secondary mt-2 mb-0" id="jm">${msgs[0]}</p></div>`, { static: true });
   let i = 0, q = 666;
   const t1 = setInterval(() => { i = (i + 1) % msgs.length; const e = m.el.querySelector('#jm'); if (e) e.textContent = msgs[i]; }, 1400);
-  const t2 = setInterval(() => { q = Math.max(1, q - Math.floor(Math.random() * 140)); const e = m.el.querySelector('#qn'); if (e) e.textContent = q; }, 300);
-  return () => { clearInterval(t1); clearInterval(t2); m.close(); };
+  // număr fals până primim poziția reală de la server (sau pentru totdeauna, pe serverul local)
+  let t2 = setInterval(() => { q = Math.max(1, q - Math.floor(Math.random() * 140)); const e = m.el.querySelector('#qn'); if (e) e.textContent = q; }, 300);
+  return {
+    update(s) {
+      if (t2) { clearInterval(t2); t2 = null; }
+      const e = m.el.querySelector('#qs');
+      if (!e) return;
+      if (s.stare === 'in_evaluare') e.textContent = 'Se evaluează. Ține-ți respirația. Sau nu, n-o să ajute.';
+      else if (s.pozitie > 1) e.textContent = `Ești al ${s.pozitie}-lea la coadă. Pe bune, de data asta.`;
+      else e.textContent = 'Ești primul la coadă. Nu te bucura.';
+    },
+    close() { clearInterval(t1); if (t2) clearInterval(t2); m.close(); },
+  };
 }
 
 async function pageDaily() {
@@ -723,7 +748,18 @@ async function pageSub(id) {
   const pdata = await api('/probleme/' + s.problema).catch(() => null);
   const p = pdata?.problema;
   setTitle('Detalii evaluare #' + s.id);
+  if (pending(s)) {
+    app.innerHTML = `<div class="container my-4"><h1 class="text-primary mb-3">Detalii evaluare #${s.id}</h1>
+      <div class="alert alert-info d-flex align-items-center gap-3"><div class="spinner-border"></div>
+        <div>${s.stare === 'in_evaluare' ? 'Se evaluează chiar acum. Diavolul citește fiecare linie.' : `În coadă, pe locul ${s.pozitie || '?'}. Pagina se actualizează singură.`}</div></div></div>`;
+    const hash = location.hash;
+    setTimeout(() => { if (location.hash === hash) route(); }, 1500);
+    return;
+  }
   const teste = s.teste || [];
+  const anyMem = teste.some(t => t.kb > 0);
+  const fmtMem = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+  const exitText = t => t.exit < 0 ? `semnal ${-t.exit}` : `cod ${t.exit}`;
   const alertCls = !s.compilat ? 'alert-secondary' : s.scor === 100 ? 'alert-success' : s.scor === 0 ? 'alert-danger' : 'alert-warning';
   app.innerHTML = `<div class="container my-4">
     <h1 class="text-primary mb-3">Detalii evaluare #${s.id}</h1>
@@ -742,13 +778,13 @@ async function pageSub(id) {
 
     ${s.compilat ? `<div class="card mb-4"><div class="card-header fw-semibold">Rezultate evaluare</div>
       <div class="table-responsive"><table class="table table-sm align-middle mb-0">
-        <thead><tr><th>Test</th><th>Timp</th><th>Mesaj evaluare</th><th>Comentariu</th><th class="text-end">Scor posibil</th><th class="text-end">Scor obținut</th></tr></thead>
+        <thead><tr><th>Test</th><th>Timp</th>${anyMem ? '<th>Memorie</th>' : ''}<th>Mesaj evaluare</th><th>Comentariu</th><th class="text-end">Scor posibil</th><th class="text-end">Scor obținut</th></tr></thead>
         <tbody>${teste.map(t => `<tr class="${t.verdict === 'OK' ? 'table-success' : 'table-danger'}">
-          <td>${t.nr}</td><td>${t.verdict === 'TLE' ? '&gt; ' : ''}${(t.ms / 1000).toFixed(3)} s</td>
-          <td class="v-${t.verdict} fw-semibold">${VERDICT[t.verdict] || t.verdict}${t.verdict === 'RE' ? ` <span class="small fw-normal">(cod ${t.exit})</span>` : ''}</td>
+          <td>${t.nr}</td><td>${t.verdict === 'TLE' ? '&gt; ' : ''}${(t.ms / 1000).toFixed(3)} s</td>${anyMem ? `<td>${t.kb ? fmtMem(t.kb) : '-'}</td>` : ''}
+          <td class="v-${t.verdict} fw-semibold">${VERDICT[t.verdict] || t.verdict}${t.verdict === 'RE' ? ` <span class="small fw-normal">(${exitText(t)})</span>` : ''}</td>
           <td class="small">${t.nr === 1 && t.verdict !== 'OK' ? 'Ăsta era exemplul din enunț. Chiar ăla.' : esc(pick(TESTCOMMENT[t.verdict] || ['...'], s.id * 31 + t.nr))}</td>
           <td class="text-end">${Math.round(100 / teste.length)}</td><td class="text-end fw-semibold">${t.verdict === 'OK' ? Math.round(100 / teste.length) : 0}</td></tr>`).join('')}
-          <tr><td colspan="5" class="text-end fw-semibold">Punctaj total</td><td class="text-end fw-bold">${s.scor}</td></tr></tbody>
+          <tr><td colspan="${anyMem ? 6 : 5}" class="text-end fw-semibold">Punctaj total</td><td class="text-end fw-bold">${s.scor}</td></tr></tbody>
       </table></div></div>` : ''}
 
     <div class="card"><div class="card-header d-flex align-items-center"><span class="fw-semibold me-auto">Sursa</span>
@@ -824,6 +860,7 @@ async function pageProfile(name) {
 
 async function pageAbout() {
   setTitle('Despre');
+  const judgeInfo = await info();
   app.innerHTML = `<div class="container my-4" style="max-width:820px">
     <h1 class="text-primary">Despre evil pbinfo</h1>
     <p>evil pbinfo este o arhivă de probleme de informatică pentru elevii care simt că viața lor e prea liniștită.</p>
@@ -833,7 +870,7 @@ async function pageAbout() {
       <li>Citește enunțul. Apoi citește-l din nou. Apoi trimite oricum fără să-l fi citit.</li>
       <li>Problemele marcate cu <span class="badge text-bg-secondary"><i class="bi bi-file-earmark-text"></i> Fișiere</span> citesc din <code>nume.in</code> și scriu în <code>nume.out</code>. Da, toate. Da, și a ta.</li>
       <li>Ieșirea se compară ignorând spațiile și liniile goale. Suntem răi, nu sadici.</li>
-      <li>Limita de memorie nu e verificată. Oricum, memoria ta e problema reală.</li>
+      <li>${judgeInfo.memorieVerificata ? 'Limita de memorie e verificată, la kilobyte. Fiecare soluție rulează într-o cușcă (sandbox): fără internet, fără fișierele noastre, fără scăpare.' : 'Limita de memorie nu e verificată pe serverul local. Oricum, memoria ta e problema reală.'}</li>
     </ul>
     <h2 class="pb-h">Disclaimer</h2>
     <p class="text-body-secondary">Acesta este un proiect parodic, făcut din drag pentru generațiile care au crescut cu arhive de probleme. Nu este afiliat în niciun fel cu pbinfo.ro. Problemele și enunțurile de aici sunt originale.</p>

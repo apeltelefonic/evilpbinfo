@@ -1,0 +1,29 @@
+[Unit]
+Description=evil pbinfo (site + evaluator)
+After=network-online.target isolate.service
+Wants=network-online.target
+Requires=isolate.service
+
+[Service]
+User=evilpb
+Group=evilpb
+WorkingDirectory=/opt/evilpbinfo
+ExecStart=/usr/bin/node /opt/evilpbinfo/server.js
+Environment=HOST=0.0.0.0
+Environment=PORT=80
+Environment=JUDGE=isolate
+Environment=WORKERS=1
+Environment=DATA_DIR=/var/lib/evilpbinfo
+EnvironmentFile=-/etc/evilpbinfo.env
+# portul 80 fără root. Fără CapabilityBoundingSet/NoNewPrivileges: isolate e setuid root și are nevoie de ele.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+RestartSec=3
+# protecții pentru procesul Node (isolate are propriul sandbox pentru codul trimis)
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/evilpbinfo /var/local/lib/isolate
+
+[Install]
+WantedBy=multi-user.target

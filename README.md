@@ -2,7 +2,26 @@
 
 Arhivă de probleme parodică, cu evaluator C++ real. Unde soluțiile tale vin să moară.
 
-## Pornire
+## Online (server Linux)
+
+Serverul de producție este `server.js` (Node.js, fără dependențe npm). Fiecare compilare și fiecare test rulează în sandbox-ul
+[isolate](https://github.com/ioi/isolate): limite de timp și memorie, fără rețea, fără acces la fișierele serverului.
+Evaluările trec printr-o coadă, așa că site-ul rămâne rapid chiar dacă mulți trimit deodată.
+
+Instalare sau actualizare pe un server Ubuntu 24.04 (o singură comandă, se poate rula oricând din nou):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/apeltelefonic/evilpbinfo/main/deploy/setup.sh | sudo bash
+```
+
+Scriptul instalează g++, Node.js și isolate, aduce codul în `/opt/evilpbinfo`, generează testele și pornește serviciul
+`evilpbinfo` pe portul 80. Evaluările se păstrează în `/var/lib/evilpbinfo`.
+
+- loguri: `journalctl -u evilpbinfo -f`
+- setări suplimentare (de ex. `TIME_FACTOR=2` pe un server lent): în `/etc/evilpbinfo.env`, apoi `sudo systemctl restart evilpbinfo`
+- verificare că toate soluțiile oficiale iau 100: `node scripts/check-judge.js --url http://127.0.0.1`
+
+## Local (Windows)
 
 Prima dată, generează testele (nu sunt în repo, au ~60 MB):
 
@@ -10,29 +29,25 @@ Prima dată, generează testele (nu sunt în repo, au ~60 MB):
 bash build-tests.sh
 ```
 
-Apoi dublu-click pe `start.cmd`, sau:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File server.ps1
-```
-
-Apoi deschide http://localhost:6660/
-
-Necesită doar `g++` (MSYS2/MinGW) — fără Node, fără Python.
+Apoi dublu-click pe `start.cmd` și deschide http://localhost:6660/. Varianta locală (`server.ps1`) are nevoie doar de `g++`
+(MSYS2/MinGW), dar rulează codul trimis **fără sandbox** și nu verifică memoria, deci e doar pentru tine, nu pentru internet.
+Dacă ai Node.js, poți porni și `node server.js` (tot fără sandbox pe Windows, doar pe `localhost`).
 
 ## Structură
 
 | Fișier / folder | Ce face |
 |---|---|
-| `server.ps1` | server HTTP local + evaluator (compilează cu `g++ -O2 -std=c++17`, rulează pe teste, limită de timp) |
+| `server.js` | serverul de producție: API, coadă de evaluare, evaluator cu isolate |
+| `server.ps1`, `start.cmd` | server local pentru Windows, fără sandbox |
+| `deploy/` | `setup.sh` (instalare pe server) și serviciul systemd |
 | `public/` | site-ul (Bootstrap 5 din CDN + JS simplu, fără build) |
 | `problems/capitole.json` | clasele, categoriile și subcategoriile (capitolele) |
 | `problems/<id>/problem.json` | enunțul problemei |
 | `problems/<id>/sol.cpp`, `gen.cpp` | soluția oficială și generatorul de teste |
-| `problems/<id>/tests/` | testele (`1.in`/`1.ok` … `10.in`/`10.ok`) |
+| `problems/<id>/tests/` | testele (`1.in`/`1.ok` … `10.in`/`10.ok`), generate |
 | `build-tests.sh` | regenerează testele (`bash build-tests.sh` sau `bash build-tests.sh 3 7`) și verifică exemplele |
-| `check-examples.ps1` | verifică că exemplele din enunț sunt exact ce afișează soluția oficială |
-| `data/` | evaluările și sursele trimise (se creează singur) |
+| `scripts/check-examples.js`, `check-examples.ps1` | exemplele din enunț trebuie să fie exact ce afișează soluția oficială |
+| `scripts/check-judge.js`, `check-judge.ps1` | fiecare soluție oficială trebuie să ia 100 la evaluator |
 
 ## Adăugarea unei probleme
 
@@ -41,16 +56,11 @@ Necesită doar `g++` (MSYS2/MinGW) — fără Node, fără Python.
    - `sol.cpp` — soluția oficială, citește **mereu** de la tastatură (și la problemele cu fișiere);
    - `gen.cpp` — primește numărul testului (1–10) ca argument și scrie testul pe ecran; testul 1 = exemplul 1.
 2. Rulează `bash build-tests.sh <id>`. Dacă un exemplu din enunț nu se potrivește cu soluția, scriptul se oprește cu eroare.
-3. Repornește serverul.
+3. Repornește serverul (pe server: `sudo bash deploy/setup.sh`).
 
 Câmpul `"fisier"` din `problem.json`: gol = tastatură/ecran, altfel numele fișierelor (`"oglinda"` → `oglinda.in`/`oglinda.out`).
 
 Problemele se adaugă pe loturi, pe capitole. Lotul 1: clasa a IX-a (#10–#26).
-
-## Limitări
-
-- Memoria nu este limitată.
-- Codul trimis rulează direct pe calculatorul tău, fără sandbox. Serverul ascultă doar pe `localhost`; nu-l expune pe internet.
 
 ---
 
