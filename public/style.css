@@ -290,7 +290,12 @@ body.apocalypse main, body.apocalypse .ev-nav { filter: hue-rotate(-20deg) satur
 .rain i { position: absolute; top: -20px; font-style: normal; animation: fall var(--d, 2.4s) linear var(--w, 0s) forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(var(--r, 180deg)); } }
 
+/* mascota: drăcușorul programator */
+.hero-mascot { width: 100%; max-width: 270px; position: relative; z-index: 1;
+  filter: drop-shadow(0 10px 24px rgba(200, 16, 46, .45)); animation: mascot-bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes mascot-bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   .embers, .rain { display: none; }
-  .watcher .lid, .ev-nav::after, .hero::after, .pentagram, body.apocalypse { animation: none; }
+  .watcher .lid, .ev-nav::after, .hero::after, .pentagram, body.apocalypse, .hero-mascot { animation: none; }
 }
