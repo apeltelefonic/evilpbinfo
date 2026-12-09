@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="52%" r="72%">
+      <stop offset="0" stop-color="#3d0d15"/>
+      <stop offset="0.55" stop-color="#180a0c"/>
+      <stop offset="1" stop-color="#0d0909"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd98a"/>
+      <stop offset="0.3" stop-color="#ff6a1a"/>
+      <stop offset="0.75" stop-color="#c8102e"/>
+      <stop offset="1" stop-color="#4a0510"/>
+    </radialGradient>
+    <linearGradient id="horn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#8e0b21"/>
+      <stop offset="1" stop-color="#ff6a1a"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="almond"><path d="M136 282 Q256 172 376 282 Q256 392 136 282 Z"/></clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- coarne -->
+  <path d="M168 196 C132 150 124 104 148 58 C158 110 186 146 224 166 Z" fill="url(#horn)"/>
+  <path d="M344 196 C380 150 388 104 364 58 C354 110 326 146 288 166 Z" fill="url(#horn)"/>
+
+  <!-- acolade -->
+  <g fill="none" stroke="#e6a23c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 196 Q86 196 86 226 L86 252 Q86 278 62 282 Q86 286 86 312 L86 338 Q86 368 114 368"/>
+    <path d="M398 196 Q426 196 426 226 L426 252 Q426 278 450 282 Q426 286 426 312 L426 338 Q426 368 398 368"/>
+  </g>
+
+  <!-- ochiul -->
+  <g filter="url(#glow)">
+    <path d="M136 282 Q256 172 376 282 Q256 392 136 282 Z" fill="#1c0508" stroke="#ff6a1a" stroke-width="8"/>
+    <g clip-path="url(#almond)">
+      <circle cx="256" cy="282" r="72" fill="url(#iris)"/>
+      <ellipse cx="256" cy="282" rx="15" ry="60" fill="#0a0203"/>
+      <circle cx="232" cy="256" r="10" fill="#fff4ef" opacity="0.85"/>
+    </g>
+  </g>
+</svg>
