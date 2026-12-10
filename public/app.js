@@ -136,7 +136,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { savedTitle = document.title; document.title = 'Unde fugi? Problemele nu se rezolvă singure 👀'; }
   else document.title = savedTitle;
 });
-function setTitle(t) { document.title = t + ' · evilpbinfo.iad'; savedTitle = document.title; }
+function setTitle(t) { document.title = t + ' - evilpbinfo.dev'; savedTitle = document.title; }
 
 /* pactul de cookies: „Refuz” fuge de cursor, iar refuzul e oricum ignorat */
 function cookieBar() {
@@ -397,7 +397,7 @@ const EYE_SVG = `<svg class="watcher" viewBox="0 0 200 120" aria-hidden="true">
   </g></svg>`;
 
 async function pageHome() {
-  setTitle('Arhiva de probleme care te urăște');
+  setTitle('Arhiva de probleme de informatica malefice');
   const [{ probs, cap }, subs, profile, st] = await Promise.all([base(), api('/evaluari'), me(), api('/statistici')]);
   const potd = probs[dayIndex(probs.length)];
   const byClass = c => probs.filter(p => p.clasa === c);
