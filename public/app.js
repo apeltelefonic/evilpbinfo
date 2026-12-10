@@ -341,7 +341,7 @@ const routes = [
   [/^\/detalii-evaluare\/(\d+)$/, pageSub],
   [/^\/clasament\/?$/, pageRanking],
   [/^\/sala-rusinii\/?$/, pageShame],
-  [/^\/pluginuri\/?$/, () => John.page()],
+  [/^\/pluginuri\/?$/, async () => { await John.page(); if (typeof Verity !== 'undefined') Verity.store(); }],
   [/^\/profil\/([A-Za-z0-9_.\-]+)$/, pageProfile],
   [/^\/despre\/?$/, pageAbout],
 ];
@@ -722,6 +722,7 @@ function codeEditor(ta, o) {
   applySize(size());
   new ResizeObserver(() => cm.refresh()).observe(wrap);   // editorul se poate trage de colț
   if (typeof John !== 'undefined') John.editor(cm);
+  if (typeof Verity !== 'undefined') Verity.editor(cm, o);
   return { cm, getValue: () => cm.getValue() };
 }
 
@@ -875,6 +876,7 @@ function renderStatement(body, p, data) {
   const sendBtn = body.querySelector('#send');
   ta.value = localStorage.getItem(draftKey) || TEMPLATE;
   const ed = codeEditor(ta, {
+    fisier: fis || '',
     save: v => localStorage.setItem(draftKey, v),
     submit: () => { if (!sendBtn.disabled) sendBtn.click(); else toast('Bifează întâi „Îmi asum consecințele”. Așa e procedura.'); },
     pasted: () => toast(pick(['Lipit de pe internet? Am notat.', 'Ctrl+V detectat. Profesorul tău a primit o notificare. (Glumim. Poate.)', 'Frumos cod. Păcat că nu e al tău.'])),
