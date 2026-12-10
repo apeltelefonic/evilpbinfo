@@ -1,0 +1,28 @@
+{
+  "id": 280,
+  "titlu": "DivizoriPentruToți",
+  "dificultate": "medie",
+  "capitol": "ciur",
+  "fisier": "divizori",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "ciur",
+    "numărul divizorilor"
+  ],
+  "poveste": "Lucifer vrea să știe câți divizori are fiecare număr din lista lui. Lista are o sută de mii de numere. Căutarea divizorilor până la radical e prea înceată pentru gustul lui. Lucifer are gusturi rafinate și lente nu suportă.",
+  "cerinta": "Se dau <code>q</code> numere naturale. Pentru fiecare număr, afișați câți divizori are.",
+  "intrare": "Fișierul de intrare <code>divizori.in</code> conține pe prima linie numărul <code>q</code>, iar pe a doua linie cele <code>q</code> numere.",
+  "iesire": "Fișierul de ieșire <code>divizori.out</code> va conține răspunsurile, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 500.000</code>",
+    "numerele sunt cuprinse între <code>1</code> și <code>1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 12 1000000",
+      "out": "1 6 49"
+    }
+  ]
+}

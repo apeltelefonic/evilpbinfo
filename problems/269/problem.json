@@ -1,0 +1,29 @@
+{
+  "id": 269,
+  "titlu": "NumărulDeGrupuri",
+  "dificultate": "medie",
+  "capitol": "dsu",
+  "fisier": "grupuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "păduri de mulțimi disjuncte",
+    "componente conexe"
+  ],
+  "poveste": "Lucifer construiește poduri între insulele iadului, unul câte unul. După fiecare pod vrea să știe câte grupuri de insule izolate au mai rămas. Când rămâne unul singur, organizează o petrecere. Nimeni nu vine.",
+  "cerinta": "Se dau <code>n</code> noduri, fără muchii, și <code>m</code> muchii care se adaugă pe rând. După adăugarea fiecărei muchii, afișați numărul de componente conexe ale grafului.",
+  "intrare": "Fișierul de intrare <code>grupuri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>grupuri.out</code> va conține <code>m</code> numere separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ m ≤ 200.000</code>",
+    "muchiile se pot repeta, iar <code>x</code> poate fi egal cu <code>y</code>. Lucifer nu verifică ce construiește."
+  ],
+  "exemple": [
+    {
+      "in": "5 3\n1 2\n3 4\n1 2",
+      "out": "4 3 3"
+    }
+  ]
+}

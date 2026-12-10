@@ -1,0 +1,31 @@
+{
+  "id": 282,
+  "titlu": "GoldbachDamnat",
+  "dificultate": "dificilă",
+  "capitol": "ciur",
+  "fisier": "goldbach",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "ciur",
+    "numere prime",
+    "conjectura lui Goldbach"
+  ],
+  "poveste": "Goldbach credea că orice număr par mai mare decât 2 se scrie ca sumă de două numere prime. Nimeni nu a demonstrat asta, așa că Goldbach e încă în iad, așteptând demonstrația. Ca să-i treacă timpul, numără în câte feluri se poate face descompunerea.",
+  "cerinta": "Se dau <code>q</code> numere pare <code>n</code>. Pentru fiecare, afișați numărul de perechi de numere prime <code>(p, r)</code> cu <code>p ≤ r</code> și <code>p + r = n</code>.",
+  "intrare": "Fișierul de intrare <code>goldbach.in</code> conține pe prima linie numărul <code>q</code>, iar pe a doua linie cele <code>q</code> numere.",
+  "iesire": "Fișierul de ieșire <code>goldbach.out</code> va conține răspunsurile, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 1000</code>",
+    "numerele sunt pare, cuprinse între <code>4</code> și <code>1.000.000</code>",
+    "testarea primalității fiecărei valori cu împărțiri repetate ar dura până la demonstrarea conjecturii."
+  ],
+  "exemple": [
+    {
+      "in": "3\n4 10 100",
+      "out": "1 2 6",
+      "expl": "10 = 3 + 7 = 5 + 5. 100 = 3 + 97 = 11 + 89 = 17 + 83 = 29 + 71 = 41 + 59 = 47 + 53."
+    }
+  ]
+}

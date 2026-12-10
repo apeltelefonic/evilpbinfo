@@ -1,0 +1,29 @@
+{
+  "id": 288,
+  "titlu": "OrdineaRitualurilor",
+  "dificultate": "medie",
+  "capitol": "sortare-topologica",
+  "fisier": "ritualuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sortare topologică",
+    "coadă de prioritate"
+  ],
+  "poveste": "Ritualurile iadului au reguli stricte: unele trebuie făcute înaintea altora. Când mai multe ritualuri pot fi făcute, Comisia îl alege pe cel cu numărul cel mai mic, din superstiție. Dacă regulile se contrazic, ritualurile se anulează și toată lumea pleacă acasă. Adică rămâne în iad.",
+  "cerinta": "Se dau <code>n</code> activități, numerotate de la 1 la <code>n</code>, și <code>m</code> reguli de forma <code>a b</code>: activitatea <code>a</code> trebuie făcută înaintea activității <code>b</code>. Afișați cea mai mică ordine lexicografică în care se pot face toate activitățile respectând regulile, sau <code>-1</code> dacă nu există nicio ordine validă.",
+  "intrare": "Fișierul de intrare <code>ritualuri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>ritualuri.out</code> va conține ordinea activităților, separate prin spații, sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 3\n2 1\n2 3\n4 3",
+      "out": "2 1 4 3",
+      "expl": "La început pot fi făcute 2 și 4; se alege 2. Apoi pot fi făcute 1 și 4; se alege 1, și tot așa."
+    }
+  ]
+}

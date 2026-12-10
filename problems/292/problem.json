@@ -1,0 +1,31 @@
+{
+  "id": 292,
+  "titlu": "DurataBlestemului",
+  "dificultate": "medie",
+  "capitol": "sortare-topologica",
+  "fisier": "blestem",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sortare topologică",
+    "drum critic",
+    "planificare"
+  ],
+  "poveste": "Un blestem complicat are <code>n</code> etape. Fiecare etapă durează un anumit timp, iar unele nu pot începe până nu se termină altele. Demonii lucrează în paralel, câți e nevoie. Comisia vrea să știe cât durează tot blestemul și câte etape sunt critice, adică nu au voie să întârzie nicio clipă.",
+  "cerinta": "Se dau <code>n</code> activități cu duratele <code>d<sub>1</sub>, …, d<sub>n</sub></code> și <code>m</code> condiții de forma <code>a b</code>: activitatea <code>b</code> poate începe doar după ce s-a terminat activitatea <code>a</code>. Oricâte activități se pot desfășura simultan, iar condițiile nu formează circuite. Determinați durata minimă <code>T</code> a întregului proiect (începând de la momentul 0) și numărul de activități critice: cele pentru care orice întârziere a începutului lor ar mări durata <code>T</code>.",
+  "intrare": "Fișierul de intrare <code>blestem.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, pe a doua linie cele <code>n</code> durate, apoi <code>m</code> linii cu câte două numere <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>blestem.out</code> va conține durata minimă și numărul de activități critice, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ d<sub>i</sub> ≤ 1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 3\n3 2 4 1\n1 3\n2 3\n3 4",
+      "out": "8 3",
+      "expl": "Activitățile 1, 3, 4 sunt critice. Activitatea 2 poate întârzia o unitate fără să afecteze durata totală."
+    }
+  ]
+}

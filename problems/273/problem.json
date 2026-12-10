@@ -1,0 +1,29 @@
+{
+  "id": 273,
+  "titlu": "SumeCuActualizări",
+  "dificultate": "medie",
+  "capitol": "arbori-intervale",
+  "fisier": "sume",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "arbori indexați binar",
+    "sume pe interval",
+    "actualizări"
+  ],
+  "poveste": "Lucifer ține registrul păcatelor într-un vector. Păcatele se schimbă (rareori în bine), iar Lucifer cere des suma lor pe un interval. Sumele parțiale clasice nu mai merg când vectorul se schimbă. Lucifer știe asta și zâmbește.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi și <code>q</code> operații: <code>1 i x</code> (elementul de pe poziția <code>i</code> devine <code>x</code>) și <code>2 l r</code> (se afișează suma elementelor de pe pozițiile <code>l, l+1, …, r</code>). Pozițiile se numerotează de la 1.",
+  "intrare": "Fișierul de intrare <code>sume.in</code> conține pe prima linie numerele <code>n</code> și <code>q</code>, pe a doua linie cele <code>n</code> elemente, apoi <code>q</code> linii cu câte o operație.",
+  "iesire": "Fișierul de ieșire <code>sume.out</code> va conține pentru fiecare operație de tip 2, pe câte o linie, suma cerută.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "toate valorile sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 4\n1 2 3 4 5\n2 1 5\n1 3 10\n2 2 4\n2 3 3",
+      "out": "15\n16\n10"
+    }
+  ]
+}

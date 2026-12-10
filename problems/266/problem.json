@@ -1,0 +1,30 @@
+{
+  "id": 266,
+  "titlu": "MedianaVie",
+  "dificultate": "dificilă",
+  "capitol": "heap",
+  "fisier": "mediana",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "coadă de prioritate",
+    "două heap-uri",
+    "mediană"
+  ],
+  "poveste": "Comisia primește suflete unul câte unul și, după fiecare, vrea să știe păcatul median. Nu media, mediana. Media e pentru amatori. Mediana e pentru comisii serioase, adică pentru Comisia Infernală.",
+  "cerinta": "Se dau <code>n</code> numere care sosesc pe rând. După fiecare sosire, afișați mediana numerelor sosite până atunci. Dacă au sosit <code>k</code> numere, mediana este al <code>⌈k/2⌉</code>-lea cel mai mic dintre ele (pentru <code>k</code> par se alege, deci, mediana inferioară).",
+  "intrare": "Fișierul de intrare <code>mediana.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> numere.",
+  "iesire": "Fișierul de ieșire <code>mediana.out</code> va conține <code>n</code> numere separate prin spații: medianele după fiecare sosire.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n5 2 8 1 9",
+      "out": "5 2 5 2 5",
+      "expl": "De exemplu, după 5, 2, 8, 1 avem în ordine 1, 2, 5, 8, iar mediana inferioară este 2."
+    }
+  ]
+}

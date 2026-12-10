@@ -1,0 +1,30 @@
+{
+  "id": 277,
+  "titlu": "FlăcăriPeInterval",
+  "dificultate": "concurs",
+  "capitol": "arbori-intervale",
+  "fisier": "flacari",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "arbori de intervale",
+    "propagare leneșă",
+    "maxim pe interval"
+  ],
+  "poveste": "Lucifer încălzește intervale întregi de cazane deodată și apoi întreabă care e cel mai fierbinte cazan dintr-o anumită zonă. Face asta de sute de mii de ori. E dimineața lui de luni.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi și <code>q</code> operații: <code>1 l r x</code> (se adaugă <code>x</code> la toate elementele de pe pozițiile de la <code>l</code> la <code>r</code>) și <code>2 l r</code> (se afișează maximul elementelor de pe pozițiile de la <code>l</code> la <code>r</code>).",
+  "intrare": "Fișierul de intrare <code>flacari.in</code> conține pe prima linie numerele <code>n</code> și <code>q</code>, pe a doua linie cele <code>n</code> elemente, apoi <code>q</code> linii cu câte o operație.",
+  "iesire": "Fișierul de ieșire <code>flacari.out</code> va conține pentru fiecare operație de tip 2, pe câte o linie, maximul cerut.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "valorile inițiale și valorile <code>x</code> sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "actualizarea fiecărui element în parte face ca o singură operație să coste cât un interval întreg. Lucifer are răbdare. Evaluatorul nu."
+  ],
+  "exemple": [
+    {
+      "in": "5 4\n1 2 3 4 5\n2 1 5\n1 1 2 10\n2 1 3\n2 3 5",
+      "out": "5\n12\n5"
+    }
+  ]
+}

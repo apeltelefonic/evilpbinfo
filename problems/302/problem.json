@@ -1,0 +1,30 @@
+{
+  "id": 302,
+  "titlu": "CelMaiApropiatSpital",
+  "dificultate": "medie",
+  "capitol": "dijkstra",
+  "fisier": "spital",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "Dijkstra",
+    "mai multe surse"
+  ],
+  "poveste": "Iadul are câteva infirmerii, unde sufletele sunt reparate ca să poată fi chinuite din nou. Comisia vrea să știe, pentru fiecare cameră, cât de departe e cea mai apropiată infirmerie. Nu pentru că îi pasă, ci pentru statistici.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii cu costuri, precum și <code>k</code> noduri speciale. Pentru fiecare nod, afișați costul minim al unui drum până la cel mai apropiat nod special, sau <code>-1</code> dacă niciun nod special nu poate fi atins.",
+  "intrare": "Fișierul de intrare <code>spital.in</code> conține pe prima linie numerele <code>n m k</code>, pe a doua linie cele <code>k</code> noduri speciale (distincte), apoi <code>m</code> linii cu câte trei numere <code>x y c</code>.",
+  "iesire": "Fișierul de ieșire <code>spital.out</code> va conține <code>n</code> numere separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>",
+    "rularea unui Dijkstra separat din fiecare infirmerie e lentă. Infirmeriile din iad sunt multe și ineficiente."
+  ],
+  "exemple": [
+    {
+      "in": "5 4 2\n1 5\n1 2 3\n2 3 4\n3 4 1\n4 5 2",
+      "out": "0 3 3 2 0"
+    }
+  ]
+}

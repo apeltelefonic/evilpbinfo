@@ -1,0 +1,32 @@
+{
+  "id": 285,
+  "titlu": "EcuațiaLiniară",
+  "dificultate": "dificilă",
+  "capitol": "aritmetica-modulara",
+  "fisier": "ecuatie",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "algoritmul lui Euclid extins",
+    "congruențe",
+    "__int128"
+  ],
+  "poveste": "Profesorul Belzebut a scris pe tablă ecuația <code>a · x ≡ b (mod m)</code> și a cerut cea mai mică soluție naturală. Unii elevi au încercat toate valorile lui <code>x</code>. Au terminat abia când s-a terminat și <code>m</code>, adică niciodată.",
+  "cerinta": "Se dau <code>q</code> triplete <code>a b m</code>. Pentru fiecare, afișați cel mai mic număr natural <code>x</code> cu <code>a · x ≡ b (mod m)</code>, adică pentru care <code>a · x - b</code> se divide cu <code>m</code>, sau <code>-1</code> dacă nu există.",
+  "intrare": "Fișierul de intrare <code>ecuatie.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte trei numere <code>a b m</code>.",
+  "iesire": "Fișierul de ieșire <code>ecuatie.out</code> va conține <code>q</code> linii, pe fiecare răspunsul.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ m ≤ 1.000.000.000.000.000.000</code>",
+    "<code>0 ≤ a, b &lt; m</code>",
+    "produsele intermediare depășesc <code>long long</code>. Profesorul Belzebut nu ține cu <code>long long</code>."
+  ],
+  "exemple": [
+    {
+      "in": "2\n4 2 6\n2 1 4",
+      "out": "2\n-1",
+      "expl": "4 · 2 = 8 ≡ 2 (mod 6). Pentru a doua ecuație, 2x este mereu par, deci nu poate da restul 1 la împărțirea la 4."
+    }
+  ]
+}

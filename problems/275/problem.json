@@ -1,0 +1,31 @@
+{
+  "id": 275,
+  "titlu": "MaiMiciLaStânga",
+  "dificultate": "dificilă",
+  "capitol": "arbori-intervale",
+  "fisier": "stanga",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "arbori indexați binar",
+    "normalizare",
+    "numărare"
+  ],
+  "poveste": "Fiecare suflet din coadă se uită în spate și numără câți dintre cei care au intrat înaintea lui au mai puține păcate. Apoi se simte superior. Profesorul Belzebut vrea toate aceste numere, ca să știe pe cine să umilească mai întâi.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi <code>a<sub>1</sub>, …, a<sub>n</sub></code>. Pentru fiecare poziție <code>i</code>, afișați numărul de poziții <code>j &lt; i</code> cu <code>a<sub>j</sub> &lt; a<sub>i</sub></code>.",
+  "intrare": "Fișierul de intrare <code>stanga.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> numere.",
+  "iesire": "Fișierul de ieșire <code>stanga.out</code> va conține <code>n</code> numere separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "valorile sunt prea mari pentru a fi folosite direct ca indici. Profesorul Belzebut a făcut-o intenționat."
+  ],
+  "exemple": [
+    {
+      "in": "5\n3 1 4 1 5",
+      "out": "0 0 2 0 4",
+      "expl": "Înaintea lui 4 sunt 3 și 1, ambele mai mici."
+    }
+  ]
+}

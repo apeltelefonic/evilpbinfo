@@ -1,0 +1,28 @@
+{
+  "id": 274,
+  "titlu": "MinimPeInterval",
+  "dificultate": "medie",
+  "capitol": "arbori-intervale",
+  "fisier": "minim",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "arbori de intervale",
+    "minim pe interval"
+  ],
+  "poveste": "Comisia caută cel mai cuminte suflet dintr-un șir de celule, adică pe cel cu cele mai puține păcate. Sufletele se schimbă între timp, pentru că în iad și cumințenia e temporară.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi și <code>q</code> operații: <code>1 i x</code> (elementul de pe poziția <code>i</code> devine <code>x</code>) și <code>2 l r</code> (se afișează minimul elementelor de pe pozițiile de la <code>l</code> la <code>r</code>).",
+  "intrare": "Fișierul de intrare <code>minim.in</code> conține pe prima linie numerele <code>n</code> și <code>q</code>, pe a doua linie cele <code>n</code> elemente, apoi <code>q</code> linii cu câte o operație.",
+  "iesire": "Fișierul de ieșire <code>minim.out</code> va conține pentru fiecare operație de tip 2, pe câte o linie, minimul cerut.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "toate valorile sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 3\n5 2 8 1 9\n2 1 3\n1 2 7\n2 1 3",
+      "out": "2\n5"
+    }
+  ]
+}

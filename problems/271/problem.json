@@ -1,0 +1,31 @@
+{
+  "id": 271,
+  "titlu": "PodurileCareCad",
+  "dificultate": "concurs",
+  "capitol": "dsu",
+  "fisier": "poduri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "păduri de mulțimi disjuncte",
+    "procesare offline",
+    "în sens invers"
+  ],
+  "poveste": "Podurile iadului cad unul câte unul, roase de acid. După fiecare prăbușire, Profesorul Belzebut vrea să știe în câte bucăți s-a rupt iadul. Ar fi simplu dacă podurile s-ar construi. Dar ele cad. Sau... poate că nu contează?",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii, numerotate de la 1 la <code>m</code> în ordinea citirii. Se elimină, pe rând, <code>q</code> muchii distincte, date prin numărul lor de ordine. După fiecare eliminare, afișați numărul de componente conexe ale grafului.",
+  "intrare": "Fișierul de intrare <code>poduri.in</code> conține pe prima linie numerele <code>n m q</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code> (muchiile), apoi o linie cu <code>q</code> numere distincte: muchiile eliminate, în ordine.",
+  "iesire": "Fișierul de ieșire <code>poduri.out</code> va conține <code>q</code> numere separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ q ≤ m ≤ 200.000</code>",
+    "eliminarea unei muchii și recalcularea componentelor de la zero e o idee. O idee proastă."
+  ],
+  "exemple": [
+    {
+      "in": "4 3 2\n1 2\n2 3\n3 4\n2 1",
+      "out": "2 3",
+      "expl": "După eliminarea muchiei 2–3 rămân {1, 2} și {3, 4}. După eliminarea muchiei 1–2, nodul 1 rămâne singur."
+    }
+  ]
+}

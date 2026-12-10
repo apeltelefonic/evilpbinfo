@@ -1,0 +1,31 @@
+{
+  "id": 295,
+  "titlu": "PodulCelMaiSlab",
+  "dificultate": "medie",
+  "capitol": "apm",
+  "fisier": "podslab",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "arbore parțial de cost minim",
+    "drum minimax",
+    "Kruskal"
+  ],
+  "poveste": "Lucifer trebuie să ajungă din cercul <code>s</code> în cercul <code>t</code>. Fiecare pod are o „șubrezenie”: cu cât e mai mare, cu atât e mai probabil să se rupă. Lucifer nu vrea un drum scurt. Vrea un drum pe care cel mai șubred pod să fie cât mai puțin șubred. Are frică de înălțimi, dar nu recunoaște.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii cu costuri și două noduri <code>s</code> și <code>t</code>. Pentru un drum, valoarea lui este costul maxim al unei muchii de pe drum. Determinați valoarea minimă a unui drum de la <code>s</code> la <code>t</code>, sau <code>-1</code> dacă nu există niciun drum. Dacă <code>s = t</code>, răspunsul este 0.",
+  "intrare": "Fișierul de intrare <code>podslab.in</code> conține pe prima linie numerele <code>n m s t</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code>.",
+  "iesire": "Fișierul de ieșire <code>podslab.out</code> va conține valoarea minimă sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 5 1 4\n1 2 1\n2 3 2\n3 4 3\n1 4 4\n1 3 5",
+      "out": "3",
+      "expl": "Drumul 1 → 2 → 3 → 4 are cel mai șubred pod de cost 3, mai bun decât podul direct de cost 4."
+    }
+  ]
+}

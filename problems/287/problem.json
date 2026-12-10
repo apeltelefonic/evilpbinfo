@@ -1,0 +1,30 @@
+{
+  "id": 287,
+  "titlu": "ParantezeCatalane",
+  "dificultate": "medie",
+  "capitol": "aritmetica-modulara",
+  "fisier": "catalan",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "numerele lui Catalan",
+    "combinatorică",
+    "invers modular"
+  ],
+  "poveste": "Lucifer scrie paranteze doar în perechi corecte, ca să-i enerveze pe cei care uită să le închidă. Vrea să știe câte șiruri corecte se pot scrie cu <code>n</code> perechi. Pentru un milion de perechi, răspunsul îi umple iadul de cifre, așa că îl vrea modulo 1.000.000.007.",
+  "cerinta": "Un șir de paranteze este corect dacă fiecare paranteză deschisă are o paranteză închisă corespunzătoare, după ea, iar perechile nu se încrucișează (de exemplu, <code>(())()</code> este corect, iar <code>())(</code> nu). Se dau <code>q</code> numere <code>n</code>. Pentru fiecare, afișați numărul de șiruri corecte formate din <code>n</code> perechi de paranteze, modulo 1.000.000.007.",
+  "intrare": "Fișierul de intrare <code>catalan.in</code> conține pe prima linie numărul <code>q</code>, iar pe a doua linie cele <code>q</code> numere.",
+  "iesire": "Fișierul de ieșire <code>catalan.out</code> va conține răspunsurile, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ n ≤ 1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 3 5",
+      "out": "1 5 42",
+      "expl": "Pentru n = 3: ((())), (()()), (())(), ()(()), ()()()."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 291,
+  "titlu": "NumărulDrumurilor",
+  "dificultate": "medie",
+  "capitol": "sortare-topologica",
+  "fisier": "nrdrumuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "sortare topologică",
+    "numărare",
+    "modulo"
+  ],
+  "poveste": "Profesorul Belzebut vrea să știe în câte feluri poate ajunge un suflet de la poarta iadului (nodul 1) la cazanul principal (nodul <code>n</code>), pe coridoare cu sens unic, fără cercuri. Răspunsul crește repede, ca datoriile față de diavol.",
+  "cerinta": "Se dă un graf orientat fără circuite, cu <code>n</code> noduri și <code>m</code> arce. Determinați numărul de drumuri distincte de la nodul 1 la nodul <code>n</code>, modulo 1.000.000.007.",
+  "intrare": "Fișierul de intrare <code>nrdrumuri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>nrdrumuri.out</code> va conține numărul de drumuri, modulo 1.000.000.007.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "pentru <code>n = 1</code>, există un singur drum: cel în care nu faci nimic. Preferatul tuturor."
+  ],
+  "exemple": [
+    {
+      "in": "4 4\n1 2\n1 3\n2 4\n3 4",
+      "out": "2"
+    }
+  ]
+}

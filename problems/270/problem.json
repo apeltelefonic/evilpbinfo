@@ -1,0 +1,29 @@
+{
+  "id": 270,
+  "titlu": "PrimaBuclă",
+  "dificultate": "medie",
+  "capitol": "dsu",
+  "fisier": "bucla",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "păduri de mulțimi disjuncte",
+    "cicluri"
+  ],
+  "poveste": "Arhitectul iadului adaugă coridoare unul după altul. În momentul în care apare primul circuit închis, demonii vor începe să alerge în cerc și să se plângă de amețeală. Arhitectul vrea să știe care coridor e de vină.",
+  "cerinta": "Se dau <code>n</code> noduri și <code>m</code> muchii, adăugate în ordinea dată. Determinați numărul de ordine (de la 1) al primei muchii a cărei adăugare formează un ciclu, sau <code>0</code> dacă nu se formează niciun ciclu. O buclă (<code>x = y</code>) și o muchie repetată formează imediat un ciclu.",
+  "intrare": "Fișierul de intrare <code>bucla.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>bucla.out</code> va conține numărul de ordine al muchiei sau <code>0</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 4\n1 2\n2 3\n3 4\n4 1",
+      "out": "4",
+      "expl": "Muchia 4–1 închide ciclul 1–2–3–4."
+    }
+  ]
+}

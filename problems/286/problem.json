@@ -1,0 +1,30 @@
+{
+  "id": 286,
+  "titlu": "DrumuriPeGrilaUriașă",
+  "dificultate": "medie",
+  "capitol": "aritmetica-modulara",
+  "fisier": "grila",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "combinări",
+    "drumuri pe grilă",
+    "invers modular"
+  ],
+  "poveste": "Iadul are străzi drepte, ca o tablă de șah uriașă. Un suflet pleacă din colțul din stânga-sus și merge numai la dreapta sau în jos, spre colțul din dreapta-jos. Comisia vrea să știe câte drumuri are la dispoziție, pentru o sută de mii de grile diferite.",
+  "cerinta": "Se dau <code>q</code> grile, fiecare cu <code>n</code> linii și <code>m</code> coloane. Pentru fiecare grilă, determinați numărul de drumuri de la căsuța din stânga-sus la căsuța din dreapta-jos, mergând la fiecare pas o căsuță la dreapta sau o căsuță în jos. Afișați rezultatul modulo 1.000.000.007.",
+  "intrare": "Fișierul de intrare <code>grila.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere <code>n m</code>.",
+  "iesire": "Fișierul de ieșire <code>grila.out</code> va conține <code>q</code> linii, pe fiecare răspunsul.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ n, m ≤ 1.000.000</code>",
+    "o matrice de 10<sup>12</sup> căsuțe nu încape în memorie, nici măcar în cea a iadului."
+  ],
+  "exemple": [
+    {
+      "in": "3\n2 2\n3 3\n1 1000000",
+      "out": "2\n6\n1"
+    }
+  ]
+}

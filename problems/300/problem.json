@@ -1,0 +1,29 @@
+{
+  "id": 300,
+  "titlu": "GrilaDeCărbuni",
+  "dificultate": "medie",
+  "capitol": "dijkstra",
+  "fisier": "carbuni",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "Dijkstra",
+    "matrice"
+  ],
+  "poveste": "Pentru a ajunge din colțul de sus-stânga al iadului în colțul de jos-dreapta, trebuie să treci peste o grilă de cărbuni încinși. Fiecare căsuță arde cu o anumită intensitate, de la 1 la 9. Poți merge în orice direcție, dar fiecare căsuță în care calci te arde. Comisia vrea arsura minimă. Din motive de asigurare.",
+  "cerinta": "Se dă o grilă cu <code>n</code> linii și <code>m</code> coloane, fiecare căsuță conținând o cifră de la 1 la 9. Se pleacă din căsuța din stânga-sus și se ajunge în căsuța din dreapta-jos, mergând la fiecare pas într-o căsuță vecină (sus, jos, stânga, dreapta). Costul unui drum este suma cifrelor tuturor căsuțelor prin care trece, inclusiv prima și ultima. Determinați costul minim.",
+  "intrare": "Fișierul de intrare <code>carbuni.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> cifre, fără spații.",
+  "iesire": "Fișierul de ieșire <code>carbuni.out</code> va conține costul minim.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "uneori, cel mai ieftin drum se întoarce înapoi. Iadul nu e o grilă politicoasă."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n131\n191\n111",
+      "out": "5",
+      "expl": "Drumul pe marginea din stânga și apoi pe ultimul rând trece doar prin căsuțe cu 1."
+    }
+  ]
+}

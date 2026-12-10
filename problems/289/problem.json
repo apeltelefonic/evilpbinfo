@@ -1,0 +1,34 @@
+{
+  "id": 289,
+  "titlu": "DependențeCirculare",
+  "dificultate": "ușoară",
+  "capitol": "sortare-topologica",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "sortare topologică",
+    "cicluri",
+    "grafuri orientate"
+  ],
+  "poveste": "Formularul A cere ștampila de pe formularul B. Formularul B cere ștampila de pe formularul C. Formularul C cere ștampila de pe formularul A. Birocrația iadului e perfectă. Comisia vrea să știe dacă există astfel de cercuri, ca să le premieze.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce. Determinați dacă graful conține un circuit (un drum care pleacă dintr-un nod și se întoarce în el).",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>: un arc de la <code>x</code> la <code>y</code>.",
+  "iesire": "Programul va afișa pe ecran <code>DA</code> dacă graful conține un circuit și <code>NU</code> altfel.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "o buclă (<code>x = y</code>) este și ea un circuit. Cel mai scurt posibil."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2\n2 3\n3 1",
+      "out": "DA"
+    },
+    {
+      "in": "3 2\n1 2\n1 3",
+      "out": "NU"
+    }
+  ]
+}

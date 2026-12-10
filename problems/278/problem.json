@@ -1,0 +1,29 @@
+{
+  "id": 278,
+  "titlu": "PrimeleDinInterval",
+  "dificultate": "medie",
+  "capitol": "ciur",
+  "fisier": "prime",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "ciurul lui Eratostene",
+    "sume parțiale"
+  ],
+  "poveste": "Profesorul Belzebut primește sute de mii de întrebări de forma: „câte numere prime sunt între <code>a</code> și <code>b</code>?”. Verificarea fiecărui număr în parte i-ar lua mai mult decât veșnicia. Și veșnicia e deja programată.",
+  "cerinta": "Se dau <code>q</code> întrebări, fiecare formată din două numere <code>a ≤ b</code>. Pentru fiecare întrebare, afișați câte numere prime se află în intervalul <code>[a, b]</code>.",
+  "intrare": "Fișierul de intrare <code>prime.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>prime.out</code> va conține <code>q</code> linii, pe fiecare răspunsul la o întrebare.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ a ≤ b ≤ 10.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 10\n10 20\n2 2",
+      "out": "4\n4\n1",
+      "expl": "Între 1 și 10: 2, 3, 5, 7. Între 10 și 20: 11, 13, 17, 19."
+    }
+  ]
+}

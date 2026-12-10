@@ -1,0 +1,29 @@
+{
+  "id": 276,
+  "titlu": "AdăugăriPeInterval",
+  "dificultate": "medie",
+  "capitol": "arbori-intervale",
+  "fisier": "adaugari",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "arbori indexați binar",
+    "diferențe",
+    "actualizări pe interval"
+  ],
+  "poveste": "Comisia adaugă pedepse pe intervale întregi de celule: „toți de la 3 la 700 primesc încă 5 ani”. Apoi întreabă, pentru câte o celulă, cât are de stat. Comisia nu aduce niciodată vești bune, dar uneori aduce numere negative.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi și <code>q</code> operații: <code>1 l r x</code> (se adaugă <code>x</code> la toate elementele de pe pozițiile de la <code>l</code> la <code>r</code>) și <code>2 i</code> (se afișează elementul de pe poziția <code>i</code>).",
+  "intrare": "Fișierul de intrare <code>adaugari.in</code> conține pe prima linie numerele <code>n</code> și <code>q</code>, pe a doua linie cele <code>n</code> elemente, apoi <code>q</code> linii cu câte o operație.",
+  "iesire": "Fișierul de ieșire <code>adaugari.out</code> va conține pentru fiecare operație de tip 2, pe câte o linie, valoarea cerută.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "valorile inițiale și valorile <code>x</code> sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 4\n1 2 3 4 5\n1 2 4 10\n2 3\n1 1 5 -1\n2 5",
+      "out": "13\n4"
+    }
+  ]
+}

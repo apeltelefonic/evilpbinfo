@@ -1,0 +1,31 @@
+{
+  "id": 293,
+  "titlu": "CablurileIadului",
+  "dificultate": "medie",
+  "capitol": "apm",
+  "fisier": "cabluri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "arbore parțial de cost minim",
+    "Kruskal"
+  ],
+  "poveste": "Iadul trebuie cablat cu fibră optică, ca demonii să poată urmări transmisiuni live din cazane. Fiecare cablu posibil între două cercuri are un cost. Profesorul Belzebut vrea ca toate cercurile să fie conectate, cât mai ieftin. Calitatea transmisiunii nu contează. Suferința se vede și pixelată.",
+  "cerinta": "Se dă un graf neorientat conex cu <code>n</code> noduri și <code>m</code> muchii cu costuri. Determinați costul total minim al unei submulțimi de muchii care conectează toate nodurile (costul unui arbore parțial de cost minim).",
+  "intrare": "Fișierul de intrare <code>cabluri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code>.",
+  "iesire": "Fișierul de ieșire <code>cabluri.out</code> va conține costul minim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>n - 1 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>",
+    "graful este conex"
+  ],
+  "exemple": [
+    {
+      "in": "4 5\n1 2 1\n2 3 2\n3 4 3\n1 4 4\n1 3 5",
+      "out": "6",
+      "expl": "Se aleg muchiile de cost 1, 2 și 3."
+    }
+  ]
+}

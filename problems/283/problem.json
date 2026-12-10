@@ -1,0 +1,30 @@
+{
+  "id": 283,
+  "titlu": "CombinăriModulo",
+  "dificultate": "medie",
+  "capitol": "aritmetica-modulara",
+  "fisier": "combinari",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "combinări",
+    "invers modular",
+    "factoriale"
+  ],
+  "poveste": "Lucifer vrea să știe în câte moduri poate alege <code>k</code> suflete dintr-un milion. Numărul e atât de mare încât nici iadul nu-l poate cuprinde, așa că se mulțumește cu restul împărțirii la 1.000.000.007. Și pune o sută de mii de întrebări.",
+  "cerinta": "Se dau <code>q</code> întrebări de forma <code>n k</code>. Pentru fiecare, afișați <code>C(n, k) mod 1.000.000.007</code>, unde <code>C(n, k)</code> este numărul de submulțimi cu <code>k</code> elemente ale unei mulțimi cu <code>n</code> elemente.",
+  "intrare": "Fișierul de intrare <code>combinari.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere <code>n k</code>.",
+  "iesire": "Fișierul de ieșire <code>combinari.out</code> va conține <code>q</code> linii, pe fiecare răspunsul.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>0 ≤ k ≤ n ≤ 1.000.000</code>",
+    "triunghiul lui Pascal cu un milion de linii nu încape în memorie. Lucifer a verificat."
+  ],
+  "exemple": [
+    {
+      "in": "3\n5 2\n10 3\n7 0",
+      "out": "10\n120\n1"
+    }
+  ]
+}

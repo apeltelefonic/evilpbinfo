@@ -1,0 +1,31 @@
+{
+  "id": 296,
+  "titlu": "PrimManhattan",
+  "dificultate": "dificilă",
+  "capitol": "apm",
+  "fisier": "manhattan",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "arbore parțial de cost minim",
+    "Prim",
+    "graf complet"
+  ],
+  "poveste": "Orașul iadului are străzi doar pe orizontală și pe verticală, ca un caiet de matematică. Comisia vrea să lege toate cele <code>n</code> clădiri importante prin conducte de lavă, care merg doar pe străzi. Costul unei conducte e distanța pe străzi. Comisia vrea costul minim, ca să-și mărească salariile cu diferența.",
+  "cerinta": "Se dau <code>n</code> puncte cu coordonate întregi. Costul legăturii directe dintre punctele <code>(x1, y1)</code> și <code>(x2, y2)</code> este <code>|x1 - x2| + |y1 - y2|</code>. Oricare două puncte pot fi legate direct. Determinați costul total minim al unor legături care conectează toate punctele.",
+  "intrare": "Fișierul de intrare <code>manhattan.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere întregi <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>manhattan.out</code> va conține costul minim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 2000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "sunt aproape două milioane de legături posibile. Un algoritm care nu le sortează pe toate ar fi apreciat."
+  ],
+  "exemple": [
+    {
+      "in": "4\n0 0\n2 2\n3 10\n5 2",
+      "out": "16",
+      "expl": "Legăturile (0, 0)–(2, 2) cost 4, (2, 2)–(5, 2) cost 3 și (2, 2)–(3, 10) cost 9."
+    }
+  ]
+}

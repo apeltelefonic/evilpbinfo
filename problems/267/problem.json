@@ -1,0 +1,30 @@
+{
+  "id": 267,
+  "titlu": "InterclasareaCelorK",
+  "dificultate": "medie",
+  "capitol": "heap",
+  "fisier": "kliste",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "coadă de prioritate",
+    "interclasare"
+  ],
+  "poveste": "Profesorul Belzebut a primit <code>k</code> liste de damnați, fiecare sortată, de la <code>k</code> asistenți diferiți. Vrea una singură, tot sortată. Interclasarea a două câte două e prea lentă, iar asistenții sunt prea mulți.",
+  "cerinta": "Se dau <code>k</code> liste de numere întregi, fiecare sortată crescător. Afișați toate numerele din toate listele, în ordine crescătoare.",
+  "intrare": "Fișierul de intrare <code>kliste.in</code> conține pe prima linie numărul <code>k</code>, apoi <code>k</code> linii; fiecare linie începe cu lungimea <code>L</code> a listei, urmată de cele <code>L</code> elemente ale ei.",
+  "iesire": "Fișierul de ieșire <code>kliste.out</code> va conține toate numerele, în ordine crescătoare, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ 100.000</code>",
+    "fiecare listă are cel puțin un element",
+    "numărul total de elemente este cel mult <code>1.000.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n3 1 4 7\n2 2 8\n1 5",
+      "out": "1 2 4 5 7 8"
+    }
+  ]
+}

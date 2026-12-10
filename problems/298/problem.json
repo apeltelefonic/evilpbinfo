@@ -1,0 +1,31 @@
+{
+  "id": 298,
+  "titlu": "DijkstraDamnat",
+  "dificultate": "medie",
+  "capitol": "dijkstra",
+  "fisier": "dijkstra",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "Dijkstra",
+    "drumuri minime",
+    "heap"
+  ],
+  "poveste": "Comisia Infernală are un hărțuitor oficial care pleacă din biroul 1 și trebuie să ajungă la fiecare birou, pe drumul cel mai scurt, ca să-i hărțuiască pe toți. Coridoarele au sens unic și lungimi diferite. Comisia vrea distanțele, ca să-i calculeze diurna.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce cu costuri pozitive. Pentru fiecare nod, afișați costul minim al unui drum de la nodul 1 la el, sau <code>-1</code> dacă nu există drum.",
+  "intrare": "Fișierul de intrare <code>dijkstra.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code>: un arc de la <code>x</code> la <code>y</code> cu costul <code>c</code>.",
+  "iesire": "Fișierul de ieșire <code>dijkstra.out</code> va conține <code>n</code> numere separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 4\n1 2 5\n1 3 1\n3 2 2\n2 4 1",
+      "out": "0 3 1 4",
+      "expl": "Spre nodul 2 e mai ieftin ocolul prin 3: 1 + 2 = 3."
+    }
+  ]
+}

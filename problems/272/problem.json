@@ -1,0 +1,28 @@
+{
+  "id": 272,
+  "titlu": "CeaMaiMareSectă",
+  "dificultate": "medie",
+  "capitol": "dsu",
+  "fisier": "secta",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "păduri de mulțimi disjuncte",
+    "dimensiunea componentelor"
+  ],
+  "poveste": "Demonii se unesc în secte. Două secte care se aliază devin una singură. După fiecare alianță, Comisia vrea să știe cât de mare e cea mai mare sectă, ca să știe de cine să se teamă.",
+  "cerinta": "Se dau <code>n</code> elemente, fiecare inițial în propria mulțime, și <code>m</code> operații de forma <code>x y</code>, care unesc mulțimile lui <code>x</code> și <code>y</code> (dacă sunt deja în aceeași mulțime, nu se întâmplă nimic). După fiecare operație, afișați numărul de elemente al celei mai mari mulțimi.",
+  "intrare": "Fișierul de intrare <code>secta.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>secta.out</code> va conține <code>m</code> numere separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 3\n1 2\n3 4\n2 3",
+      "out": "2 2 4"
+    }
+  ]
+}

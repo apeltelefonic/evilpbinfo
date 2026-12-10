@@ -1,0 +1,31 @@
+{
+  "id": 297,
+  "titlu": "KClanuri",
+  "dificultate": "dificilă",
+  "capitol": "apm",
+  "fisier": "kclanuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "arbore parțial de cost minim",
+    "clustering",
+    "Prim"
+  ],
+  "poveste": "Profesorul Belzebut împarte demonii în <code>k</code> clanuri. Vrea ca oricare doi demoni din clanuri diferite să stea cât mai departe unul de altul, ca să nu se certe. Cei din același clan se pot certa cât vor; asta e problema lor.",
+  "cerinta": "Se dau <code>n</code> puncte cu coordonate întregi și un număr <code>k</code>. Împărțiți punctele în exact <code>k</code> grupe nevide astfel încât distanța minimă dintre două puncte aflate în grupe diferite să fie cât mai mare. Afișați pătratul acestei distanțe (distanța euclidiană, pentru punctele <code>(x1, y1)</code> și <code>(x2, y2)</code> pătratul ei fiind <code>(x1 - x2)² + (y1 - y2)²</code>).",
+  "intrare": "Fișierul de intrare <code>kclanuri.in</code> conține pe prima linie numerele <code>n</code> și <code>k</code>, apoi <code>n</code> linii cu câte două numere întregi <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>kclanuri.out</code> va conține pătratul distanței minime maxime.",
+  "restrictii": [
+    "<code>2 ≤ k ≤ n ≤ 2000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "punctele pot coincide. Demonii se înghesuie."
+  ],
+  "exemple": [
+    {
+      "in": "4 2\n0 0\n1 0\n10 0\n11 0",
+      "out": "81",
+      "expl": "Grupele {(0, 0), (1, 0)} și {(10, 0), (11, 0)} sunt la distanța 9."
+    }
+  ]
+}

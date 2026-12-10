@@ -1,0 +1,31 @@
+{
+  "id": 290,
+  "titlu": "CelMaiLungDrum",
+  "dificultate": "dificilă",
+  "capitol": "sortare-topologica",
+  "fisier": "lungdrum",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "sortare topologică",
+    "programare dinamică pe DAG"
+  ],
+  "poveste": "Lucifer vrea să-și plimbe oaspeții pe cel mai lung traseu posibil prin iad, ca să vadă tot. Coridoarele sunt cu sens unic și nu formează cercuri, deci plimbarea se termină cândva. Doar pare că nu.",
+  "cerinta": "Se dă un graf orientat fără circuite, cu <code>n</code> noduri și <code>m</code> arce cu costuri pozitive. Determinați costul maxim al unui drum din graf (drumul poate începe și se poate termina în orice nod; un drum format dintr-un singur nod are costul 0).",
+  "intrare": "Fișierul de intrare <code>lungdrum.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code>: un arc de la <code>x</code> la <code>y</code> cu costul <code>c</code>.",
+  "iesire": "Fișierul de ieșire <code>lungdrum.out</code> va conține costul maxim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000.000</code>",
+    "graful nu conține circuite. Lucifer le-a interzis personal."
+  ],
+  "exemple": [
+    {
+      "in": "4 4\n1 2 3\n2 3 4\n1 3 5\n3 4 1",
+      "out": "8",
+      "expl": "Drumul 1 → 2 → 3 → 4 are costul 3 + 4 + 1 = 8."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 284,
+  "titlu": "InversulModular",
+  "dificultate": "medie",
+  "capitol": "aritmetica-modulara",
+  "fisier": "invers",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "invers modular",
+    "mica teoremă a lui Fermat",
+    "exponențiere rapidă"
+  ],
+  "poveste": "În aritmetica iadului nu există împărțire. Există doar înmulțirea cu inversul. Comisia vrea inversele a sute de mii de numere, modulo diverse numere prime. Comisia nu știe ce face cu ele, dar le vrea.",
+  "cerinta": "Se dau <code>q</code> perechi <code>a p</code>, unde <code>p</code> este un număr prim. Pentru fiecare pereche, afișați numărul <code>x</code> cu <code>1 ≤ x &lt; p</code> și <code>a · x ≡ 1 (mod p)</code>, sau <code>-1</code> dacă un astfel de număr nu există.",
+  "intrare": "Fișierul de intrare <code>invers.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere <code>a p</code>.",
+  "iesire": "Fișierul de ieșire <code>invers.out</code> va conține <code>q</code> linii, pe fiecare răspunsul.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>0 ≤ a ≤ 1.000.000.000.000.000.000</code>",
+    "<code>2 ≤ p ≤ 2.000.000.000</code>, <code>p</code> prim"
+  ],
+  "exemple": [
+    {
+      "in": "3\n3 7\n10 13\n14 7",
+      "out": "5\n4\n-1",
+      "expl": "3 · 5 = 15 ≡ 1 (mod 7). 14 se divide cu 7, deci nu are invers."
+    }
+  ]
+}
