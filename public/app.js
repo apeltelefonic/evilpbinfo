@@ -610,6 +610,153 @@ const LOCKED = {
   solutii: 'Soluțiile se deblochează după ce obții 100 de puncte. Adică niciodată.',
 };
 
+/* ---------------- editorul de cod ----------------
+   CodeMirror 5 (de pe jsDelivr, ca Bootstrap): culori pentru C++, Tab/Shift+Tab, indentare automată, paranteze închise singure,
+   completare, mutare/duplicare de rânduri, pliere de blocuri, bară de stare. Dacă CDN-ul nu răspunde, rămâne textarea simplă. */
+const CPP_WORDS = ['int', 'long', 'double', 'float', 'char', 'bool', 'void', 'short', 'unsigned', 'signed', 'const', 'static', 'auto', 'struct', 'class',
+  'return', 'if', 'else', 'for', 'while', 'do', 'break', 'continue', 'switch', 'case', 'default', 'true', 'false', 'nullptr', 'sizeof', 'typedef',
+  'using', 'namespace', 'std', 'main', 'cin', 'cout', 'cerr', 'endl', 'string', 'vector', 'pair', 'map', 'set', 'unordered_map', 'unordered_set',
+  'multiset', 'queue', 'stack', 'deque', 'priority_queue', 'bitset', 'sort', 'stable_sort', 'reverse', 'swap', 'min', 'max', 'abs', 'push_back',
+  'pop_back', 'emplace_back', 'push', 'pop', 'front', 'back', 'top', 'empty', 'size', 'begin', 'end', 'insert', 'erase', 'find', 'count', 'first',
+  'second', 'memset', 'fixed', 'setprecision', 'getline', 'ifstream', 'ofstream', 'freopen', 'scanf', 'printf', 'iostream', 'fstream', 'algorithm',
+  'cmath', 'cstring', 'iomanip', 'lower_bound', 'upper_bound', 'accumulate', 'gcd', 'to_string', 'stoi', 'sqrt', 'pow', 'include', 'define', 'make_pair'];
+const ED_KEYS = [['Tab / Shift+Tab', 'indentează / dezindentează'], ['Ctrl+/', 'comentează rândurile'], ['Ctrl+Space', 'completare'],
+  ['Alt+↑ / Alt+↓', 'mută rândul'], ['Shift+Alt+↓', 'duplică rândul'], ['Shift+Alt+F', 'formatează tot codul'], ['Ctrl+S', 'salvează ciorna'],
+  ['Ctrl+Z / Ctrl+Y', 'anulează / refă'], ['Ctrl+Enter', 'trimite']];
+
+function codeEditor(ta, o) {
+  if (!window.CodeMirror) return textareaEditor(ta, o);
+  const wrap = ta.closest('.editor-wrap');
+  wrap.querySelector('.gutter')?.remove();
+  wrap.classList.add('cm-mode');
+  const Pos = CodeMirror.Pos;
+  const lineRange = cm => {
+    const r = cm.listSelections()[0], a = r.anchor, h = r.head;
+    const from = Math.min(a.line, h.line); let to = Math.max(a.line, h.line);
+    const end = a.line > h.line || (a.line === h.line && a.ch > h.ch) ? a : h;
+    if (to > from && end.ch === 0) to--;   // selecție care se termină la începutul rândului
+    return { r, from, to };
+  };
+  const moveLines = (cm, dir) => {
+    const { r, from, to } = lineRange(cm);
+    if (dir < 0 ? from === 0 : to === cm.lastLine()) return;
+    cm.operation(() => {
+      if (dir < 0) {
+        const above = cm.getLine(from - 1);
+        cm.replaceRange('', Pos(from - 1, 0), Pos(from, 0), '+move');
+        cm.replaceRange('\n' + above, Pos(to - 1, cm.getLine(to - 1).length), null, '+move');
+      } else {
+        const below = cm.getLine(to + 1);
+        cm.replaceRange('', Pos(to, cm.getLine(to).length), Pos(to + 1, below.length), '+move');
+        cm.replaceRange(below + '\n', Pos(from, 0), null, '+move');
+      }
+      cm.setSelection(Pos(r.anchor.line + dir, r.anchor.ch), Pos(r.head.line + dir, r.head.ch));
+    });
+  };
+  const duplicate = cm => {
+    const { r, from, to } = lineRange(cm), n = to - from + 1;
+    cm.replaceRange('\n' + cm.getRange(Pos(from, 0), Pos(to, cm.getLine(to).length)), Pos(to, cm.getLine(to).length));
+    cm.setSelection(Pos(r.anchor.line + n, r.anchor.ch), Pos(r.head.line + n, r.head.ch));
+  };
+  const format = cm => cm.operation(() => { for (let i = 0; i < cm.lineCount(); i++) cm.indentLine(i, 'smart'); });
+  const hint = cm => {
+    const cur = cm.getCursor(), line = cm.getLine(cur.line), tok = cm.getTokenAt(cur);
+    if (/comment|string/.test(tok.type || '')) return null;
+    let s = cur.ch;
+    while (s > 0 && /\w/.test(line[s - 1])) s--;
+    const w = line.slice(s, cur.ch);
+    if (!w) return null;
+    const words = new Set(CPP_WORDS);
+    cm.getValue().replace(/[A-Za-z_]\w{2,}/g, m => words.add(m));
+    const list = [...words].filter(x => x.startsWith(w) && x !== w).sort((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, 12);
+    return list.length ? { list, from: Pos(cur.line, s), to: Pos(cur.line, cur.ch) } : null;
+  };
+  const cm = CodeMirror.fromTextArea(ta, {
+    mode: 'text/x-c++src', theme: 'iad', lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
+    matchBrackets: true, autoCloseBrackets: { pairs: '()[]{}\'\'""', explode: '[]{}' }, styleActiveLine: true,
+    foldGutter: true, gutters: ['CodeMirror-linenumbers', 'CodeMirror-foldgutter'], spellcheck: false, autocorrect: false, autocapitalize: false,
+    extraKeys: {
+      Tab: cm => (cm.somethingSelected() && cm.getSelection().includes('\n') ? cm.indentSelection('add') : cm.execCommand('insertSoftTab')),
+      'Shift-Tab': cm => cm.indentSelection('subtract'),
+      Backspace: cm => {   // în indentare, șterge până la tab-ul anterior (ca un IDE)
+        if (cm.somethingSelected()) return CodeMirror.Pass;
+        const c = cm.getCursor(), before = cm.getLine(c.line).slice(0, c.ch);
+        if (c.ch === 0 || !/^ +$/.test(before)) return CodeMirror.Pass;
+        cm.replaceRange('', Pos(c.line, c.ch - ((c.ch - 1) % 4 + 1)), c, '+delete');
+      },
+      'Ctrl-/': cm => cm.toggleComment({ indent: true }), 'Cmd-/': cm => cm.toggleComment({ indent: true }),
+      'Ctrl-Space': cm => cm.showHint({ hint, completeSingle: false }),
+      'Alt-Up': cm => moveLines(cm, -1), 'Alt-Down': cm => moveLines(cm, 1),
+      'Shift-Alt-Down': duplicate, 'Shift-Alt-Up': duplicate,
+      'Shift-Alt-F': format,
+      'Ctrl-S': cm => { o.save(cm.getValue()); toast('Salvat. Nu că ar conta.'); }, 'Cmd-S': cm => { o.save(cm.getValue()); toast('Salvat. Nu că ar conta.'); },
+      'Ctrl-Enter': () => o.submit(), 'Cmd-Enter': () => o.submit(),
+    },
+  });
+  cm.on('changes', () => o.save(cm.getValue()));
+  cm.on('change', (_, ch) => { if (ch.origin === 'paste') o.pasted(); });
+  cm.on('inputRead', (cm, ch) => {   // completarea apare singură după 2 litere
+    if (ch.origin !== '+input' || cm.state.completionActive || ch.text.length > 1 || !/\w$/.test(ch.text[0] || '')) return;
+    const c = cm.getCursor(), before = cm.getLine(c.line).slice(0, c.ch);
+    if (/[A-Za-z_]\w$/.test(before)) cm.showHint({ hint, completeSingle: false });
+  });
+
+  // bara de stare, ca într-un IDE adevărat
+  const st = document.getElementById('edstatus');
+  const size = () => parseFloat(localStorage.getItem('evilpb_edsize') || '14');
+  const applySize = px => { wrap.style.setProperty('--ed-size', px + 'px'); cm.refresh(); };
+  st.innerHTML = `<span id="edpos">Ln 1, Col 1</span><span class="ms-auto d-none d-sm-inline">Spații: 4</span><span class="d-none d-sm-inline">UTF-8</span><span>C++17</span>
+    <button type="button" id="edsm" title="Font mai mic">A−</button><button type="button" id="edbg" title="Font mai mare">A+</button>
+    <button type="button" id="edfmt" title="Formatează (Shift+Alt+F)"><i class="bi bi-text-indent-left"></i></button>
+    <button type="button" id="edkeys" title="Scurtături"><i class="bi bi-keyboard"></i></button>`;
+  const pos = st.querySelector('#edpos');
+  cm.on('cursorActivity', () => {
+    const c = cm.getCursor(), sel = cm.getSelection().length;
+    pos.textContent = `Ln ${c.line + 1}, Col ${c.ch + 1}${sel ? ` (${sel} selectate)` : ''}`;
+  });
+  st.querySelector('#edsm').onclick = () => { const s = Math.max(11, size() - 1); localStorage.setItem('evilpb_edsize', s); applySize(s); };
+  st.querySelector('#edbg').onclick = () => { const s = Math.min(22, size() + 1); localStorage.setItem('evilpb_edsize', s); applySize(s); };
+  st.querySelector('#edfmt').onclick = () => { format(cm); cm.focus(); toast('Formatat. Acum e greșit, dar aliniat.'); };
+  st.querySelector('#edkeys').onclick = () => modal(`<div class="modal-header"><h5 class="modal-title ev-title">Scurtături</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><table class="table table-sm mb-0">${ED_KEYS.map(([k, d]) => `<tr><td><kbd>${k}</kbd></td><td>${d}</td></tr>`).join('')}</table></div>`);
+  applySize(size());
+  new ResizeObserver(() => cm.refresh()).observe(wrap);   // editorul se poate trage de colț
+  if (typeof John !== 'undefined') John.editor(cm);
+  return { cm, getValue: () => cm.getValue() };
+}
+
+// varianta fără CDN: textarea cu numere de rând, Tab și indentare automată
+function textareaEditor(ta, o) {
+  const gut = ta.parentElement.querySelector('.gutter');
+  const sync = () => {
+    gut.textContent = Array.from({ length: ta.value.split('\n').length }, (_, i) => i + 1).join('\n');
+    gut.scrollTop = ta.scrollTop;
+  };
+  sync();
+  ta.addEventListener('paste', () => o.pasted());
+  ta.addEventListener('input', () => { sync(); o.save(ta.value); });
+  ta.addEventListener('scroll', () => { gut.scrollTop = ta.scrollTop; });
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end');
+      ta.dispatchEvent(new Event('input'));
+    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      o.submit();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const s = ta.selectionStart;
+      const line = ta.value.slice(ta.value.lastIndexOf('\n', s - 1) + 1, s);
+      let ind = line.match(/^\s*/)[0];
+      if (/\{\s*$/.test(line)) ind += '    ';
+      ta.setRangeText('\n' + ind, s, ta.selectionEnd, 'end');
+      ta.dispatchEvent(new Event('input'));
+    }
+  });
+  return { getValue: () => ta.value };
+}
+
 async function pageProblem(id, tab, params) {
   tab = tab || 'enunt';
   const [data, profile, judgeInfo] = await Promise.all([api('/probleme/' + id), me(), info()]);
@@ -689,7 +836,8 @@ function renderStatement(body, p, data) {
           </select>
           <span class="ms-auto small text-body-secondary">${fis ? `Fișiere: <code>${esc(fis)}.in</code> / <code>${esc(fis)}.out</code>` : 'Citire de la tastatură, afișare pe ecran'}</span>
         </div>
-        <div class="editor-wrap mb-3"><div class="gutter" id="gut">1</div><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        <div class="editor-wrap" id="edwrap"><div class="gutter" id="gut">1</div><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        <div class="ed-status mb-3" id="edstatus"></div>
         <div class="d-flex gap-3 align-items-center flex-wrap">
           <div class="form-check m-0"><input class="form-check-input" type="checkbox" id="agree"><label class="form-check-label small" for="agree">Îmi asum consecințele</label></div>
           <span class="ms-auto small text-body-secondary">Ctrl+Enter trimite</span>
@@ -724,35 +872,12 @@ function renderStatement(body, p, data) {
   };
 
   const ta = body.querySelector('#code');
-  const gut = body.querySelector('#gut');
   const sendBtn = body.querySelector('#send');
   ta.value = localStorage.getItem(draftKey) || TEMPLATE;
-  ta.addEventListener('paste', () => toast(pick(['Lipit de pe internet? Am notat.', 'Ctrl+V detectat. Profesorul tău a primit o notificare. (Glumim. Poate.)', 'Frumos cod. Păcat că nu e al tău.'])));
-  const sync = () => {
-    const n = ta.value.split('\n').length;
-    gut.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
-    gut.scrollTop = ta.scrollTop;
-  };
-  sync();
-  ta.addEventListener('input', () => { sync(); localStorage.setItem(draftKey, ta.value); });
-  ta.addEventListener('scroll', () => { gut.scrollTop = ta.scrollTop; });
-  ta.addEventListener('keydown', e => {
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end');
-      ta.dispatchEvent(new Event('input'));
-    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      if (!sendBtn.disabled) sendBtn.click();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      const s = ta.selectionStart;
-      const line = ta.value.slice(ta.value.lastIndexOf('\n', s - 1) + 1, s);
-      let ind = line.match(/^\s*/)[0];
-      if (/\{\s*$/.test(line)) ind += '    ';
-      ta.setRangeText('\n' + ind, s, ta.selectionEnd, 'end');
-      ta.dispatchEvent(new Event('input'));
-    }
+  const ed = codeEditor(ta, {
+    save: v => localStorage.setItem(draftKey, v),
+    submit: () => { if (!sendBtn.disabled) sendBtn.click(); else toast('Bifează întâi „Îmi asum consecințele”. Așa e procedura.'); },
+    pasted: () => toast(pick(['Lipit de pe internet? Am notat.', 'Ctrl+V detectat. Profesorul tău a primit o notificare. (Glumim. Poate.)', 'Frumos cod. Păcat că nu e al tău.'])),
   });
 
   const agree = body.querySelector('#agree');
@@ -774,7 +899,7 @@ function renderStatement(body, p, data) {
   });
   sendBtn.onclick = async () => {
     if (!user) { loginModal(() => sendBtn.click()); return; }
-    const src = ta.value;
+    const src = ed.getValue();
     if (!src.trim()) { toast('Sursa e goală. Ca și speranța.'); return; }
     if (src === TEMPLATE) toast('Ai trimis șablonul. Curajos. Prost, dar curajos.');
     const ov = judgingOverlay();

@@ -239,6 +239,61 @@ pre.pb-pre { background: var(--bs-tertiary-bg); border: 1px solid var(--bs-borde
 .editor-wrap { display: flex; border: 1px solid var(--bs-border-color); border-radius: .5rem; overflow: hidden; background: var(--bs-body-bg); }
 .gutter { padding: 10px 8px 10px 10px; text-align: right; color: var(--bs-secondary-color); font: .875rem/1.5 var(--bs-font-monospace); user-select: none; background: var(--bs-tertiary-bg); border-right: 1px solid var(--bs-border-color); min-width: 46px; white-space: pre; overflow: hidden; }
 textarea.code { flex: 1; min-height: 340px; resize: vertical; border: 0; outline: none; background: transparent; color: var(--bs-body-color); font: .875rem/1.5 var(--bs-font-monospace); padding: 10px; tab-size: 4; white-space: pre; overflow: auto; }
+.editor-wrap:has(+ .ed-status:empty) { margin-bottom: 1rem; }
+
+/* editorul CodeMirror, tema „iad” (culori de IDE, pe paleta site-ului) */
+.editor-wrap.cm-mode { display: block; height: 420px; min-height: 220px; resize: vertical; border-radius: .5rem .5rem 0 0; }
+.editor-wrap.cm-mode .CodeMirror { height: 100%; font-family: var(--bs-font-monospace); font-size: var(--ed-size, 14px); line-height: 1.55; }
+.cm-s-iad.CodeMirror { background: #120b0c; color: #e9dcd6; }
+.cm-s-iad .CodeMirror-gutters { background: #170f11; border-right: 1px solid var(--bs-border-color); }
+.cm-s-iad .CodeMirror-linenumber { color: #6f5754; padding: 0 6px 0 10px; }
+.cm-s-iad .CodeMirror-activeline-background { background: rgba(255, 106, 26, .07); }
+.cm-s-iad .CodeMirror-activeline-gutter .CodeMirror-linenumber { color: #ffb08a; }
+.cm-s-iad .CodeMirror-cursor { border-left: 2px solid #ff7b54; }
+.cm-s-iad .CodeMirror-selected, .cm-s-iad.CodeMirror-focused .CodeMirror-selected { background: rgba(255, 106, 26, .24); }
+.cm-s-iad .CodeMirror-line::selection, .cm-s-iad .CodeMirror-line > span::selection, .cm-s-iad .CodeMirror-line > span > span::selection { background: rgba(255, 106, 26, .3); }
+.cm-s-iad .CodeMirror-matchingbracket { color: #fff !important; background: rgba(230, 162, 60, .28); outline: 1px solid rgba(230, 162, 60, .7); }
+.cm-s-iad .CodeMirror-nonmatchingbracket { color: #ff4d5e !important; text-decoration: underline wavy; }
+.cm-s-iad .CodeMirror-foldgutter-open, .cm-s-iad .CodeMirror-foldgutter-folded { color: #8a6f6b; }
+.cm-s-iad .CodeMirror-foldmarker { color: #fff; background: var(--ev-blood); border-radius: 3px; text-shadow: none; font-family: inherit; padding: 0 4px; }
+.cm-s-iad span.cm-keyword { color: #ff6b8b; }
+.cm-s-iad span.cm-type, .cm-s-iad span.cm-variable-3 { color: #4ec9b0; }
+.cm-s-iad span.cm-variable, .cm-s-iad span.cm-variable-2 { color: #9cdcfe; }
+.cm-s-iad span.cm-def { color: #ffd479; }
+.cm-s-iad span.cm-property { color: #dcdcaa; }
+.cm-s-iad span.cm-number { color: #b5e08a; }
+.cm-s-iad span.cm-string, .cm-s-iad span.cm-string-2 { color: #f0a46e; }
+.cm-s-iad span.cm-comment { color: #7f9a6b; font-style: italic; }
+.cm-s-iad span.cm-meta { color: #d68fd0; }
+.cm-s-iad span.cm-atom, .cm-s-iad span.cm-builtin { color: #e6a23c; }
+.cm-s-iad span.cm-operator { color: #e9dcd6; }
+[data-bs-theme="light"] .cm-s-iad.CodeMirror { background: #fdf9f2; color: #2b1d19; }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-gutters { background: #f1e7d8; }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-linenumber { color: #a08a74; }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-activeline-background { background: rgba(200, 16, 46, .06); }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-activeline-gutter .CodeMirror-linenumber { color: #a3171f; }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-cursor { border-left-color: #a3171f; }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-selected, [data-bs-theme="light"] .cm-s-iad.CodeMirror-focused .CodeMirror-selected { background: rgba(200, 16, 46, .16); }
+[data-bs-theme="light"] .cm-s-iad .CodeMirror-matchingbracket { color: #000 !important; }
+[data-bs-theme="light"] .cm-s-iad span.cm-keyword { color: #b0122d; }
+[data-bs-theme="light"] .cm-s-iad span.cm-type, [data-bs-theme="light"] .cm-s-iad span.cm-variable-3 { color: #0f7a6c; }
+[data-bs-theme="light"] .cm-s-iad span.cm-variable, [data-bs-theme="light"] .cm-s-iad span.cm-variable-2 { color: #1d4f91; }
+[data-bs-theme="light"] .cm-s-iad span.cm-def { color: #8a5a00; }
+[data-bs-theme="light"] .cm-s-iad span.cm-property { color: #6b5a00; }
+[data-bs-theme="light"] .cm-s-iad span.cm-number { color: #2f7d32; }
+[data-bs-theme="light"] .cm-s-iad span.cm-string, [data-bs-theme="light"] .cm-s-iad span.cm-string-2 { color: #b3361a; }
+[data-bs-theme="light"] .cm-s-iad span.cm-comment { color: #6f7f5c; }
+[data-bs-theme="light"] .cm-s-iad span.cm-meta { color: #8a2c8a; }
+[data-bs-theme="light"] .cm-s-iad span.cm-atom, [data-bs-theme="light"] .cm-s-iad span.cm-builtin { color: #a8620a; }
+[data-bs-theme="light"] .cm-s-iad span.cm-operator { color: #2b1d19; }
+.CodeMirror-hints { z-index: 2500; font-family: var(--bs-font-monospace); font-size: 13px; background: var(--ev-surface-2); border: 1px solid var(--bs-border-color); border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); padding: 3px; }
+.CodeMirror-hint { color: var(--bs-body-color); border-radius: 4px; padding: 2px 10px; }
+li.CodeMirror-hint-active { background: var(--ev-blood); color: #fff; }
+.ed-status { display: flex; align-items: center; gap: 12px; padding: 3px 10px; font: .72rem var(--bs-font-monospace); color: var(--bs-secondary-color);
+  background: var(--bs-tertiary-bg); border: 1px solid var(--bs-border-color); border-top: 0; border-radius: 0 0 .5rem .5rem; }
+.ed-status:empty { display: none; }
+.ed-status button { border: 0; background: transparent; color: inherit; padding: 0 3px; font: inherit; }
+.ed-status button:hover { color: var(--bs-emphasis-color); }
 #send { transition: transform .25s ease; }
 
 /* ---------- semnătura din pact ---------- */

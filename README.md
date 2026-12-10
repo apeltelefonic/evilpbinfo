@@ -85,19 +85,38 @@ Site-ul are aspectul lui propriu (nu copiază pbinfo): `evilpbinfo.iad`, temă i
 
 Animațiile (jar, ploaia de la 666, clipitul) se opresc dacă sistemul cere „reduce motion”.
 
+## Editorul de cod
+
+Pe pagina problemei, sursa se scrie într-un editor adevărat ([CodeMirror 5](https://codemirror.net/5/), de pe jsDelivr, ca Bootstrap), cu tema „iad” (pe fond închis sau, în Purgatoriu, deschis):
+
+- culori pentru C++ (cuvinte cheie, tipuri, variabile, numere, șiruri, comentarii, `#include`), numere de rând, rândul curent evidențiat, perechea parantezei evidențiată, blocuri `{ }` care se pot plia;
+- **Tab** / **Shift+Tab** indentează și dezindentează (și pe mai multe rânduri selectate), Enter păstrează indentarea, Backspace în indentare șterge până la tab-ul anterior; parantezele și ghilimelele se închid singure;
+- completare automată după două litere (cuvinte C++ și numele din codul tău), sau cu **Ctrl+Space**;
+- **Ctrl+/** comentează rândurile, **Alt+↑/↓** mută rândul, **Shift+Alt+↓** îl duplică, **Shift+Alt+F** formatează tot codul, **Ctrl+S** salvează ciorna, **Ctrl+Enter** trimite;
+- bara de stare: rândul și coloana, mărimea fontului (A− / A+), butonul de formatare și lista de scurtături. Editorul se poate mări trăgând de colț.
+
+Ciorna se salvează singură în `localStorage` (câte una pentru fiecare problemă). Dacă CDN-ul nu răspunde, rămâne vechea casetă de text, cu numere de rând și Tab.
+
 ## Plugin: Talking John Dog
 
-Din **Pluginuri** (bara de sus) se „descarcă” Talking John Dog, un câine vorbitor care îți ține companie cât programezi. Totul rulează în browser (`public/john.js`, `public/john.css`), iar starea stă în `localStorage` (cheile `evilpb_john*`). Nu se descarcă nimic de fapt.
+Din **Pluginuri** (bara de sus) se „descarcă” Talking John Dog, un câine vorbitor care îți ține companie cât programezi. Totul rulează în browser (`public/john.js`, `public/john.css`), iar starea stă în `localStorage` (cheile `evilpb_john*`). Nu se descarcă nimic de fapt, iar „accesul la dispozitiv” e doar un număr.
 
 | Ce face John | Detalii |
 |---|---|
-| Apel video în colț | după descărcare te sună; dacă refuzi de două ori, răspunde singur. Fereastra se poate muta, micșora și închide (te sună iar după 30 s) |
-| „Give full access of your device to Talking John Dog?” | o dată pe minut; blochează tot site-ul până alegi. „Don't allow” se micșorează la fiecare refuz, butoanele își schimbă locul la întâmplare, iar după 5 refuzuri trebuie să aștepți ca să-l poți apăsa |
-| Linii ajutătoare | când apeși Enter în editor, uneori îți adaugă cod „util” (`#define true false`, `#define int long long`, `cerr << "woof\n";` …), marcat cu 🐶 |
-| Evenimente la întâmplare (la 35–70 s) | latră și cutremură pagina, mănâncă o bucată de text, îngroapă un buton, linge ecranul, scrie pe tastatură, schimbă tema, face un selfie cu blitz, aleargă după minge, comandă pizza pe numele tău, îi „mestecă routerul”, sapă (derulează pagina), redenumește titlul în „Woof woof woof” |
+| Apel video în colț | după descărcare te sună; dacă refuzi de două ori, răspunde singur. Fereastra se poate muta, micșora și închide (te sună iar, cu atât mai repede cu cât are mai mult acces) |
+| „Give full access of your device to Talking John Dog?” | o dată pe minut; blochează tot site-ul până alegi. Fiecare „Allow” îi dă 9–19% acces. „Don't allow” se micșorează la fiecare refuz, butoanele își schimbă locul, iar după 5 refuzuri trebuie să aștepți ca să-l poți apăsa |
+| Vorbește și în timpul întrebării | te roagă, te amenință și reacționează când duci mouse-ul pe „Allow” sau pe „Don't allow” ori dai click pe lângă |
+| Vorbește și când nu-l vezi | micșorat: tot în bulă; după ce închizi apelul: în notificări pe pagină; când pagina e ascunsă (alt tab, fereastră minimizată): cu vocea, în titlul tab-ului și, dacă pornești opțiunea din Pluginuri, în notificări pe desktop. Când revii, îți spune de câte ori a vorbit singur |
+| Camera | butonul cu camera din apel (sau din Pluginuri) pornește camera ta reală. Imaginea e analizată doar în browser (luminozitate, mișcare, culoarea tricoului, fețe, unde browserul știe) și nu se trimite nicăieri. John comentează când stingi lumina, dai din mâini, stai nemișcat, pleci din cadru sau apare cineva lângă tine; la selfie face o poză-polaroid care rămâne doar pe ecran |
+| Linii ajutătoare | când apeși Enter în editor, uneori îți adaugă cod „util” (`#define true false`, `#define int long long`, `cerr << "woof\n";` …), marcat cu 🐶 și evidențiat câteva secunde. Cu cât are mai mult acces, cu atât „ajută” mai des |
+| Evenimente | la 35–70 s, iar cu mai mult acces de până la ~3,5 ori mai des (peste 75%, câte două odată). **De la început:** latră, mușcă din text, îngroapă un buton, linge ecranul, scrie pe tastatură, schimbă tema, selfie, minge, pizza, „mestecă routerul”, sapă, redenumește titlul. **De la 25%:** revopsește site-ul (Roz Barbie Infernal, Matrix, Windows 98, Galben Toxic), mănâncă enunțul problemei, urme de labe pe ecran, Comic Sans, butoane care se clatină. **De la 50%:** lucrurile zboară prin pagină, inundație de oase, imagini care clipesc pe ecran, gravitație, pagina întoarsă cu susul în jos, îți redenumește o variabilă din cod (Ctrl+Z o readuce). **De la 75%:** ecran de eroare „JohnOS”, ecran crăpat, culori inversate, John pe tot ecranul, clone de John care aleargă, îți scrie o scrisoare în cod, pagina „amețită”, cursor-os |
+| Prietenii lui John | la fiecare 25% acces își instalează singur 2 pluginuri ascunse (primești o notificare cu numele lor) și nu le poți dezinstala: 🦆 Rățușca Debugger și 🐕 Shiba Mult-Wow (25%), 🗿 Domnul Moai și 🐈 Pisica Rotitoare (50%), 🤡 Clovnul Honk și 🍌 Banana Dansatoare (75%), 🐹 Hamsterul Trist și 🦫 Bóbr Zen (100%). Apar în apelul video și își fac numerele din când în când |
+| Sunete | lătrat, mac-mac, BUM, claxon, vioară tristă etc., toate sintetizate în browser |
 | Comentarii | comentează pagina pe care intri și scorul primit |
-| Voce | vorbește cu vocea sintetică a browserului; se oprește din pagina Pluginuri |
-| Dezinstalare | merge, dar abia din a doua încercare, iar bara de progres dă înapoi |
+| Voce | vorbește cu vocea sintetică a browserului; vocea și sunetele se opresc din pagina Pluginuri |
+| Dezinstalare | merge abia din a doua încercare, iar bara de progres dă înapoi. **Peste 70% acces nu se mai poate dezinstala** (și nici prietenii lui). Singura ieșire: ștergi datele site-ului din browser |
+
+Efectele sunt temporare (se refac singure după câteva secunde) și nu ating serverul. Imaginile care clipesc schimbă cel mult 3 cadre pe secundă, iar cu „reduce motion” se arată doar unul.
 
 ---
 

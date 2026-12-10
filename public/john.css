@@ -113,28 +113,177 @@
 .plug-icon { width: 120px; height: 120px; flex: none; border-radius: 26px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #8cc95a, #3f7a22); padding-top: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 
+.john-meter { position: relative; height: 12px; border-radius: 6px; background: var(--bs-secondary-bg); overflow: visible; max-width: 520px; }
+.john-meter .jm-fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: linear-gradient(90deg, #34c759, #e6a23c 50%, var(--ev-blood)); transition: width .6s; }
+.john-meter .jm-mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--bs-body-bg); }
+.john-meter .jm-lock { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--ev-blood); box-shadow: 0 0 6px var(--ev-blood); }
+.jm-lbl { position: relative; height: 22px; max-width: 520px; margin-bottom: 4px; font-size: .78rem; }
+.jm-lbl span { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; }
+.jm-lbl:not(.jm-top) span:last-child { transform: translateX(-100%); }
+.jm-lbl.jm-top { height: 18px; margin-bottom: 2px; font-size: .7rem; color: var(--ev-blood); font-weight: 600; }
+.jm-lbl.jm-top span { top: 0; }
+.jlocked { opacity: .75; }
+.jshake { animation: jshake .1s linear 6; }
+.jf-card .jf-emoji { font-size: 1.8rem; line-height: 1; }
+.jf-card.locked { border-style: dashed; opacity: .6; }
+.jf-card.locked .jf-emoji { filter: grayscale(1); margin-bottom: 6px; }
+
+/* ---------- John vorbește în timpul întrebării ---------- */
+.john-perm-card { position: relative; }
+.john-perm-say { position: absolute; left: 50%; bottom: calc(100% + 14px); width: min(300px, 88vw); background: #fff; color: #1d1d1f; border-radius: 16px; padding: 9px 13px;
+  font-size: .88rem; line-height: 1.35; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); opacity: 0; transform: translate(-50%, 6px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.john-perm-say.show { opacity: 1; transform: translate(-50%, 0); }
+.john-perm-say::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #fff; }
+
+/* ---------- notificările lui John (când fereastra e închisă) și ale prietenilor ---------- */
+.john-notes { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 2650; width: min(370px, calc(100vw - 20px)); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.john-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; background: rgba(36, 36, 38, .96); color: #fff;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .5); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; animation: jnote .35s cubic-bezier(.3, 1.4, .5, 1); transition: opacity .4s, transform .4s; }
+.john-note.gone { opacity: 0; transform: translateY(-14px); }
+@keyframes jnote { from { opacity: 0; transform: translateY(-24px) scale(.96); } }
+.john-note .jn-icon { width: 40px; height: 40px; flex: none; border-radius: 11px; overflow: hidden; }
+.john-note .jn-icon.john { background: radial-gradient(#8cc95a, #3f7a22); padding-top: 3px; }
+.john-note .jn-icon.emoji { display: grid; place-items: center; font-size: 26px; background: rgba(255, 255, 255, .1); }
+.john-note .jn-body { min-width: 0; flex: 1; }
+.john-note .jn-title { display: flex; gap: 6px; font-size: .74rem; font-weight: 600; opacity: .85; }
+.john-note .jn-title span { margin-left: auto; font-weight: 400; opacity: .6; }
+.john-note .jn-text { font-size: .86rem; line-height: 1.35; }
+.john-note .jn-small { font-size: .72rem; opacity: .65; margin-top: 2px; }
+
+/* ---------- prietenii, în apelul video ---------- */
+.john-friends { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 5px 6px 0; }
+.john-friends .jf-av { font-size: 15px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.john-friends .jf-av.act { animation: jbounce .5s ease 3; box-shadow: 0 0 0 2px #34c759; }
+@keyframes jbounce { 50% { transform: translateY(-5px) scale(1.15); } }
+.john-pip.mini .john-friends { display: none; }
+
+/* ---------- camera ---------- */
+.john-ctrls button.on { background: #34c759; }
+.john-self video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.john-pip.cam-on .john-self { width: 64px; height: 50px; padding: 0; overflow: hidden; border-color: #34c759; }
+.john-pip.mini.cam-on .john-self { display: none; }
+@media (max-width: 575.98px) { .john-pip.cam-on .john-self { width: 46px; height: 36px; } }
+
+/* ---------- editor: linia „ajutătoare” proaspăt adăugată ---------- */
+.CodeMirror .john-helped { background: rgba(230, 162, 60, .3); border-radius: 2px; }
+
 /* ---------- evenimentele lui John ---------- */
+.john-fx { position: fixed; inset: 0; z-index: 2550; pointer-events: none; transition: opacity .8s; }
+.john-fx.gone { opacity: 0; }
 .john-bitten { --bite: radial-gradient(circle at 74% 10%, transparent 36px, #000 37px), radial-gradient(circle at 84% 100%, transparent 32px, #000 33px),
     radial-gradient(circle at 93% 45%, transparent 38px, #000 39px);
   opacity: .6; transition: opacity .3s;
   -webkit-mask-image: var(--bite); -webkit-mask-composite: source-in;
   mask-image: var(--bite); mask-composite: intersect; }
 .john-buried { filter: sepia(1) saturate(2) brightness(.32) blur(.6px) !important; pointer-events: none !important; transform: translateY(3px) scaleY(.85); transition: all .3s; }
-.john-slobber { position: fixed; inset: 0; z-index: 2550; pointer-events: none; transition: opacity 1.5s; backdrop-filter: blur(1.4px);
+.john-slobber { transition: opacity 1.5s; backdrop-filter: blur(1.4px);
   background:
     radial-gradient(ellipse 42% 10% at 32% 38%, rgba(190, 225, 255, .28), transparent 70%),
     radial-gradient(ellipse 30% 8% at 62% 56%, rgba(210, 235, 255, .24), transparent 70%),
     linear-gradient(102deg, transparent 32%, rgba(215, 238, 255, .16) 44%, transparent 58%); }
-.john-flash { position: fixed; inset: 0; z-index: 2560; pointer-events: none; background: #fff; animation: jflash .6s ease-out forwards; }
+.john-flash { z-index: 2560; background: #fff; animation: jflash .6s ease-out forwards; }
 @keyframes jflash { from { opacity: .95; } to { opacity: 0; } }
-.john-slobber.gone, .john-flash.gone { opacity: 0; }
-.john-ball { position: fixed; left: 0; bottom: 30px; z-index: 2560; pointer-events: none; font-size: 42px; animation: jballx 2.6s linear forwards; }
+.john-ball { inset: auto auto 30px 0; z-index: 2560; font-size: 42px; animation: jballx 2.6s linear forwards; }
 .john-ball span { display: inline-block; animation: jbally .52s ease-in infinite alternate; }
 @keyframes jballx { from { transform: translateX(-60px) rotate(0); } to { transform: translateX(calc(100vw + 60px)) rotate(900deg); } }
 @keyframes jbally { from { transform: translateY(-260px); } to { transform: translateY(0); } }
 body.john-quake { animation: quake .1s linear 7; }
 
+/* nivelul 1 */
+.john-eaten { border: 2px dashed var(--ev-blood); border-radius: .75rem; padding: 2.5rem 1rem; text-align: center; margin-bottom: 1rem; background: rgba(var(--ev-blood-rgb), .06); }
+.jx-gone { display: none !important; }
+.john-paws i { position: absolute; font-style: normal; font-size: 26px; margin: -13px 0 0 -13px; opacity: 0; animation: jpaw 7.5s ease forwards; filter: sepia(1) saturate(3) hue-rotate(-20deg) brightness(.55); }
+@keyframes jpaw { 4% { opacity: .9; } 70% { opacity: .85; } 100% { opacity: 0; } }
+html.jx-comic :is(#app, .ev-nav, .ev-footer, .john-note) :not(.CodeMirror, .CodeMirror *, pre, code, kbd),
+html.jx-comic :is(#app, .ev-nav, .ev-footer) { font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Segoe Print", cursive !important; }
+.jx-wobble { animation: jwob .35s ease-in-out infinite alternate !important; }
+@keyframes jwob { from { transform: rotate(-4deg) translateY(1px); } to { transform: rotate(4deg) translateY(-2px); } }
+
+/* filtre pe pagină (nu pe fereastra lui John) */
+html.jx-gray { --jxg: grayscale(1) contrast(1.05); }
+html.jx-invert { --jxi: invert(1) hue-rotate(180deg); }
+html.jx-drunk { --jxd: blur(1.1px) saturate(1.4); }
+html:is(.jx-gray, .jx-invert, .jx-drunk) :is(#app, .ev-nav, .ev-footer) { filter: var(--jxg,) var(--jxi,) var(--jxd,); transition: filter .8s; }
+html.jx-sway #app { animation: jsway 1.1s ease-in-out infinite alternate; transform-origin: 50% 30vh; }
+@keyframes jsway { from { transform: rotate(-1.6deg) translateX(-10px); } to { transform: rotate(1.6deg) translateX(10px); } }
+html.jx-drunk #app { animation: jdrunk 3.4s ease-in-out infinite; transform-origin: 50% 40vh; }
+@keyframes jdrunk { 0%, 100% { transform: skewX(0) translate(0, 0); } 25% { transform: skewX(4deg) translate(14px, 3px); } 50% { transform: skewX(-2deg) translate(-6px, -4px) rotate(-1deg); } 75% { transform: skewX(-5deg) translate(-16px, 2px); } }
+html.jx-clowncur, html.jx-clowncur * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext x='2' y='26' font-size='26'%3E%F0%9F%A4%A1%3C/text%3E%3C/svg%3E") 6 6, auto !important; }
+html.jx-bone, html.jx-bone * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext x='2' y='26' font-size='26'%3E%F0%9F%A6%B4%3C/text%3E%3C/svg%3E") 6 6, auto !important; }
+
+/* nivelul 2 */
+.jx-flyer { position: fixed !important; z-index: 2555; margin: 0 !important; box-sizing: border-box; pointer-events: none; overflow: hidden; will-change: transform; }
+.john-flood { overflow: hidden; }
+.john-flood i { position: absolute; top: -70px; font-style: normal; line-height: 1; animation: jfall var(--d) var(--w) cubic-bezier(.45, 0, 1, .6) both; }
+@keyframes jfall { from { transform: translateY(0) rotate(0); } to { transform: translateY(calc(100vh + 20px - var(--y))) rotate(var(--r)); } }
+.john-flashimg { z-index: 2900; display: grid; place-items: center; background: #000; }
+.john-flashimg:empty { background: transparent; }
+.jfi { display: grid; place-items: center; width: 100%; height: 100%; }
+.jfi-face { background: radial-gradient(#8cc95a, #2f5e18); }
+.jfi-face .john { width: min(70vmin, 520px); }
+.jfi-txt { color: #ff2b3a; background: #000; font: 900 min(22vmin, 180px)/1 system-ui, sans-serif; text-align: center; text-shadow: 0 0 40px #ff2b3a; }
+.jfi-bone { font-size: min(60vmin, 420px); background: #e6a23c; }
+.jfi-woof { color: #000; background: #ffe600; font: 900 min(30vmin, 260px)/1 Impact, "Arial Black", sans-serif; letter-spacing: -.02em; }
+.jfi-eye { background: #000; }
+.jfi-eye svg { width: min(80vmin, 600px); }
+
+/* nivelul 3 */
+.john-bsod { z-index: 2900; background: #0b3d91; color: #fff; display: grid; place-items: center; font-family: "Segoe UI", system-ui, sans-serif; transition: opacity .5s; }
+.john-bsod .jb-in { width: min(720px, 88vw); }
+.john-bsod .jb-face { width: 110px; height: 110px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, .12); padding-top: 8px; margin-bottom: 24px; }
+.john-bsod h2 { font-weight: 300; font-size: clamp(1.4rem, 4vw, 2.2rem); margin-bottom: 1rem; }
+.john-bsod p { font-size: 1.05rem; }
+.john-crack svg { width: 100%; height: 100%; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .6)); }
+.john-crack { animation: jcrack .25s ease-out; }
+@keyframes jcrack { from { transform: scale(1.04); opacity: 0; } }
+.john-takeover { z-index: 2880; display: grid; place-items: center; background: radial-gradient(rgba(76, 138, 42, .55), rgba(0, 0, 0, .85)); }
+.john-takeover .john { width: min(80vmin, 640px); animation: jzoom 2.4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.john-takeover b { position: absolute; bottom: 8vh; font: 900 min(16vmin, 140px)/1 Impact, "Arial Black", sans-serif; color: #fff; -webkit-text-stroke: 4px #000; letter-spacing: .04em; }
+@keyframes jzoom { from { transform: scale(.1) rotate(-30deg); } 60% { transform: scale(1.08) rotate(3deg); } to { transform: scale(1); } }
+.john-clones .jc { position: absolute; left: 0; width: 86px; height: 86px; animation: jrun var(--d) var(--w) linear both; }
+.john-clones .jc.rev { animation-name: jrunr; }
+.john-clones .jc span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(#8cc95a, #3f7a22); padding-top: 5px; animation: jhop .3s ease-in-out infinite alternate; }
+.john-clones .jc.rev span { transform: scaleX(-1); }
+@keyframes jrun { from { transform: translateX(-100px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes jrunr { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-100px); } }
+@keyframes jhop { from { translate: 0 0; } to { translate: 0 -12px; } }
+.john-polaroid { z-index: 2570; display: grid; place-items: center; }
+.john-polaroid figure { background: #fbfaf5; color: #333; padding: 12px 12px 10px; margin: 0; box-shadow: 0 25px 60px rgba(0, 0, 0, .55); transform: rotate(-5deg);
+  animation: jpola .6s cubic-bezier(.3, 1.4, .5, 1); width: min(300px, 80vw); }
+.john-polaroid img { width: 100%; display: block; filter: sepia(.35) contrast(1.1) saturate(1.2); }
+.john-polaroid figcaption { font: 1rem "Segoe Print", "Comic Sans MS", cursive; text-align: center; padding-top: 8px; }
+.john-polaroid small { display: block; font: .7rem system-ui, sans-serif; opacity: .65; }
+@keyframes jpola { from { transform: rotate(10deg) scale(.4) translateY(40vh); } }
+
+/* prietenii */
+.jf-duck span { position: absolute; bottom: 14px; left: 0; font-size: 54px; animation: jwalk 7s linear forwards; }
+.jf-duck span i, .jf-cat span i { display: inline-block; font-style: normal; }
+.jf-duck span i { animation: jwaddle .25s ease-in-out infinite alternate; }
+@keyframes jwalk { from { transform: translateX(-70px); } to { transform: translateX(calc(100vw + 10px)); } }
+@keyframes jwaddle { from { transform: rotate(-10deg) scaleX(-1); } to { transform: rotate(10deg) scaleX(-1); } }
+.jf-doge b { position: absolute; font-family: "Comic Sans MS", "Comic Neue", cursive; font-weight: 700; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); transform: rotate(var(--r));
+  animation: jdoge .5s ease-out both; white-space: nowrap; }
+@keyframes jdoge { from { opacity: 0; transform: rotate(var(--r)) scale(.3); } }
+.jf-doge .jf-peek { position: absolute; right: 18px; bottom: 0; font-size: 90px; animation: jpeek 7s ease both; }
+@keyframes jpeek { from { transform: translateY(110%); } 12%, 88% { transform: translateY(18%); } to { transform: translateY(110%); } }
+.jf-moai { display: grid; place-items: center; background: rgba(0, 0, 0, .25); }
+.jf-moai span { font-size: min(55vmin, 400px); animation: jmoai 4.2s cubic-bezier(.2, .9, .3, 1) both; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6)); }
+@keyframes jmoai { from { transform: scale(3); opacity: 0; } 12% { transform: scale(1); opacity: 1; } 85% { transform: scale(1.04); opacity: 1; } to { transform: scale(1.06); opacity: 0; } }
+.jf-cat span { position: absolute; top: 40%; left: 0; font-size: 80px; animation: jwalk 3.2s linear forwards; }
+.jf-cat span i { animation: jspin .3s linear infinite; }
+@keyframes jspin { to { transform: rotate(360deg); } }
+.jf-banana span { position: absolute; bottom: 10px; left: 50%; font-size: 90px; margin-left: -45px; animation: jbanana .45s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes jbanana { from { transform: rotate(-22deg) translateY(0); } to { transform: rotate(22deg) translateY(-24px); } }
+.jf-rain { background: repeating-linear-gradient(105deg, transparent 0 18px, rgba(160, 190, 230, .2) 18px 19px) 0 0 / 100% 200%; animation: jrain .35s linear infinite; }
+@keyframes jrain { to { background-position: -30px 80px; } }
+.jf-rain .jf-ham { position: absolute; bottom: 12px; left: 16px; font-size: 70px; animation: jbounce 1.6s ease-in-out infinite; }
+.jf-bobr span { position: absolute; bottom: 10px; right: 0; font-size: 64px; animation: jwalkr 8.5s linear forwards; }
+@keyframes jwalkr { from { transform: translateX(70px); } to { transform: translateX(calc(-100vw - 10px)); } }
+.john-fx.jf-dam { position: absolute; inset: auto; z-index: 2400; pointer-events: auto; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: not-allowed;
+  background: repeating-linear-gradient(90deg, #7a4b23 0 14px, #5e3816 14px 16px); border-radius: 8px; font-size: 18px; letter-spacing: -2px; box-shadow: 0 3px 8px rgba(0, 0, 0, .4); animation: jpop .4s cubic-bezier(.3, 1.5, .5, 1); }
+
 @media (prefers-reduced-motion: reduce) {
   .john-svg .j-head, .john-svg .j-ear, .john-svg .j-tongue, .john-ring, .john-ring .jr-yes { animation: none; }
   .john-flash { animation-duration: 1.4s; background: rgba(255, 255, 255, .5); }
+  html.jx-sway #app, html.jx-drunk #app, .jx-wobble, .jf-banana span, .jf-cat span i, .john-clones .jc span { animation: none !important; }
 }
