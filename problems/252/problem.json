@@ -1,0 +1,33 @@
+{
+  "id": 252,
+  "titlu": "ÎmpărțireaPrăzii",
+  "dificultate": "medie",
+  "capitol": "pd-diverse",
+  "fisier": "prada",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "programare dinamică",
+    "sumă de submulțimi"
+  ],
+  "poveste": "Doi demoni au furat <code>n</code> suflete, fiecare cu valoarea lui. Vor să le împartă cât mai cinstit. Cinstea nu e o virtute în iad, dar certurile sunt obositoare.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Împărțiți-le în două grupe (fiecare număr ajunge în exact o grupă; o grupă poate fi goală) astfel încât diferența absolută dintre sumele celor două grupe să fie minimă. Afișați această diferență.",
+  "intrare": "Fișierul de intrare <code>prada.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>prada.out</code> va conține diferența minimă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100</code>",
+    "numerele sunt cel mult <code>1000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n3 1 4 2 2",
+      "out": "0",
+      "expl": "De exemplu, {3, 1, 2} și {4, 2}, ambele cu suma 6."
+    },
+    {
+      "in": "3\n1 5 9",
+      "out": "3"
+    }
+  ]
+}

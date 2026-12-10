@@ -1,0 +1,30 @@
+{
+  "id": 245,
+  "titlu": "AdâncimeaIerarhiei",
+  "dificultate": "medie",
+  "capitol": "arbori",
+  "fisier": "adancime",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "arbori",
+    "vector de tați",
+    "niveluri"
+  ],
+  "poveste": "Comisia vrea să știe cât de adâncă e ierarhia iadului: câte niveluri de șefi sunt deasupra celui mai umil demon. Și câți demoni sunt la fel de umili ca el.",
+  "cerinta": "Se dă un arbore cu rădăcină, cu <code>n</code> noduri, prin vectorul de tați. Rădăcina are adâncimea 0, iar fiecare fiu are adâncimea tatălui plus 1. Determinați adâncimea maximă și numărul de noduri care au această adâncime.",
+  "intrare": "Fișierul de intrare <code>adancime.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere: tatăl fiecărui nod (0 pentru rădăcină).",
+  "iesire": "Fișierul de ieșire <code>adancime.out</code> va conține adâncimea maximă și numărul de noduri de pe acel nivel, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "arborele poate fi un lanț foarte lung. Recursivitatea naivă ar putea să nu-ți fie prietenă, dar iadul nu are prieteni."
+  ],
+  "exemple": [
+    {
+      "in": "6\n2 0 2 1 1 3",
+      "out": "2 3",
+      "expl": "Rădăcina este 2. Nodurile 4, 5 și 6 sunt pe nivelul 2."
+    }
+  ]
+}

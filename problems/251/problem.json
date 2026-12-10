@@ -1,0 +1,29 @@
+{
+  "id": 251,
+  "titlu": "TriunghiulDePăcate",
+  "dificultate": "ușoară",
+  "capitol": "pd-clasice",
+  "fisier": "triunghi",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "programare dinamică",
+    "triunghi"
+  ],
+  "poveste": "Păcatele unui suflet sunt aranjate într-un triunghi. Coborârea începe din vârf și, la fiecare pas, merge pe rândul de dedesubt, fie drept în jos, fie în jos la dreapta. Comisia vrea suma maximă de păcate pe care o poate aduna un suflet ghinionist.",
+  "cerinta": "Se dă un triunghi de numere cu <code>n</code> rânduri; rândul <code>i</code> conține <code>i</code> numere. Pornind din vârf, la fiecare pas se trece de pe poziția <code>j</code> a rândului curent pe poziția <code>j</code> sau <code>j + 1</code> a rândului următor. Determinați suma maximă a numerelor de pe un drum de la vârf până la ultimul rând.",
+  "intrare": "Fișierul de intrare <code>triunghi.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii: linia <code>i</code> conține <code>i</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>triunghi.out</code> va conține suma maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4\n3\n7 4\n2 4 6\n8 5 9 3",
+      "out": "23",
+      "expl": "Drumul 3 → 7 → 4 → 9."
+    }
+  ]
+}

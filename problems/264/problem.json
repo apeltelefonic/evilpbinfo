@@ -1,0 +1,30 @@
+{
+  "id": 264,
+  "titlu": "AlKLeaPăcat",
+  "dificultate": "medie",
+  "capitol": "heap",
+  "fisier": "alklea",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "coadă de prioritate",
+    "heap",
+    "statistici de ordine"
+  ],
+  "poveste": "Sufletele sosesc unul câte unul la judecată, fiecare cu păcatele lui. După fiecare sosire, Comisia vrea să știe cine e al <code>k</code>-lea cel mai mare păcătos de până acum. Nu primul. Al <code>k</code>-lea. Comisia are criterii ciudate.",
+  "cerinta": "Se dau <code>n</code> numere, care sosesc pe rând, și un număr <code>k</code>. După sosirea fiecărui număr, afișați al <code>k</code>-lea cel mai mare număr dintre cele sosite până atunci (numerele egale se numără separat), sau <code>-1</code> dacă au sosit mai puțin de <code>k</code> numere.",
+  "intrare": "Fișierul de intrare <code>alklea.in</code> conține pe prima linie numerele <code>n</code> și <code>k</code>, iar pe a doua linie cele <code>n</code> numere.",
+  "iesire": "Fișierul de ieșire <code>alklea.out</code> va conține <code>n</code> numere separate prin spații: răspunsurile după fiecare sosire.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 200.000</code>",
+    "numerele sunt naturale, cel mult <code>1.000.000.000</code>",
+    "sortarea după fiecare sosire e o tortură. Pentru tine, nu pentru noi."
+  ],
+  "exemple": [
+    {
+      "in": "6 3\n5 1 9 3 7 2",
+      "out": "-1 -1 1 3 5 5"
+    }
+  ]
+}

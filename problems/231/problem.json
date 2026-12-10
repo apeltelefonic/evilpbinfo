@@ -1,0 +1,30 @@
+{
+  "id": 231,
+  "titlu": "PortalurileIadului",
+  "dificultate": "dificilă",
+  "capitol": "bfs",
+  "fisier": "portaluri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "BFS",
+    "matrice",
+    "teleportare"
+  ],
+  "poveste": "Lucifer a instalat portaluri în labirint, ca să ajungă mai repede la cafenea. Fiecare portal are o pereche, marcată cu aceeași literă. Intrarea în portal e gratuită. Folosirea lui costă un pas. Iadul are taxe peste tot.",
+  "cerinta": "Se dă o hartă cu <code>n</code> linii și <code>m</code> coloane, care conține: <code>S</code> (start), <code>E</code> (ieșire), <code>.</code> (liber), <code>#</code> (zid) și litere mici (portaluri). Fiecare literă mică apare de exact două ori. Dintr-o căsuță care nu e zid te poți muta într-o căsuță vecină care nu e zid (sus, jos, stânga, dreapta) cu costul de un pas. Dacă stai pe un portal, te poți teleporta în celălalt portal cu aceeași literă, tot cu costul de un pas (nu ești obligat să o faci). Determinați numărul minim de pași de la <code>S</code> la <code>E</code>, sau <code>-1</code> dacă <code>E</code> nu poate fi atinsă.",
+  "intrare": "Fișierul de intrare <code>portaluri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> caractere.",
+  "iesire": "Fișierul de ieșire <code>portaluri.out</code> va conține numărul minim de pași sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "harta conține exact un <code>S</code> și exact un <code>E</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 5\nSa#.E\n###.#\n..a..",
+      "out": "6",
+      "expl": "S → a (1 pas), teleportare în al doilea a (2), apoi dreapta (3), sus (4), sus (5), dreapta până la E (6)."
+    }
+  ]
+}

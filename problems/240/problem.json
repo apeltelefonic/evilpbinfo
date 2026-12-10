@@ -1,0 +1,30 @@
+{
+  "id": 240,
+  "titlu": "CâteImperii",
+  "dificultate": "ușoară",
+  "capitol": "conexitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "grafuri",
+    "componente conexe"
+  ],
+  "poveste": "Iadul e împărțit în imperii. Două camere sunt în același imperiu dacă există un drum între ele, oricât de lung. Comisia vrea să știe câte imperii sunt, ca să numească tot atâția împărați incompetenți.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Determinați numărul de componente conexe.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de componente conexe.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "un nod izolat este și el un imperiu. Mic, dar mândru."
+  ],
+  "exemple": [
+    {
+      "in": "6 3\n1 2\n2 3\n4 5",
+      "out": "3",
+      "expl": "Componentele sunt {1, 2, 3}, {4, 5} și {6}."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": 246,
+  "titlu": "SubordonațiiFiecărui",
+  "dificultate": "medie",
+  "capitol": "arbori",
+  "fisier": "subordonati",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "arbori",
+    "subarbori",
+    "DFS"
+  ],
+  "poveste": "Lucifer vrea să știe, pentru fiecare demon, câți demoni are în total în subordine, direct sau indirect, inclusiv pe el însuși. Așa își calculează bonusurile. Bonusurile sunt negative.",
+  "cerinta": "Se dă un arbore cu rădăcină, cu <code>n</code> noduri, prin vectorul de tați. Pentru fiecare nod, afișați numărul de noduri din subarborele său (inclusiv nodul însuși).",
+  "intrare": "Fișierul de intrare <code>subordonati.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere: tatăl fiecărui nod (0 pentru rădăcină).",
+  "iesire": "Fișierul de ieșire <code>subordonati.out</code> va conține <code>n</code> numere separate prin spații: mărimile subarborilor nodurilor 1, 2, …, <code>n</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n0 1 1 2 2",
+      "out": "5 3 1 1 1"
+    }
+  ]
+}

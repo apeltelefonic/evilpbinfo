@@ -1,0 +1,31 @@
+{
+  "id": 229,
+  "titlu": "DistanțeleDinIad",
+  "dificultate": "ușoară",
+  "capitol": "bfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "grafuri",
+    "BFS",
+    "distanțe"
+  ],
+  "poveste": "Iadul are <code>n</code> camere legate prin coridoare. Camera 1 e biroul lui Lucifer. Profesorul Belzebut vrea să știe, pentru fiecare cameră, prin câte coridoare trebuie să treci ca să ajungi la birou. Unii speră că răspunsul e „niciodată”.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Pentru fiecare nod, afișați lungimea celui mai scurt lanț (numărul de muchii) de la nodul 1 la acel nod, sau <code>-1</code> dacă nodul nu poate fi atins.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>, reprezentând o muchie.",
+  "iesire": "Programul va afișa pe ecran <code>n</code> numere separate prin spații: distanțele pentru nodurile 1, 2, …, <code>n</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "graful nu conține bucle sau muchii multiple"
+  ],
+  "exemple": [
+    {
+      "in": "5 4\n1 2\n1 3\n2 4\n3 4",
+      "out": "0 1 1 2 -1",
+      "expl": "Nodul 5 este izolat. Ca orice suflet sincer."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 238,
+  "titlu": "DrumuriDe0Și1",
+  "dificultate": "dificilă",
+  "capitol": "drumuri-minime",
+  "fisier": "zerounu",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "drumuri minime",
+    "BFS 0-1",
+    "deque"
+  ],
+  "poveste": "Unele coridoare ale iadului au taxă, altele sunt gratuite, dar urât mirositoare. Taxa e mereu exact un suflet. Comisia vrea drumul cel mai ieftin de la poartă la cazanul central. Mirosul nu contează.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce, fiecare arc având costul 0 sau 1. Determinați costul minim al unui drum de la nodul 1 la nodul <code>n</code>, sau <code>-1</code> dacă nu există drum.",
+  "intrare": "Fișierul de intrare <code>zerounu.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code> (<code>c</code> este 0 sau 1).",
+  "iesire": "Fișierul de ieșire <code>zerounu.out</code> va conține costul minim sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>0 ≤ m ≤ 300.000</code>",
+    "un BFS obișnuit ignoră costurile, iar Dijkstra merge, dar Comisia speră la ceva mai elegant."
+  ],
+  "exemple": [
+    {
+      "in": "4 4\n1 2 1\n2 4 1\n1 3 0\n3 4 1",
+      "out": "1",
+      "expl": "Drumul 1 → 3 → 4 costă 0 + 1 = 1."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": 239,
+  "titlu": "CiclulNegativ",
+  "dificultate": "dificilă",
+  "capitol": "drumuri-minime",
+  "fisier": "negativ",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "drumuri minime",
+    "Bellman-Ford",
+    "cicluri negative"
+  ],
+  "poveste": "Lucifer a descoperit un truc: unele trasee circulare prin iad îți dau înapoi mai multe suflete decât te costă. Le-ar putea parcurge la nesfârșit și ar deveni infinit de bogat. Vrea să știe dacă un astfel de traseu există. Apoi vrea să-l interzică tuturor, în afară de el.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce cu costuri întregi (posibil negative). Determinați dacă graful conține un ciclu de cost total negativ.",
+  "intrare": "Fișierul de intrare <code>negativ.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code>: un arc de la <code>x</code> la <code>y</code> cu costul <code>c</code>.",
+  "iesire": "Fișierul de ieșire <code>negativ.out</code> va conține <code>DA</code> dacă există un ciclu de cost negativ și <code>NU</code> altfel.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 2000</code>",
+    "<code>0 ≤ m ≤ 5000</code>",
+    "<code>-1.000.000 ≤ c ≤ 1.000.000</code>",
+    "ciclul nu trebuie să fie accesibil dintr-un anumit nod. Orice ciclu negativ, oriunde, contează."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 1\n2 3 -2\n3 1 0",
+      "out": "DA",
+      "expl": "Ciclul 1 → 2 → 3 → 1 are costul -1."
+    },
+    {
+      "in": "3 3\n1 2 1\n2 3 -1\n3 1 1",
+      "out": "NU"
+    }
+  ]
+}

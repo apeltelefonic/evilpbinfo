@@ -1,0 +1,29 @@
+{
+  "id": 235,
+  "titlu": "DrumulDinArbore",
+  "dificultate": "medie",
+  "capitol": "dfs",
+  "fisier": "drum",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "arbori",
+    "DFS",
+    "drum"
+  ],
+  "poveste": "Ierarhia iadului e un arbore: între oricare doi demoni există un singur lanț de subordonare. Lucifer vrea să știe pe la cine trebuie să treacă un mesaj de la demonul <code>u</code> la demonul <code>v</code>. Mesajul e „Ești concediat”.",
+  "cerinta": "Se dă un arbore cu <code>n</code> noduri (un graf neorientat conex fără cicluri) și două noduri <code>u</code> și <code>v</code>. Afișați nodurile de pe lanțul unic de la <code>u</code> la <code>v</code>, în ordinea parcurgerii.",
+  "intrare": "Fișierul de intrare <code>drum.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n - 1</code> linii cu câte două numere <code>x y</code> (muchiile), iar pe ultima linie numerele <code>u</code> și <code>v</code>.",
+  "iesire": "Fișierul de ieșire <code>drum.out</code> va conține nodurile lanțului de la <code>u</code> la <code>v</code>, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>u</code> poate fi egal cu <code>v</code>, caz în care lanțul are un singur nod."
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 2\n1 3\n3 4\n3 5\n2 5",
+      "out": "2 1 3 5"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 257,
+  "titlu": "BenzinăriiInfernale",
+  "dificultate": "medie",
+  "capitol": "greedy-clasice",
+  "fisier": "benzinarii",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "greedy",
+    "alimentări"
+  ],
+  "poveste": "Mașina Comisiei pleacă din punctul 0 spre punctul <code>D</code>, cu rezervorul plin. Pe drum sunt benzinării cu benzină sulfuroasă. Comisia vrea să oprească de cât mai puține ori, pentru că la fiecare oprire un membru coboară să fumeze și durează.",
+  "cerinta": "O mașină pleacă din punctul 0 al unei axe cu rezervorul plin și trebuie să ajungă în punctul <code>D</code>. Cu rezervorul plin, mașina parcurge cel mult <code>C</code> kilometri. Pe drum sunt <code>n</code> benzinării, în punctele <code>x<sub>1</sub>, …, x<sub>n</sub></code>; la fiecare oprire rezervorul se umple complet. Determinați numărul minim de opriri, sau <code>-1</code> dacă mașina nu poate ajunge.",
+  "intrare": "Fișierul de intrare <code>benzinarii.in</code> conține pe prima linie numerele <code>D C n</code>, iar pe a doua linie cele <code>n</code> poziții ale benzinăriilor (distincte, nu neapărat sortate).",
+  "iesire": "Fișierul de ieșire <code>benzinarii.out</code> va conține numărul minim de opriri sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ D, C ≤ 1.000.000.000</code>",
+    "<code>0 ≤ n ≤ 100.000</code>",
+    "<code>0 &lt; x<sub>i</sub> &lt; D</code>"
+  ],
+  "exemple": [
+    {
+      "in": "10 4 4\n3 4 7 8",
+      "out": "2",
+      "expl": "Oprire în 4 (de acolo se ajunge până în 8), apoi în 8 (de acolo se ajunge până în 12 ≥ 10)."
+    }
+  ]
+}

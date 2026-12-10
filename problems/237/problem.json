@@ -1,0 +1,31 @@
+{
+  "id": 237,
+  "titlu": "TabelulDistanțelor",
+  "dificultate": "medie",
+  "capitol": "drumuri-minime",
+  "fisier": "tabel",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "drumuri minime",
+    "Roy-Floyd"
+  ],
+  "poveste": "Profesorul Belzebut afișează pe peretele clasei un tabel cu distanțele minime dintre oricare două cercuri ale iadului. Îl actualizează în fiecare dimineață, pentru că demonii mută drumurile noaptea, din plictiseală.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce cu costuri pozitive. Afișați matricea drumurilor minime: pe linia <code>i</code> și coloana <code>j</code> se află costul minim al unui drum de la <code>i</code> la <code>j</code>, <code>0</code> dacă <code>i = j</code>, sau <code>-1</code> dacă nu există drum.",
+  "intrare": "Fișierul de intrare <code>tabel.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>x y c</code>: un arc de la <code>x</code> la <code>y</code> cu costul <code>c</code>.",
+  "iesire": "Fișierul de ieșire <code>tabel.out</code> va conține <code>n</code> linii cu câte <code>n</code> numere: matricea drumurilor minime.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100</code>",
+    "<code>0 ≤ m ≤ 10.000</code>",
+    "<code>1 ≤ c ≤ 1.000.000</code>",
+    "pot exista mai multe arce între aceleași două noduri. Demonii nu se coordonează."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 4\n2 3 1\n1 3 7",
+      "out": "0 4 5\n-1 0 1\n-1 -1 0",
+      "expl": "De la 1 la 3 e mai ieftin prin 2: 4 + 1 = 5."
+    }
+  ]
+}

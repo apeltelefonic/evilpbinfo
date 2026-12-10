@@ -1,0 +1,29 @@
+{
+  "id": 258,
+  "titlu": "ȚepușeleDeFoc",
+  "dificultate": "medie",
+  "capitol": "greedy-clasice",
+  "fisier": "tepuse",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "greedy",
+    "intervale"
+  ],
+  "poveste": "Fiecare demon stă pe un segment de pe axa iadului și refuză să se miște. Lucifer înfige țepușe de foc în anumite puncte. Fiecare demon trebuie înțepat de cel puțin o țepușă. Lucifer vrea să folosească cât mai puține, pentru că țepușele se scumpesc.",
+  "cerinta": "Se dau <code>n</code> intervale închise <code>[a, b]</code> cu capete întregi. Determinați numărul minim de puncte întregi astfel încât fiecare interval să conțină cel puțin un punct.",
+  "intrare": "Fișierul de intrare <code>tepuse.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere <code>a b</code> (<code>a ≤ b</code>).",
+  "iesire": "Fișierul de ieșire <code>tepuse.out</code> va conține numărul minim de puncte.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "capetele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 4\n2 6\n7 9",
+      "out": "2",
+      "expl": "De exemplu, punctele 4 și 9."
+    }
+  ]
+}

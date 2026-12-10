@@ -1,0 +1,30 @@
+{
+  "id": 230,
+  "titlu": "FoculSeÎntinde",
+  "dificultate": "medie",
+  "capitol": "bfs",
+  "fisier": "foc",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "BFS",
+    "matrice",
+    "mai multe surse"
+  ],
+  "poveste": "În mai multe colțuri ale iadului au izbucnit incendii. Asta ar fi normal, dar azi Comisia vrea statistici: în cât timp arde tot ce poate arde și câte zone scapă, protejate de ziduri.",
+  "cerinta": "Se dă o hartă cu <code>n</code> linii și <code>m</code> coloane, formată din caracterele <code>F</code> (foc), <code>.</code> (zonă care poate arde) și <code>#</code> (zid). La fiecare minut, focul se extinde din fiecare zonă care arde în zonele <code>.</code> vecine (sus, jos, stânga, dreapta). Determinați după câte minute arde ultima zonă care se aprinde (0 dacă nu se aprinde nicio zonă nouă) și câte zone <code>.</code> nu ard niciodată.",
+  "intrare": "Fișierul de intrare <code>foc.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> caractere.",
+  "iesire": "Fișierul de ieșire <code>foc.out</code> va conține două numere separate printr-un spațiu: numărul de minute și numărul de zone care nu ard.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "harta conține cel puțin un <code>F</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 4\nF..#\n.#..\n...F",
+      "out": "2 0",
+      "expl": "După primul minut ard cinci zone noi, după al doilea restul."
+    }
+  ]
+}

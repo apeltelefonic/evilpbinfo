@@ -1,0 +1,35 @@
+{
+  "id": 232,
+  "titlu": "DouăTabere",
+  "dificultate": "medie",
+  "capitol": "bfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "grafuri",
+    "BFS",
+    "graf bipartit"
+  ],
+  "poveste": "Iadul organizează un meci de fotbal între demoni. Unii demoni se urăsc și nu pot fi în aceeași echipă. Comisia vrea să știe dacă se pot forma două echipe fără bătaie. În iad, asta ar fi o premieră.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Determinați dacă nodurile pot fi împărțite în două grupe astfel încât fiecare muchie să unească noduri din grupe diferite (adică dacă graful este bipartit).",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Programul va afișa pe ecran <code>DA</code> dacă graful este bipartit și <code>NU</code> altfel.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "graful nu este neapărat conex. Iadul nu este neapărat unit."
+  ],
+  "exemple": [
+    {
+      "in": "4 4\n1 2\n2 3\n3 4\n4 1",
+      "out": "DA",
+      "expl": "Echipele {1, 3} și {2, 4}."
+    },
+    {
+      "in": "3 3\n1 2\n2 3\n3 1",
+      "out": "NU"
+    }
+  ]
+}

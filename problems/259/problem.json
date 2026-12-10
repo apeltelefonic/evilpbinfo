@@ -1,0 +1,31 @@
+{
+  "id": 259,
+  "titlu": "CelMaiMareRămas",
+  "dificultate": "medie",
+  "capitol": "greedy-diverse",
+  "fisier": "ramas",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "greedy",
+    "stivă",
+    "cifre"
+  ],
+  "poveste": "Profesorul Belzebut a scris pe tablă un număr uriaș și le-a cerut elevilor să șteargă exact <code>k</code> cifre, astfel încât numărul rămas să fie cât mai mare. Cel care greșește șterge tabla. Cu limba.",
+  "cerinta": "Se dă un număr natural cu <code>n</code> cifre (prima cifră nenulă) și un număr <code>k &lt; n</code>. Ștergeți exact <code>k</code> cifre, fără a schimba ordinea celorlalte, astfel încât numărul format din cifrele rămase să fie maxim. Afișați acest număr.",
+  "intrare": "Fișierul de intrare <code>ramas.in</code> conține pe prima linie numărul <code>k</code>, iar pe a doua linie numărul (ca șir de cifre).",
+  "iesire": "Fișierul de ieșire <code>ramas.out</code> va conține numărul maxim obținut.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "<code>0 ≤ k &lt; n</code>",
+    "numărul nu încape în niciun tip întreg. Nici în două."
+  ],
+  "exemple": [
+    {
+      "in": "3\n1432219",
+      "out": "4329",
+      "expl": "Se șterg cifrele 1, 2 și 1 de pe pozițiile 1, 4 și 6."
+    }
+  ]
+}

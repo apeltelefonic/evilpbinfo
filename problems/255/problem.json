@@ -1,0 +1,29 @@
+{
+  "id": 255,
+  "titlu": "TăiereaLanțului",
+  "dificultate": "medie",
+  "capitol": "pd-diverse",
+  "fisier": "lant",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "programare dinamică",
+    "tăierea tijei"
+  ],
+  "poveste": "Un lanț de foc are lungimea <code>n</code>. Bucățile de lungime <code>i</code> se vând la prețul <code>p<sub>i</sub></code> la târgul din iad. Vânzătorul vrea profitul maxim. Cumpărătorii vor lanțuri ca să se lege singuri. Nu întrebați.",
+  "cerinta": "Se dă un lanț de lungime <code>n</code> și prețurile <code>p<sub>1</sub>, …, p<sub>n</sub></code>, unde <code>p<sub>i</sub></code> este prețul unei bucăți de lungime <code>i</code>. Lanțul se poate tăia în bucăți de lungimi naturale nenule (sau se poate vinde întreg). Determinați suma maximă care se poate obține.",
+  "intrare": "Fișierul de intrare <code>lant.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> prețuri.",
+  "iesire": "Fișierul de ieșire <code>lant.out</code> va conține suma maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 5000</code>",
+    "prețurile sunt numere naturale cel mult <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 5 8 9",
+      "out": "10",
+      "expl": "Două bucăți de lungime 2: 5 + 5 = 10."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 233,
+  "titlu": "CeiAccesibili",
+  "dificultate": "ușoară",
+  "capitol": "dfs",
+  "fisier": "accesibil",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "grafuri orientate",
+    "DFS"
+  ],
+  "poveste": "Coridoarele iadului sunt cu sens unic, ca să nu te poți întoarce. Profesorul Belzebut vrea să știe în câte camere poate ajunge un suflet pornind din camera lui. Sufletul speră că în niciuna.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce și un nod <code>x</code>. Determinați câte noduri pot fi atinse pornind din <code>x</code> (inclusiv <code>x</code>).",
+  "intrare": "Fișierul de intrare <code>accesibil.in</code> conține pe prima linie numerele <code>n m x</code>, apoi <code>m</code> linii cu câte două numere <code>a b</code>, reprezentând un arc de la <code>a</code> la <code>b</code>.",
+  "iesire": "Fișierul de ieșire <code>accesibil.out</code> va conține numărul de noduri accesibile.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 4 2\n1 2\n2 3\n3 1\n4 5",
+      "out": "3",
+      "expl": "Din 2 se ajunge în 3 și apoi în 1."
+    }
+  ]
+}

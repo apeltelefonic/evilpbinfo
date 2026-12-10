@@ -1,0 +1,31 @@
+{
+  "id": 261,
+  "titlu": "ConcatenareaMaximă",
+  "dificultate": "dificilă",
+  "capitol": "greedy-diverse",
+  "fisier": "concatenare",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "greedy",
+    "sortare",
+    "comparator",
+    "șiruri"
+  ],
+  "poveste": "Lucifer lipește numere unul după altul ca să formeze cel mai mare număr posibil. Pe acesta îl tatuează pe spatele celui mai mare datornic al său. Datornicul preferă un număr mic, dar nu el decide.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Așezați-le într-o ordine aleasă de voi și lipiți-le (concatenați-le) astfel încât numărul obținut să fie maxim. Afișați acest număr. Dacă numărul obținut are doar cifre 0, afișați <code>0</code>.",
+  "intrare": "Fișierul de intrare <code>concatenare.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> numere.",
+  "iesire": "Fișierul de ieșire <code>concatenare.out</code> va conține numărul maxim obținut.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000</code>",
+    "sortarea descrescătoare simplă nu e suficientă. Gândește-te la 3 și 30."
+  ],
+  "exemple": [
+    {
+      "in": "5\n3 30 34 5 9",
+      "out": "9534330"
+    }
+  ]
+}

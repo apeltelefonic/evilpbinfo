@@ -1,0 +1,33 @@
+{
+  "id": 247,
+  "titlu": "CentrulArborelui",
+  "dificultate": "dificilă",
+  "capitol": "arbori",
+  "fisier": "centru",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "arbori",
+    "BFS",
+    "excentricitate"
+  ],
+  "poveste": "Comisia vrea să construiască noul sediu în camera din care cea mai îndepărtată cameră e cât mai aproape. Așa, orice demon întârziat are cea mai scurtă scuză posibilă. Adică niciuna.",
+  "cerinta": "Se dă un arbore cu <code>n</code> noduri. Excentricitatea unui nod este distanța (numărul de muchii) până la cel mai îndepărtat nod de el. Centrul arborelui este format din nodurile cu excentricitate minimă. Afișați nodurile din centru, în ordine crescătoare.",
+  "intrare": "Fișierul de intrare <code>centru.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n - 1</code> linii cu câte două numere <code>x y</code>: muchiile arborelui.",
+  "iesire": "Fișierul de ieșire <code>centru.out</code> va conține nodurile centrului, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "centrul are întotdeauna unul sau două noduri. E o teoremă. Teoremele sunt singurul lucru în care iadul are încredere."
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 2\n2 3\n3 4\n4 5",
+      "out": "3"
+    },
+    {
+      "in": "4\n1 2\n2 3\n3 4",
+      "out": "2 3"
+    }
+  ]
+}

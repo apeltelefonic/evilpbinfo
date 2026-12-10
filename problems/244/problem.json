@@ -1,0 +1,28 @@
+{
+  "id": 244,
+  "titlu": "FrunzeleIadului",
+  "dificultate": "ușoară",
+  "capitol": "arbori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "arbori",
+    "vector de tați"
+  ],
+  "poveste": "În ierarhia iadului, frunzele sunt demonii care nu au pe nimeni sub ei. Ei fac toată munca. Profesorul Belzebut vrea lista lor, ca să știe pe cine să mai încarce.",
+  "cerinta": "Se dă un arbore cu rădăcină, cu <code>n</code> noduri, prin vectorul de tați (tatăl rădăcinii este 0). Afișați numărul de frunze (noduri fără fii) și frunzele, în ordine crescătoare.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere: tatăl fiecărui nod de la 1 la <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran pe prima linie numărul de frunze, iar pe a doua linie frunzele în ordine crescătoare.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "un arbore cu un singur nod are o frunză: rădăcina. E șef și angajat în același timp."
+  ],
+  "exemple": [
+    {
+      "in": "7\n0 1 1 2 2 3 3",
+      "out": "4\n4 5 6 7"
+    }
+  ]
+}

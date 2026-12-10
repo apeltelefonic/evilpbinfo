@@ -1,0 +1,31 @@
+{
+  "id": 248,
+  "titlu": "ScaraCrescătoare",
+  "dificultate": "dificilă",
+  "capitol": "pd-clasice",
+  "fisier": "scara",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "programare dinamică",
+    "subșir crescător maximal",
+    "căutare binară"
+  ],
+  "poveste": "Lucifer vrea să urce o scară construită din suflete, alegând din șir suflete cu păcate tot mai mari, fără să schimbe ordinea lor. Cu cât scara e mai lungă, cu atât priveliștea spre Rai e mai deprimantă.",
+  "cerinta": "Se dă un șir de <code>n</code> numere întregi. Determinați lungimea celui mai lung subșir strict crescător (elementele subșirului nu trebuie să fie consecutive, dar își păstrează ordinea din șir).",
+  "intrare": "Fișierul de intrare <code>scara.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>scara.out</code> va conține lungimea maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "soluția în <code>O(n²)</code> e clasică, corectă și prea lentă. Ca un demon pensionar."
+  ],
+  "exemple": [
+    {
+      "in": "8\n3 1 4 1 5 9 2 6",
+      "out": "4",
+      "expl": "De exemplu, 1 4 5 9 sau 3 4 5 6."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": 249,
+  "titlu": "SubșirulComun",
+  "dificultate": "medie",
+  "capitol": "pd-clasice",
+  "fisier": "comun",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "programare dinamică",
+    "cel mai lung subșir comun"
+  ],
+  "poveste": "Doi demoni au scris fiecare câte o mărturisire. Profesorul Belzebut caută cel mai lung șir de litere care apare, în ordine, în amândouă. Spune că așa se descoperă complicii.",
+  "cerinta": "Se dau două cuvinte formate din litere mici. Determinați lungimea celui mai lung subșir comun al lor (un subșir se obține ștergând zero sau mai multe litere, fără a schimba ordinea celor rămase).",
+  "intrare": "Fișierul de intrare <code>comun.in</code> conține două linii, fiecare conținând un cuvânt.",
+  "iesire": "Fișierul de ieșire <code>comun.out</code> va conține lungimea celui mai lung subșir comun.",
+  "restrictii": [
+    "fiecare cuvânt are între 1 și 3000 de litere"
+  ],
+  "exemple": [
+    {
+      "in": "iadul\ndiavol",
+      "out": "3",
+      "expl": "De exemplu, subșirul „ial”."
+    }
+  ]
+}

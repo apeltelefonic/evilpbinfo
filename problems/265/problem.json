@@ -1,0 +1,31 @@
+{
+  "id": 265,
+  "titlu": "UnireaLanțurilor",
+  "dificultate": "medie",
+  "capitol": "heap",
+  "fisier": "lanturi",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "coadă de prioritate",
+    "greedy",
+    "Huffman"
+  ],
+  "poveste": "Lucifer are <code>n</code> lanțuri și vrea unul singur, foarte lung, pentru câinele lui cu trei capete. Sudarea a două lanțuri costă cât lungimea lor totală. Fierarul iadului e scump și Lucifer e zgârcit.",
+  "cerinta": "Se dau <code>n</code> lanțuri cu lungimile <code>a<sub>1</sub>, …, a<sub>n</sub></code>. Două lanțuri de lungimi <code>x</code> și <code>y</code> se pot uni într-unul de lungime <code>x + y</code>, cu costul <code>x + y</code>. Determinați costul total minim pentru a obține un singur lanț.",
+  "intrare": "Fișierul de intrare <code>lanturi.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> lungimi.",
+  "iesire": "Fișierul de ieșire <code>lanturi.out</code> va conține costul minim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "lungimile sunt naturale nenule, cel mult <code>1.000.000.000</code>",
+    "cu un singur lanț, costul e 0. Lucifer adoră costul 0."
+  ],
+  "exemple": [
+    {
+      "in": "4\n4 3 2 6",
+      "out": "29",
+      "expl": "Se unesc 2 și 3 (cost 5), apoi 4 și 5 (cost 9), apoi 6 și 9 (cost 15)."
+    }
+  ]
+}

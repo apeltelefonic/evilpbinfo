@@ -1,0 +1,29 @@
+{
+  "id": 263,
+  "titlu": "CeaMaiMareFlacără",
+  "dificultate": "ușoară",
+  "capitol": "heap",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "coadă de prioritate",
+    "heap"
+  ],
+  "poveste": "În cuptorul iadului ard flăcări de diverse intensități. Profesorul Belzebut adaugă flăcări, o stinge pe cea mai puternică și, din când în când, întreabă care e acum cea mai puternică. Nu ține minte nimic, așa că întreabă des.",
+  "cerinta": "Se simulează o colecție de numere, inițial goală, asupra căreia se fac <code>q</code> operații: <code>1 x</code> (se adaugă numărul <code>x</code>), <code>2</code> (se elimină cel mai mare număr; dacă colecția e goală, nu se întâmplă nimic) și <code>3</code> (se afișează cel mai mare număr sau <code>GOL</code> dacă colecția e goală).",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte o operație.",
+  "iesire": "Programul va afișa pe ecran pentru fiecare operație de tip 3, pe câte o linie, rezultatul ei.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 200.000</code>",
+    "valorile sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "există cel puțin o operație de tip 3"
+  ],
+  "exemple": [
+    {
+      "in": "7\n1 5\n1 9\n3\n2\n3\n2\n3",
+      "out": "9\n5\nGOL"
+    }
+  ]
+}

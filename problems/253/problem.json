@@ -1,0 +1,30 @@
+{
+  "id": 253,
+  "titlu": "PalindromPrinȘtergeri",
+  "dificultate": "dificilă",
+  "capitol": "pd-diverse",
+  "fisier": "stergeri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "programare dinamică",
+    "palindrom",
+    "subșiruri"
+  ],
+  "poveste": "Comisia a primit un cuvânt și vrea să-l transforme în palindrom ștergând cât mai puține litere. Fiecare literă ștearsă e o literă care a suferit degeaba, iar Comisia nu suportă suferința fără rost.",
+  "cerinta": "Se dă un cuvânt format din litere mici. Determinați numărul minim de litere care trebuie șterse pentru ca literele rămase, în aceeași ordine, să formeze un palindrom.",
+  "intrare": "Fișierul de intrare <code>stergeri.in</code> conține cuvântul.",
+  "iesire": "Fișierul de ieșire <code>stergeri.out</code> va conține numărul minim de ștergeri.",
+  "restrictii": [
+    "cuvântul are între 1 și 3000 de litere",
+    "un cuvânt de o literă este palindrom. Și un cuvânt gol ar fi, dar nu-l lăsăm să existe."
+  ],
+  "exemple": [
+    {
+      "in": "infern",
+      "out": "3",
+      "expl": "Se șterg i, e și r și rămâne „nfn”."
+    }
+  ]
+}

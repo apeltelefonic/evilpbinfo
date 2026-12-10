@@ -1,0 +1,31 @@
+{
+  "id": 236,
+  "titlu": "PuncteleCritice",
+  "dificultate": "dificilă",
+  "capitol": "dfs",
+  "fisier": "critice",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "grafuri",
+    "DFS",
+    "puncte de articulație"
+  ],
+  "poveste": "Un demon este critic dacă, eliminându-l, unele camere ale iadului nu mai pot comunica între ele. Comisia vrea lista demonilor critici, ca să-i păzească. Sau ca să-i elimine. Încă nu s-a hotărât.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Un nod este punct de articulație dacă eliminarea lui (împreună cu muchiile incidente) mărește numărul de componente conexe ale grafului. Determinați punctele de articulație.",
+  "intrare": "Fișierul de intrare <code>critice.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>critice.out</code> va conține pe prima linie numărul punctelor de articulație, iar pe a doua linie punctele de articulație în ordine crescătoare, separate prin spații (linia poate fi goală).",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>",
+    "graful nu conține bucle sau muchii multiple și nu este neapărat conex"
+  ],
+  "exemple": [
+    {
+      "in": "5 5\n1 2\n2 3\n3 1\n3 4\n4 5",
+      "out": "2\n3 4",
+      "expl": "Fără nodul 3, nodurile 4 și 5 rămân izolate de 1 și 2. Fără nodul 4, nodul 5 rămâne singur."
+    }
+  ]
+}

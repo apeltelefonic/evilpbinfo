@@ -1,0 +1,29 @@
+{
+  "id": 242,
+  "titlu": "CelMaiMareImperiu",
+  "dificultate": "medie",
+  "capitol": "conexitate",
+  "fisier": "imperiu",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "grafuri",
+    "componente conexe"
+  ],
+  "poveste": "Comisia vrea să știe cât de mare e cel mai mare imperiu din iad și câte imperii au exact această mărime. Dacă sunt mai multe, va organiza un concurs între ele. Premiul e o ploaie de foc.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Determinați numărul de noduri al celei mai mari componente conexe și numărul de componente conexe care au acest număr de noduri.",
+  "intrare": "Fișierul de intrare <code>imperiu.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>imperiu.out</code> va conține două numere separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "7 4\n1 2\n2 3\n4 5\n5 6",
+      "out": "3 2",
+      "expl": "Componentele {1, 2, 3} și {4, 5, 6} au câte 3 noduri."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 254,
+  "titlu": "DrumuriPrinRuine",
+  "dificultate": "medie",
+  "capitol": "pd-diverse",
+  "fisier": "ruine",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "programare dinamică",
+    "matrice",
+    "numărare"
+  ],
+  "poveste": "Lucifer trebuie să traverseze ruinele unui oraș vechi, de la colțul din stânga-sus la colțul din dreapta-jos, mergând doar spre dreapta sau în jos. Unele zone sunt dărâmate. Vrea să știe câte trasee are la dispoziție, ca să aleagă cel mai pitoresc.",
+  "cerinta": "Se dă o hartă cu <code>n</code> linii și <code>m</code> coloane, formată din caracterele <code>.</code> (liber) și <code>#</code> (blocat). Determinați numărul de drumuri de la căsuța din stânga-sus la căsuța din dreapta-jos, mergând la fiecare pas o căsuță spre dreapta sau în jos și trecând doar prin căsuțe libere. Afișați rezultatul modulo 1.000.000.007.",
+  "intrare": "Fișierul de intrare <code>ruine.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> caractere.",
+  "iesire": "Fișierul de ieșire <code>ruine.out</code> va conține numărul de drumuri, modulo 1.000.000.007.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "dacă una dintre căsuțele de start sau de final e blocată, răspunsul e 0. Ghinion."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n...\n.#.\n...",
+      "out": "2",
+      "expl": "Se poate ocoli zona blocată prin dreapta sau prin stânga."
+    }
+  ]
+}

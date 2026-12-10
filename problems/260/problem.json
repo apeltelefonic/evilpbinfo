@@ -1,0 +1,30 @@
+{
+  "id": 260,
+  "titlu": "BărcileLuiCharon",
+  "dificultate": "medie",
+  "capitol": "greedy-diverse",
+  "fisier": "barci",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "greedy",
+    "sortare",
+    "doi pointeri"
+  ],
+  "poveste": "Charon trece sufletele peste Styx cu bărci mici: în fiecare barcă încap cel mult două suflete, iar greutatea lor totală nu poate depăși <code>L</code>. Comisia vrea cât mai puține drumuri, pentru că Charon e plătit la oră și e foarte lent.",
+  "cerinta": "Se dau <code>n</code> greutăți și o limită <code>L</code>; fiecare greutate este cel mult <code>L</code>. Într-o barcă se pot așeza unul sau două suflete, cu greutatea totală cel mult <code>L</code>. Determinați numărul minim de bărci necesare pentru toate sufletele.",
+  "intrare": "Fișierul de intrare <code>barci.in</code> conține pe prima linie numerele <code>n</code> și <code>L</code>, iar pe a doua linie cele <code>n</code> greutăți.",
+  "iesire": "Fișierul de ieșire <code>barci.out</code> va conține numărul minim de bărci.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ L ≤ 1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 6\n3 5 3 4",
+      "out": "3",
+      "expl": "Bărcile: {5}, {4}, {3, 3}."
+    }
+  ]
+}

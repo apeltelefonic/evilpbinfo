@@ -1,0 +1,33 @@
+{
+  "id": 234,
+  "titlu": "CerculVicios",
+  "dificultate": "medie",
+  "capitol": "dfs",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "grafuri",
+    "DFS",
+    "cicluri"
+  ],
+  "poveste": "Un cerc vicios în birocrația iadului apare când poți pleca de la un birou și să te întorci la el fără să treci de două ori pe același coridor. Comisia caută cercuri vicioase ca să le brevete.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii, fără bucle și fără muchii multiple. Determinați dacă graful conține cel puțin un ciclu.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Programul va afișa pe ecran <code>DA</code> dacă graful conține un ciclu și <code>NU</code> altfel.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4 3\n1 2\n2 3\n3 4",
+      "out": "NU"
+    },
+    {
+      "in": "4 4\n1 2\n2 3\n3 1\n3 4",
+      "out": "DA"
+    }
+  ]
+}

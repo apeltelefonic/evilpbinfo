@@ -1,0 +1,30 @@
+{
+  "id": 262,
+  "titlu": "TermeneleRatate",
+  "dificultate": "dificilă",
+  "capitol": "greedy-diverse",
+  "fisier": "termene",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "greedy",
+    "heap",
+    "planificare"
+  ],
+  "poveste": "Un demon are <code>n</code> sarcini. Fiecare durează un anumit timp și are un termen-limită. Lucrează la o singură sarcină odată, fără pauze și fără să o abandoneze la jumătate. Vrea să termine la timp cât mai multe sarcini. Pe celelalte le va pune pe seama colegilor.",
+  "cerinta": "Se dau <code>n</code> sarcini; sarcina <code>i</code> are durata <code>d<sub>i</sub></code> și termenul <code>e<sub>i</sub></code>. Sarcinile se execută una după alta, începând de la momentul 0, pe un singur „procesor”. O sarcină este făcută la timp dacă se termină la un moment cel mult egal cu termenul ei. Sarcinile alese se pot executa în orice ordine, iar celelalte se ignoră. Determinați numărul maxim de sarcini care pot fi făcute la timp.",
+  "intrare": "Fișierul de intrare <code>termene.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere <code>d e</code>.",
+  "iesire": "Fișierul de ieșire <code>termene.out</code> va conține numărul maxim de sarcini făcute la timp.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ d, e ≤ 1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4\n2 2\n1 3\n3 4\n2 5",
+      "out": "3",
+      "expl": "De exemplu, sarcinile 1, 2 și 4: se termină la momentele 2, 3 și 5."
+    }
+  ]
+}

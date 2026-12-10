@@ -1,0 +1,30 @@
+{
+  "id": 243,
+  "titlu": "ClanurileTareConexe",
+  "dificultate": "dificilă",
+  "capitol": "conexitate",
+  "fisier": "clanuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "grafuri orientate",
+    "componente tare conexe",
+    "Kosaraju"
+  ],
+  "poveste": "În iad, mesajele circulă doar într-un sens. Un clan este un grup maximal de demoni în care oricine poate trimite un mesaj (direct sau prin alții) oricui altcuiva din grup. Lucifer vrea să știe câte clanuri sunt și cât de mare e cel mai puternic.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce. Determinați numărul de componente tare conexe și numărul de noduri al celei mai mari dintre ele.",
+  "intrare": "Fișierul de intrare <code>clanuri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>: un arc de la <code>x</code> la <code>y</code>.",
+  "iesire": "Fișierul de ieșire <code>clanuri.out</code> va conține numărul de componente tare conexe și mărimea celei mai mari, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 5\n1 2\n2 3\n3 1\n3 4\n4 5",
+      "out": "3 3",
+      "expl": "Componentele sunt {1, 2, 3}, {4} și {5}."
+    }
+  ]
+}

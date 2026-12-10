@@ -1,0 +1,28 @@
+{
+  "id": 241,
+  "titlu": "PodurileLipsă",
+  "dificultate": "ușoară",
+  "capitol": "conexitate",
+  "fisier": "poduri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "grafuri",
+    "componente conexe"
+  ],
+  "poveste": "Profesorul Belzebut vrea ca toate imperiile iadului să fie unite, ca să le poată controla dintr-un singur birou. Va construi poduri, toate pornind din camera 1, pentru că acolo e biroul lui.",
+  "cerinta": "Se dă un graf neorientat cu <code>n</code> noduri și <code>m</code> muchii. Se adaugă muchii pentru ca graful să devină conex, astfel: pentru fiecare componentă conexă care nu conține nodul 1, se adaugă muchia dintre nodul 1 și cel mai mic nod al acelei componente. Afișați numărul de muchii adăugate și muchiile, în ordinea crescătoare a celui mai mic nod al componentei.",
+  "intrare": "Fișierul de intrare <code>poduri.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>poduri.out</code> va conține pe prima linie numărul <code>k</code> de muchii adăugate, apoi <code>k</code> linii de forma <code>1 x</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>0 ≤ m ≤ 200.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "6 3\n1 2\n2 3\n4 5",
+      "out": "2\n1 4\n1 6"
+    }
+  ]
+}
