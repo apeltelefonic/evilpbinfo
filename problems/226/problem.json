@@ -1,0 +1,35 @@
+{
+  "id": 226,
+  "titlu": "ExpresiaPostfixată",
+  "dificultate": "medie",
+  "capitol": "stive-cozi",
+  "fisier": "postfix",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "stivă",
+    "expresii",
+    "forma poloneză"
+  ],
+  "poveste": "Profesorul Belzebut scrie expresiile în forma poloneză postfixată, cu operatorul după operanzi. Spune că așa scria și el pe vremea când era polonez. Nimeni nu îndrăznește să-l contrazică.",
+  "cerinta": "Se dă o expresie aritmetică în formă postfixată, formată din numere naturale și operatorii <code>+</code>, <code>-</code> și <code>*</code>, separate prin câte un spațiu. Evaluați expresia. Într-o expresie postfixată, fiecare operator se aplică ultimelor două valori calculate (de exemplu, <code>3 4 + 2 *</code> înseamnă <code>(3 + 4) · 2</code>).",
+  "intrare": "Fișierul de intrare <code>postfix.in</code> conține expresia, pe o singură linie.",
+  "iesire": "Fișierul de ieșire <code>postfix.out</code> va conține valoarea expresiei.",
+  "restrictii": [
+    "expresia are cel mult <code>200.000</code> de elemente (numere și operatori)",
+    "numerele din expresie sunt cel mult <code>1.000.000.000</code>",
+    "expresia este corectă, iar toate valorile intermediare sunt cuprinse între <code>-10<sup>18</sup></code> și <code>10<sup>18</sup></code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 4 + 2 *",
+      "out": "14"
+    },
+    {
+      "in": "10 2 8 * - 3 +",
+      "out": "-3",
+      "expl": "10 - 2 · 8 + 3 = -3."
+    }
+  ]
+}

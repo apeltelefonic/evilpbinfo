@@ -1,0 +1,29 @@
+{
+  "id": 225,
+  "titlu": "StivaDeComenzi",
+  "dificultate": "ușoară",
+  "capitol": "stive-cozi",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "stivă",
+    "simulare"
+  ],
+  "poveste": "Dosarele damnaților se pun unul peste altul, într-un teanc. Funcționarul poate pune un dosar, poate lua dosarul de deasupra sau poate citi ce scrie pe el. Funcționarul e lent. Tu nu ai voie să fii.",
+  "cerinta": "Se simulează o stivă de numere întregi, inițial goală. Se dau <code>n</code> comenzi de trei tipuri: <code>push x</code> (se adaugă <code>x</code> în vârful stivei), <code>pop</code> (se elimină elementul din vârf; dacă stiva e goală, nu se întâmplă nimic) și <code>top</code> (se afișează elementul din vârf sau <code>GOALA</code> dacă stiva e goală).",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte o comandă.",
+  "iesire": "Programul va afișa pe ecran pentru fiecare comandă <code>top</code>, pe câte o linie, rezultatul ei.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "valorile <code>x</code> sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "există cel puțin o comandă <code>top</code>"
+  ],
+  "exemple": [
+    {
+      "in": "7\npush 3\npush 7\ntop\npop\ntop\npop\ntop",
+      "out": "7\n3\nGOALA"
+    }
+  ]
+}

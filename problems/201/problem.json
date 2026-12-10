@@ -1,0 +1,31 @@
+{
+  "id": 201,
+  "titlu": "SumaGeometrică",
+  "dificultate": "dificilă",
+  "capitol": "exponentiere",
+  "fisier": "geometrica",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "exponențiere rapidă",
+    "divide et impera",
+    "modulo"
+  ],
+  "poveste": "Comisia adună puterile unui număr: 1, apoi <code>a</code>, apoi <code>a²</code>, și tot așa, de un trilion de trilioane de ori. Formula cu împărțire nu merge mereu modulo. Comisia știe asta și a pus testul potrivit.",
+  "cerinta": "Se dau numerele naturale <code>a</code> și <code>n</code>. Calculați <code>(1 + a + a² + … + a<sup>n</sup>) mod 1.000.000.007</code>.",
+  "intrare": "Fișierul de intrare <code>geometrica.in</code> conține numerele <code>a</code> și <code>n</code>, separate printr-un spațiu.",
+  "iesire": "Fișierul de ieșire <code>geometrica.out</code> va conține restul cerut.",
+  "restrictii": [
+    "<code>0 ≤ a ≤ 1.000.000.000.000.000.000</code>",
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "împărțirea la <code>a - 1</code> e o idee bună până când <code>a - 1</code> se divide cu 1.000.000.007."
+  ],
+  "exemple": [
+    {
+      "in": "2 3",
+      "out": "15",
+      "expl": "1 + 2 + 4 + 8 = 15."
+    }
+  ]
+}

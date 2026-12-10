@@ -1,0 +1,31 @@
+{
+  "id": 205,
+  "titlu": "TrădăriDuble",
+  "dificultate": "dificilă",
+  "capitol": "divide-diverse",
+  "fisier": "tradari",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "divide et impera",
+    "sortare prin interclasare",
+    "numărare"
+  ],
+  "poveste": "Un suflet îl trădează pe altul aflat mai în spate în coadă dacă are de peste două ori mai multe păcate decât acesta. Lucifer vrea să numere trădările, ca să știe pe cine să promoveze.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi <code>a<sub>1</sub>, …, a<sub>n</sub></code>. Determinați numărul de perechi <code>(i, j)</code> cu <code>i &lt; j</code> și <code>a<sub>i</sub> &gt; 2 · a<sub>j</sub></code>.",
+  "intrare": "Fișierul de intrare <code>tradari.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>tradari.out</code> va conține numărul de perechi.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "cu 200.000 de elemente sunt 20 de miliarde de perechi. Lucifer nu le numără una câte una, și nici tu nu ar trebui."
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 3 2 3 1",
+      "out": "2",
+      "expl": "Perechile sunt (2, 5) și (4, 5): 3 &gt; 2 · 1."
+    }
+  ]
+}

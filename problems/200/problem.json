@@ -1,0 +1,36 @@
+{
+  "id": 200,
+  "titlu": "PutereaModuloMare",
+  "dificultate": "dificilă",
+  "capitol": "exponentiere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "exponențiere rapidă",
+    "__int128",
+    "înmulțire modulară"
+  ],
+  "poveste": "Lucifer ridică numere cu 18 cifre la puteri cu 18 cifre, modulo un număr cu 18 cifre. Nu pentru că trebuie, ci pentru că știe că <code>long long</code> nu-l poate ajuta.",
+  "cerinta": "Se dau trei numere naturale <code>a</code>, <code>b</code> și <code>m</code>. Calculați <code>a<sup>b</sup> mod m</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>a b m</code>, separate prin spații.",
+  "iesire": "Programul va afișa pe ecran restul cerut.",
+  "restrictii": [
+    "<code>0 ≤ a, b ≤ 1.000.000.000.000.000.000</code>",
+    "<code>1 ≤ m ≤ 1.000.000.000.000.000.000</code>",
+    "<code>0<sup>0</sup> = 1</code>, pentru că așa a decis Lucifer.",
+    "produsul a două resturi poate avea 36 de cifre. Caută un tip de date mai încăpător sau o înmulțire mai înțeleaptă."
+  ],
+  "exemple": [
+    {
+      "in": "2 10 1000",
+      "out": "24",
+      "expl": "2¹⁰ = 1024."
+    },
+    {
+      "in": "5 0 7",
+      "out": "1"
+    }
+  ]
+}

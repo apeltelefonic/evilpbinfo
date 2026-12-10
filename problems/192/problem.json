@@ -1,0 +1,30 @@
+{
+  "id": 192,
+  "titlu": "VânătoareaDePrime",
+  "dificultate": "ușoară",
+  "capitol": "functii",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "funcții",
+    "numere prime"
+  ],
+  "poveste": "Profesorul Belzebut organizează o vânătoare de numere prime. Fiecare elev scrie o funcție care spune dacă un număr e prim. Elevii cu funcții lente sunt folosiți pe post de momeală.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Determinați câte dintre ele sunt prime. Se recomandă scrierea unei funcții <code>prim(x)</code>.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran numărul de valori prime.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "numerele sunt cel mult <code>1.000.000.000</code>",
+    "0 și 1 nu sunt prime. Au încercat să se înscrie la vânătoare, dar au fost refuzați."
+  ],
+  "exemple": [
+    {
+      "in": "6\n1 2 9 13 25 97",
+      "out": "3",
+      "expl": "Numerele prime sunt 2, 13 și 97."
+    }
+  ]
+}

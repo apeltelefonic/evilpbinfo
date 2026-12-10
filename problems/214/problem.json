@@ -1,0 +1,28 @@
+{
+  "id": 214,
+  "titlu": "SortareaCuvintelor",
+  "dificultate": "medie",
+  "capitol": "cuvinte",
+  "fisier": "sortcuv",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "cuvinte",
+    "sortare",
+    "comparator"
+  ],
+  "poveste": "Comisia a primit un mesaj și vrea cuvintele ordonate. Mai întâi cele scurte, pentru că se citesc repede. Cele de aceeași lungime, alfabetic, pentru că așa e frumos. Sensul mesajului nu contează.",
+  "cerinta": "Se dă o linie formată din cuvinte din litere mici, separate prin câte un spațiu. Afișați cuvintele ordonate crescător după lungime, iar cuvintele de aceeași lungime în ordine alfabetică. Cuvintele care se repetă se afișează de câte ori apar.",
+  "intrare": "Fișierul de intrare <code>sortcuv.in</code> conține linia de text.",
+  "iesire": "Fișierul de ieșire <code>sortcuv.out</code> va conține cuvintele ordonate, separate prin câte un spațiu.",
+  "restrictii": [
+    "linia are cel mult <code>100.000</code> de caractere"
+  ],
+  "exemple": [
+    {
+      "in": "iadul e un loc foarte cald",
+      "out": "e un loc cald iadul foarte"
+    }
+  ]
+}

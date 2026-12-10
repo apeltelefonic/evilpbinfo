@@ -1,0 +1,28 @@
+{
+  "id": 215,
+  "titlu": "SubmulțimiPare",
+  "dificultate": "medie",
+  "capitol": "generari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "backtracking",
+    "submulțimi"
+  ],
+  "poveste": "Profesorul Belzebut formează echipe de demoni numerotați de la 1 la <code>n</code>. O echipă e acceptată doar dacă suma numerelor membrilor e pară. Echipele impare sunt trimise acasă, adică tot în iad.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Afișați toate submulțimile nevide ale mulțimii <code>{1, 2, …, n}</code> care au suma elementelor pară. Fiecare submulțime se afișează pe câte o linie, cu elementele în ordine crescătoare, iar submulțimile se afișează în ordine lexicografică.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran submulțimile cerute, câte una pe linie, cu elementele separate prin spații.",
+  "restrictii": [
+    "<code>2 ≤ n ≤ 10</code>",
+    "ordinea lexicografică: <code>1 2 3</code> vine înaintea lui <code>1 3</code>, care vine înaintea lui <code>2</code>."
+  ],
+  "exemple": [
+    {
+      "in": "3",
+      "out": "1 2 3\n1 3\n2"
+    }
+  ]
+}

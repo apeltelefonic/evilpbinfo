@@ -1,0 +1,28 @@
+{
+  "id": 208,
+  "titlu": "ComprimareaȚipetelor",
+  "dificultate": "ușoară",
+  "capitol": "caractere",
+  "fisier": "tipete",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "caractere",
+    "compresie",
+    "secvențe"
+  ],
+  "poveste": "Țipetele din iad ocupă prea mult spațiu pe disc. Comisia le comprimă: în loc de „aaaa” scrie „a4”. Țipetele scurte, de o singură literă, rămân cum sunt, din respect pentru minimalism.",
+  "cerinta": "Se dă un șir de litere mici. Înlocuiți fiecare secvență maximală de litere identice, de lungime cel puțin 2, cu litera urmată de lungimea secvenței. Literele care apar singure rămân neschimbate.",
+  "intrare": "Fișierul de intrare <code>tipete.in</code> conține șirul de caractere.",
+  "iesire": "Fișierul de ieșire <code>tipete.out</code> va conține șirul comprimat.",
+  "restrictii": [
+    "șirul are între 1 și <code>1.000.000</code> de litere mici"
+  ],
+  "exemple": [
+    {
+      "in": "aaabccdddd",
+      "out": "a3bc2d4"
+    }
+  ]
+}

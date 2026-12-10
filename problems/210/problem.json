@@ -1,0 +1,30 @@
+{
+  "id": 210,
+  "titlu": "CaesarDamnat",
+  "dificultate": "medie",
+  "capitol": "caractere",
+  "fisier": "caesar",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "caractere",
+    "criptare",
+    "frecvență"
+  ],
+  "poveste": "Un spion al Raiului a trimis un mesaj cifrat cu metoda lui Caesar: fiecare literă a fost mutată cu același număr de poziții în alfabet. Cheia nu se știe. Dar se știe că în mesajele Raiului litera cea mai frecventă e întotdeauna <code>e</code>. Raiul e previzibil.",
+  "cerinta": "Un text format din litere mici și spații a fost criptat astfel: fiecare literă a fost înlocuită cu litera aflată cu <code>k</code> poziții mai departe în alfabet, circular (după <code>z</code> urmează <code>a</code>); spațiile au rămas neschimbate. Valoarea lui <code>k</code> (<code>0 ≤ k ≤ 25</code>) nu este cunoscută. Se știe că în textul original litera <code>e</code> apare de strict mai multe ori decât orice altă literă. Afișați textul original.",
+  "intrare": "Fișierul de intrare <code>caesar.in</code> conține textul criptat, pe o singură linie.",
+  "iesire": "Fișierul de ieșire <code>caesar.out</code> va conține textul original.",
+  "restrictii": [
+    "textul are cel mult <code>100.000</code> de caractere",
+    "textul conține cel puțin o literă"
+  ],
+  "exemple": [
+    {
+      "in": "hwhuqd shghdsvd h dlfl",
+      "out": "eterna pedeapsa e aici",
+      "expl": "Cea mai frecventă literă din textul criptat este h, deci k = 3."
+    }
+  ]
+}

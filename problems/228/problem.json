@@ -1,0 +1,31 @@
+{
+  "id": 228,
+  "titlu": "HistogramaIadului",
+  "dificultate": "dificilă",
+  "capitol": "stive-cozi",
+  "fisier": "histograma",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "stivă",
+    "histogramă",
+    "arie maximă"
+  ],
+  "poveste": "Cazanele iadului stau în linie, lipite unul de altul, fiecare de altă înălțime. Lucifer vrea să agațe pe ele cel mai mare banner dreptunghiular posibil, cu mesajul „Bine ați venit”. Ironia e intenționată.",
+  "cerinta": "Se dau <code>n</code> numere naturale <code>h<sub>1</sub>, …, h<sub>n</sub></code>, înălțimile unor coloane de lățime 1 așezate una lângă alta. Determinați aria maximă a unui dreptunghi cu laturile paralele cu axele, aflat în întregime în interiorul coloanelor (cu baza pe linia de jos).",
+  "intrare": "Fișierul de intrare <code>histograma.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> înălțimi.",
+  "iesire": "Fișierul de ieșire <code>histograma.out</code> va conține aria maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "<code>0 ≤ h<sub>i</sub> ≤ 1.000.000.000</code>",
+    "aria poate depăși cu mult limitele lui <code>int</code>."
+  ],
+  "exemple": [
+    {
+      "in": "6\n2 1 5 6 2 3",
+      "out": "10",
+      "expl": "Dreptunghiul de înălțime 5 peste coloanele 3 și 4."
+    }
+  ]
+}

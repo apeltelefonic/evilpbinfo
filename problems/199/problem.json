@@ -1,0 +1,29 @@
+{
+  "id": 199,
+  "titlu": "PalindromRecursiv",
+  "dificultate": "ușoară",
+  "capitol": "recursivitate",
+  "fisier": "palindrom",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "recursivitate",
+    "șiruri de caractere",
+    "palindrom"
+  ],
+  "poveste": "Un cuvânt-palindrom se citește la fel în ambele sensuri. Demonii le folosesc ca parole, pentru că nu contează din ce parte intri în iad.",
+  "cerinta": "Se dau <code>q</code> cuvinte formate din litere mici. Pentru fiecare cuvânt, afișați <code>DA</code> dacă este palindrom și <code>NU</code> altfel. Se recomandă o funcție recursivă care compară primul și ultimul caracter, apoi verifică restul cuvântului.",
+  "intrare": "Fișierul de intrare <code>palindrom.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte un cuvânt.",
+  "iesire": "Fișierul de ieșire <code>palindrom.out</code> va conține <code>q</code> linii, pe fiecare <code>DA</code> sau <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 1000</code>",
+    "fiecare cuvânt are între 1 și 1000 de litere"
+  ],
+  "exemple": [
+    {
+      "in": "3\ncojoc\niad\na",
+      "out": "DA\nNU\nDA"
+    }
+  ]
+}

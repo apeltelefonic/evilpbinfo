@@ -1,0 +1,30 @@
+{
+  "id": 195,
+  "titlu": "SuperPrime",
+  "dificultate": "medie",
+  "capitol": "functii",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "funcții",
+    "numere prime",
+    "cifre"
+  ],
+  "poveste": "Un număr este super-prim dacă rămâne prim oricât de multe cifre i-ai tăia de la coadă. Asemenea suflete rezistă la orice tortură. Sunt foarte puține. Comisia le ține sub observație.",
+  "cerinta": "Un număr natural este super-prim dacă toate prefixele sale sunt numere prime (prefixele lui <code>2393</code> sunt <code>2</code>, <code>23</code>, <code>239</code> și <code>2393</code>). Se dau <code>n</code> numere naturale. Determinați câte dintre ele sunt super-prime.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran numărul de valori super-prime.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "numerele sunt cel mult <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n2393 29 1 37 4",
+      "out": "3",
+      "expl": "2393, 29 și 37 sunt super-prime."
+    }
+  ]
+}

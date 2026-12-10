@@ -1,0 +1,31 @@
+{
+  "id": 219,
+  "titlu": "CuvântulDinGrilă",
+  "dificultate": "dificilă",
+  "capitol": "backtracking-diverse",
+  "fisier": "grila",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "backtracking",
+    "matrice",
+    "cuvinte"
+  ],
+  "poveste": "Profesorul Belzebut ascunde cuvinte într-o grilă de litere. Un cuvânt se poate citi mergând din căsuță în căsuță vecină, fără să treci de două ori prin aceeași căsuță. Elevii caută cuvinte. Profesorul caută elevi care renunță.",
+  "cerinta": "Se dă o grilă cu <code>n</code> linii și <code>m</code> coloane de litere mici și <code>q</code> cuvinte. Pentru fiecare cuvânt, determinați dacă poate fi obținut pornind dintr-o căsuță și trecând succesiv în căsuțe vecine (sus, jos, stânga, dreapta), fără a folosi o căsuță de mai multe ori, citind literele în ordinea parcurgerii.",
+  "intrare": "Fișierul de intrare <code>grila.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> litere (fără spații), apoi numărul <code>q</code> și <code>q</code> cuvinte, câte unul pe linie.",
+  "iesire": "Fișierul de ieșire <code>grila.out</code> va conține <code>q</code> linii, pe fiecare <code>DA</code> sau <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 6</code>",
+    "<code>1 ≤ q ≤ 20</code>",
+    "fiecare cuvânt are între 1 și 10 litere"
+  ],
+  "exemple": [
+    {
+      "in": "3 4\niadu\nxlrp\ncazn\n4\niad\ndur\nlac\niadul",
+      "out": "DA\nNU\nDA\nNU",
+      "expl": "Pentru „lac”: l (2, 2), a (3, 2), c (3, 1). Pentru „dur”, din u nu se poate ajunge la r."
+    }
+  ]
+}

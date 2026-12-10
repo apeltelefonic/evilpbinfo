@@ -1,0 +1,28 @@
+{
+  "id": 204,
+  "titlu": "NumărareaÎnSortat",
+  "dificultate": "ușoară",
+  "capitol": "divide-diverse",
+  "fisier": "numarare",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "divide et impera",
+    "căutare binară"
+  ],
+  "poveste": "Registrul damnaților e sortat. Comisia întreabă de câte ori apare un anumit păcat. De sute de mii de ori. Parcurgerea registrului de fiecare dată e o pedeapsă și pentru Comisie.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi, sortat crescător (nu neapărat strict), și <code>q</code> întrebări. Pentru fiecare întrebare se dă un număr <code>x</code>; afișați de câte ori apare <code>x</code> în vector.",
+  "intrare": "Fișierul de intrare <code>numarare.in</code> conține pe prima linie numărul <code>n</code>, pe a doua linie cele <code>n</code> elemente, pe a treia linie numărul <code>q</code>, iar pe a patra linie cele <code>q</code> valori.",
+  "iesire": "Fișierul de ieșire <code>numarare.out</code> va conține răspunsurile, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "7\n1 2 2 2 5 7 7\n3\n2 7 4",
+      "out": "3 2 0"
+    }
+  ]
+}

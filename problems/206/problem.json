@@ -1,0 +1,31 @@
+{
+  "id": 206,
+  "titlu": "CeiMaiApropiațiDamnați",
+  "dificultate": "concurs",
+  "capitol": "divide-diverse",
+  "fisier": "apropiati",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "divide et impera",
+    "geometrie",
+    "cea mai apropiată pereche"
+  ],
+  "poveste": "Pe câmpia iadului stau <code>n</code> suflete. Cele mai apropiate două vor fi legate cu un lanț scurt, ca să se enerveze reciproc pentru eternitate. Care e distanța dintre ele?",
+  "cerinta": "Se dau <code>n</code> puncte în plan, cu coordonate întregi. Determinați pătratul celei mai mici distanțe dintre două puncte (pentru punctele <code>(x1, y1)</code> și <code>(x2, y2)</code>, pătratul distanței este <code>(x1 - x2)² + (y1 - y2)²</code>). Pot exista puncte care coincid.",
+  "intrare": "Fișierul de intrare <code>apropiati.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere întregi <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>apropiati.out</code> va conține pătratul distanței minime.",
+  "restrictii": [
+    "<code>2 ≤ n ≤ 100.000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "compararea tuturor perechilor face cinci miliarde de calcule. Sufletele se plictisesc mai repede de atât."
+  ],
+  "exemple": [
+    {
+      "in": "4\n0 0\n5 5\n1 2\n7 7",
+      "out": "5",
+      "expl": "Punctele (0, 0) și (1, 2) sunt la distanța √5."
+    }
+  ]
+}

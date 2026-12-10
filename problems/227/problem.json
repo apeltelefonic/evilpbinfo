@@ -1,0 +1,30 @@
+{
+  "id": 227,
+  "titlu": "CerculMorții",
+  "dificultate": "medie",
+  "capitol": "stive-cozi",
+  "fisier": "cerc",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "coadă",
+    "simulare",
+    "Josephus"
+  ],
+  "poveste": "Cei <code>n</code> condamnați stau în cerc, numerotați de la 1 la <code>n</code>. Demonul numără de la 1 la <code>k</code> începând cu primul, iar cel la care se oprește iese din cerc. Apoi numărătoarea reîncepe de la următorul. Comisia vrea ordinea exactă a ieșirilor, pentru acte.",
+  "cerinta": "Persoanele numerotate de la 1 la <code>n</code> stau în cerc, în ordine. Pornind de la persoana 1, se numără <code>k</code> persoane (persoana de la care se pornește este prima numărată), iar persoana a <code>k</code>-a este eliminată. Numărătoarea continuă de la persoana următoare celei eliminate. Afișați ordinea în care sunt eliminate toate persoanele.",
+  "intrare": "Fișierul de intrare <code>cerc.in</code> conține numerele <code>n</code> și <code>k</code>, separate printr-un spațiu.",
+  "iesire": "Fișierul de ieșire <code>cerc.out</code> va conține numerele persoanelor, în ordinea eliminării, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 5000</code>",
+    "<code>1 ≤ k ≤ 1000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 2",
+      "out": "2 4 1 5 3",
+      "expl": "Se elimină 2, apoi 4, apoi 1 (după 5), apoi 5 (după 3), iar 3 rămâne ultimul."
+    }
+  ]
+}

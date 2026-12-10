@@ -1,0 +1,28 @@
+{
+  "id": 211,
+  "titlu": "CâteCuvinte",
+  "dificultate": "ușoară",
+  "capitol": "cuvinte",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "cuvinte",
+    "numărare"
+  ],
+  "poveste": "Profesorul Belzebut plătește copiștii iadului la cuvânt. Copiștii pun semne de punctuație peste tot, sperând să fie plătiți și pentru ele. Nu vor fi.",
+  "cerinta": "Se dă un text pe o singură linie. Un cuvânt este o secvență maximală de litere (mari sau mici ale alfabetului englez). Orice alt caracter separă cuvintele. Determinați numărul de cuvinte din text.",
+  "intrare": "Programul citește de la tastatură textul, pe o singură linie.",
+  "iesire": "Programul va afișa pe ecran numărul de cuvinte.",
+  "restrictii": [
+    "textul are cel mult <code>100.000</code> de caractere"
+  ],
+  "exemple": [
+    {
+      "in": "Ana, are... 3 mere!!",
+      "out": "3",
+      "expl": "Cuvintele sunt Ana, are și mere. 3 nu e cuvânt, e cifră, și e foarte supărată."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": 216,
+  "titlu": "VeciniDepărtați",
+  "dificultate": "medie",
+  "capitol": "generari",
+  "fisier": "vecini",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "backtracking",
+    "permutări"
+  ],
+  "poveste": "Demonii numerotați de la 1 la <code>n</code> trebuie așezați pe un rând. Doi demoni cu numere consecutive nu suportă să stea unul lângă altul: încep să se certe pe cine e mai mare. Comisia vrea toate așezările pașnice.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Afișați, în ordine lexicografică, toate permutările mulțimii <code>{1, 2, …, n}</code> în care oricare două elemente vecine diferă prin cel puțin 2. Dacă nu există nicio astfel de permutare, afișați <code>NU EXISTA</code>.",
+  "intrare": "Fișierul de intrare <code>vecini.in</code> conține numărul natural <code>n</code>.",
+  "iesire": "Fișierul de ieșire <code>vecini.out</code> va conține permutările cerute, câte una pe linie, cu elementele separate prin spații, sau mesajul <code>NU EXISTA</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 8</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4",
+      "out": "2 4 1 3\n3 1 4 2"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 196,
+  "titlu": "ProdusulCifrelorNenule",
+  "dificultate": "ușoară",
+  "capitol": "recursivitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "recursivitate",
+    "cifre"
+  ],
+  "poveste": "Profesorul Belzebut înmulțește cifrele unui număr, dar sare peste zerouri, pentru că zero îi strică tot produsul. E singurul lucru pe care nu îl suportă să fie stricat.",
+  "cerinta": "Se dau <code>q</code> numere naturale nenule. Pentru fiecare, afișați produsul cifrelor sale nenule. Se recomandă o funcție recursivă.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, iar pe a doua linie <code>q</code> numere naturale nenule.",
+  "iesire": "Programul va afișa pe ecran răspunsurile, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "2\n1203 99",
+      "out": "6 81",
+      "expl": "1 · 2 · 3 = 6 și 9 · 9 = 81."
+    }
+  ]
+}

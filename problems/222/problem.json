@@ -1,0 +1,31 @@
+{
+  "id": 222,
+  "titlu": "CelMaiÎndepărtat",
+  "dificultate": "ușoară",
+  "capitol": "struct",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "struct",
+    "puncte",
+    "maxim"
+  ],
+  "poveste": "Sufletele rătăcesc pe câmpia iadului. Cel care a ajuns cel mai departe de poarta centrală (originea) e considerat evadat și primește o pedeapsă exemplară. Și un premiu pentru efort, din care se pedepsește singur.",
+  "cerinta": "Se dau <code>n</code> puncte în plan, cu coordonate întregi. Determinați punctul aflat la cea mai mare distanță de originea <code>(0, 0)</code>. Dacă sunt mai multe, alegeți-l pe primul în ordinea citirii. Se recomandă folosirea unei structuri <code>struct</code> pentru puncte.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere întregi <code>x y</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de ordine al punctului (de la 1) și coordonatele lui, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "<code>sqrt</code> nu e necesar. Distanțele se pot compara și la pătrat, fără zecimale trădătoare."
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 2\n-3 0\n2 2",
+      "out": "2 -3 0",
+      "expl": "Pătratele distanțelor sunt 5, 9 și 8."
+    }
+  ]
+}

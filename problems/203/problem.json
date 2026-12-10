@@ -1,0 +1,29 @@
+{
+  "id": 203,
+  "titlu": "MaximulȘiMinimulÎmpărțite",
+  "dificultate": "ușoară",
+  "capitol": "divide-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "divide et impera",
+    "minim",
+    "maxim"
+  ],
+  "poveste": "Profesorul Belzebut nu caută maximul și minimul cum ar face un om normal. Împarte vectorul în două, își trimite asistenții în fiecare jumătate, apoi compară rezultatele. Asistenții nu sunt plătiți.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Folosind metoda <i>divide et impera</i>, determinați valoarea maximă și valoarea minimă din vector.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran valoarea maximă și valoarea minimă, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n3 9 -2 9 4",
+      "out": "9 -2"
+    }
+  ]
+}

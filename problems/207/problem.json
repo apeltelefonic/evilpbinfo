@@ -1,0 +1,28 @@
+{
+  "id": 207,
+  "titlu": "InversareaLiterelor",
+  "dificultate": "ușoară",
+  "capitol": "caractere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "caractere",
+    "litere mari și mici"
+  ],
+  "poveste": "Profesorul Belzebut a scris un mesaj cu Caps Lock apăsat pe jumătate. Acum literele mari sunt mici și invers. Reparați mesajul înainte să-l citească cineva important.",
+  "cerinta": "Se dă un text pe o singură linie. Transformați fiecare literă mică în literă mare și fiecare literă mare în literă mică. Celelalte caractere rămân neschimbate.",
+  "intrare": "Programul citește de la tastatură textul, pe o singură linie.",
+  "iesire": "Programul va afișa pe ecran textul transformat.",
+  "restrictii": [
+    "textul are cel mult <code>100.000</code> de caractere",
+    "conține doar litere ale alfabetului englez, cifre, spații și semne de punctuație"
+  ],
+  "exemple": [
+    {
+      "in": "Iadul E Cald, 666!",
+      "out": "iADUL e cALD, 666!"
+    }
+  ]
+}

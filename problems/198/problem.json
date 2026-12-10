@@ -1,0 +1,29 @@
+{
+  "id": 198,
+  "titlu": "CombinăriRecursive",
+  "dificultate": "medie",
+  "capitol": "recursivitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "recursivitate",
+    "combinări",
+    "memoizare"
+  ],
+  "poveste": "Lucifer vrea să știe în câte feluri poate alege <code>k</code> suflete din <code>n</code>. Folosește formula recursivă a triunghiului lui Pascal. Fără memorie, formula rulează până la sfârșitul lumii. Lucifer a încercat. Lumea încă există, deci nu a terminat.",
+  "cerinta": "Se dau <code>q</code> întrebări de forma <code>n k</code>. Pentru fiecare, afișați numărul de combinări <code>C(n, k)</code>, știind că <code>C(n, 0) = C(n, n) = 1</code> și <code>C(n, k) = C(n-1, k-1) + C(n-1, k)</code> pentru <code>0 &lt; k &lt; n</code>.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere <code>n k</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare valoarea <code>C(n, k)</code>.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>0 ≤ k ≤ n ≤ 60</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n5 2\n10 0\n60 30",
+      "out": "10\n1\n118264581564861424"
+    }
+  ]
+}

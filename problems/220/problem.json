@@ -1,0 +1,28 @@
+{
+  "id": 220,
+  "titlu": "PartițiiDistincte",
+  "dificultate": "medie",
+  "capitol": "backtracking-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "backtracking",
+    "partiții"
+  ],
+  "poveste": "Comisia împarte <code>n</code> suflete în grupuri, fiecare grup de altă mărime. Două grupuri de aceeași mărime ar putea deveni prietene, iar prietenia e interzisă în iad.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Afișați toate modurile de a-l scrie pe <code>n</code> ca sumă de numere naturale nenule distincte. Fiecare mod se scrie pe câte o linie, cu termenii în ordine descrescătoare, iar modurile se afișează în ordine lexicografică descrescătoare.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran descompunerile, câte una pe linie, cu termenii separați prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 40</code>",
+    "și <code>n</code> singur este o descompunere. Una tristă, dar validă."
+  ],
+  "exemple": [
+    {
+      "in": "6",
+      "out": "6\n5 1\n4 2\n3 2 1"
+    }
+  ]
+}

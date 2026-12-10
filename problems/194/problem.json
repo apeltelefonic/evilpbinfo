@@ -1,0 +1,35 @@
+{
+  "id": 194,
+  "titlu": "SumaFracțiilor",
+  "dificultate": "medie",
+  "capitol": "functii",
+  "fisier": "fractii",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "funcții",
+    "fracții",
+    "cmmdc"
+  ],
+  "poveste": "Lucifer adună fracții de suflet. O jumătate de suflet aici, o treime acolo. La final vrea rezultatul sub formă de fracție ireductibilă, pentru că fracțiile reductibile îl fac să se simtă ineficient.",
+  "cerinta": "Se dau <code>n</code> fracții <code>a/b</code>. Calculați suma lor și afișați-o ca fracție ireductibilă <code>p/q</code>. Dacă suma este un număr întreg, se afișează tot sub forma <code>p/1</code>.",
+  "intrare": "Fișierul de intrare <code>fractii.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere naturale <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>fractii.out</code> va conține fracția ireductibilă, în forma <code>p/q</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100</code>",
+    "<code>1 ≤ a ≤ 1000</code>",
+    "<code>1 ≤ b ≤ 20</code>",
+    "aduceți la același numitor cu grijă: Lucifer a ales numitorii ca să crească repede."
+  ],
+  "exemple": [
+    {
+      "in": "2\n1 2\n2 3",
+      "out": "7/6"
+    },
+    {
+      "in": "3\n1 2\n1 3\n1 6",
+      "out": "1/1"
+    }
+  ]
+}

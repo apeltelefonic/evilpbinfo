@@ -1,0 +1,30 @@
+{
+  "id": 197,
+  "titlu": "FuncțiaJumătăților",
+  "dificultate": "dificilă",
+  "capitol": "recursivitate",
+  "fisier": "jumatati",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "recursivitate",
+    "memoizare"
+  ],
+  "poveste": "Comisia a definit o funcție care se cheamă pe ea însăși de două ori, pe jumătate și pe o treime. Pentru numere mici e drăguță. Pentru numere cu 18 cifre devine un monstru. Exact ca membrii Comisiei.",
+  "cerinta": "Se definește funcția <code>f(0) = 1</code> și <code>f(n) = f([n/2]) + f([n/3])</code> pentru <code>n ≥ 1</code>, unde <code>[x]</code> este partea întreagă. Se dau <code>q</code> numere naturale. Pentru fiecare număr <code>n</code>, afișați <code>f(n)</code>.",
+  "intrare": "Fișierul de intrare <code>jumatati.in</code> conține pe prima linie numărul <code>q</code>, iar pe a doua linie <code>q</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>jumatati.out</code> va conține valorile <code>f(n)</code>, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100</code>",
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "recursivitatea directă recalculează aceleași valori de foarte multe ori. Comisia s-a gândit că ar fi amuzant."
+  ],
+  "exemple": [
+    {
+      "in": "4\n0 1 2 6",
+      "out": "1 2 3 7",
+      "expl": "f(1) = f(0) + f(0) = 2, f(2) = f(1) + f(0) = 3, f(6) = f(3) + f(2) = 4 + 3 = 7."
+    }
+  ]
+}

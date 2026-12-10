@@ -1,0 +1,28 @@
+{
+  "id": 213,
+  "titlu": "CuvântulVocalic",
+  "dificultate": "ușoară",
+  "capitol": "cuvinte",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "cuvinte",
+    "vocale"
+  ],
+  "poveste": "Lucifer adoră cuvintele cu multe vocale. Spune că sună ca un țipăt lung: „aaaiiieeeuuu”. Caută cel mai țipător cuvânt din fiecare text.",
+  "cerinta": "Se dă un text pe o singură linie, care conține cel puțin un cuvânt. Un cuvânt este o secvență maximală de litere. Afișați cuvântul cu cele mai multe vocale (<code>a, e, i, o, u</code>, mari sau mici). Dacă sunt mai multe, afișați-l pe primul.",
+  "intrare": "Programul citește de la tastatură textul, pe o singură linie.",
+  "iesire": "Programul va afișa pe ecran cuvântul cerut.",
+  "restrictii": [
+    "textul are cel mult <code>100.000</code> de caractere"
+  ],
+  "exemple": [
+    {
+      "in": "Diavolul a ocupat iadul",
+      "out": "Diavolul",
+      "expl": "Diavolul are 4 vocale, ocupat și iadul au câte 3."
+    }
+  ]
+}

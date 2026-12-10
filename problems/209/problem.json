@@ -1,0 +1,31 @@
+{
+  "id": 209,
+  "titlu": "NumereleDinText",
+  "dificultate": "medie",
+  "capitol": "caractere",
+  "fisier": "numere",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "caractere",
+    "cifre",
+    "extragere numere"
+  ],
+  "poveste": "Lucifer a primit un raport scris de mână, plin de cifre amestecate printre cuvinte. Vrea suma tuturor numerelor din raport, ca să știe câte suflete a pierdut prin birocrație.",
+  "cerinta": "Se dă un text pe o singură linie. Un număr din text este o secvență maximală de cifre consecutive (de exemplu, în <code>ab12c034</code> apar numerele 12 și 34). Afișați suma tuturor numerelor din text. Dacă textul nu conține cifre, afișați 0.",
+  "intrare": "Fișierul de intrare <code>numere.in</code> conține textul, pe o singură linie.",
+  "iesire": "Fișierul de ieșire <code>numere.out</code> va conține suma numerelor.",
+  "restrictii": [
+    "textul are cel mult <code>100.000</code> de caractere",
+    "fiecare număr are cel mult 9 cifre (fără a număra zerourile de la început)",
+    "zerourile de la început nu schimbă valoarea: <code>007</code> înseamnă 7. James Bond e și el în iad."
+  ],
+  "exemple": [
+    {
+      "in": "Am 3 cazane si 25 de demoni, plus 007 spioni.",
+      "out": "35",
+      "expl": "3 + 25 + 7 = 35."
+    }
+  ]
+}

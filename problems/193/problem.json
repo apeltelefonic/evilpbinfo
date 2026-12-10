@@ -1,0 +1,32 @@
+{
+  "id": 193,
+  "titlu": "PalindromInBază",
+  "dificultate": "medie",
+  "capitol": "functii",
+  "fisier": "baza",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "funcții",
+    "baze de numerație",
+    "palindrom"
+  ],
+  "poveste": "În iad nu se numără în baza 10. Fiecare cerc are baza lui. Comisia caută numerele care arată la fel citite din ambele părți în baza cercului curent. Le consideră suspecte.",
+  "cerinta": "Se dau o bază <code>b</code> și <code>n</code> numere naturale. Determinați câte dintre numere sunt palindromuri când sunt scrise în baza <code>b</code>.",
+  "intrare": "Fișierul de intrare <code>baza.in</code> conține pe prima linie numerele <code>n</code> și <code>b</code>, iar pe a doua linie <code>n</code> numere naturale (scrise în baza 10).",
+  "iesire": "Fișierul de ieșire <code>baza.out</code> va conține numărul de palindromuri în baza <code>b</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>2 ≤ b ≤ 36</code>",
+    "numerele sunt cel mult <code>1.000.000.000.000.000.000</code>",
+    "numărul 0 se scrie cu o singură cifră, deci este palindrom în orice bază."
+  ],
+  "exemple": [
+    {
+      "in": "4 2\n5 6 7 9",
+      "out": "3",
+      "expl": "În baza 2: 101, 110, 111, 1001. Doar 110 nu e palindrom."
+    }
+  ]
+}

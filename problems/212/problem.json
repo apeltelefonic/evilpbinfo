@@ -1,0 +1,27 @@
+{
+  "id": 212,
+  "titlu": "CuvinteÎntoarse",
+  "dificultate": "ușoară",
+  "capitol": "cuvinte",
+  "fisier": "intoarse",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "cuvinte",
+    "inversare"
+  ],
+  "poveste": "Comisia scrie fiecare cuvânt de-a-ndoaselea, ca să nu poată fi citit de îngerii care trag cu ochiul. Ordinea cuvintelor și semnele de punctuație rămân pe loc, că doar nu sunt nebuni.",
+  "cerinta": "Se dă un text pe o singură linie. Un cuvânt este o secvență maximală de litere. Inversați literele fiecărui cuvânt, lăsând toate celelalte caractere pe pozițiile lor.",
+  "intrare": "Fișierul de intrare <code>intoarse.in</code> conține textul, pe o singură linie.",
+  "iesire": "Fișierul de ieșire <code>intoarse.out</code> va conține textul transformat.",
+  "restrictii": [
+    "textul are cel mult <code>100.000</code> de caractere"
+  ],
+  "exemple": [
+    {
+      "in": "Iadul e cald.",
+      "out": "ludaI e dlac."
+    }
+  ]
+}

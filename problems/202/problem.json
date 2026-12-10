@@ -1,0 +1,32 @@
+{
+  "id": 202,
+  "titlu": "DrumuriDeLungimeK",
+  "dificultate": "concurs",
+  "capitol": "exponentiere",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "exponențiere rapidă",
+    "matrice",
+    "grafuri"
+  ],
+  "poveste": "În iad sunt <code>n</code> camere legate prin coridoare cu sens unic. Un suflet pleacă din camera 1 și face exact <code>k</code> pași. Câte trasee diferite îl pot duce în camera <code>n</code>? Pasul <code>k</code> are 18 cifre. Sufletul are timp.",
+  "cerinta": "Se dă un graf orientat cu <code>n</code> noduri și <code>m</code> arce (pot exista bucle, dar nu arce duplicate). Determinați numărul de drumuri (nu neapărat elementare) de lungime exact <code>k</code> de la nodul 1 la nodul <code>n</code>, modulo 1.000.000.007. Lungimea unui drum este numărul de arce parcurse.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n m k</code>, apoi <code>m</code> linii cu câte două numere <code>x y</code>, reprezentând un arc de la <code>x</code> la <code>y</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de drumuri, modulo 1.000.000.007.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 50</code>",
+    "<code>0 ≤ m ≤ n²</code>",
+    "<code>0 ≤ k ≤ 1.000.000.000.000.000.000</code>",
+    "pentru <code>k = 0</code>, există un singur drum de lungime 0 de la un nod la el însuși (și niciunul la alt nod)."
+  ],
+  "exemple": [
+    {
+      "in": "2 4 3\n1 1\n1 2\n2 1\n2 2",
+      "out": "4",
+      "expl": "Orice șir de 3 pași care se termină în nodul 2 este valid: 1→1→1→2, 1→1→2→2, 1→2→1→2, 1→2→2→2."
+    }
+  ]
+}

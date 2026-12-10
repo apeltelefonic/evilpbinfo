@@ -1,0 +1,31 @@
+{
+  "id": 224,
+  "titlu": "OreleDeChin",
+  "dificultate": "medie",
+  "capitol": "struct",
+  "fisier": "chin",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "struct",
+    "intervale",
+    "sortare"
+  ],
+  "poveste": "Programul de tortură al zilei e scris pe bucăți de hârtie, de mai mulți demoni care nu vorbesc între ei. Intervalele se suprapun. Lucifer vrea să știe câte minute din zi se chinuie cineva, ca să plătească orele suplimentare.",
+  "cerinta": "Se dau <code>n</code> intervale de timp din aceeași zi, fiecare de forma <code>hh:mm hh:mm</code> (ora de început și ora de sfârșit, cu începutul strict înaintea sfârșitului). Determinați numărul total de minute acoperite de cel puțin un interval. Un interval de la 08:00 la 09:30 acoperă 90 de minute.",
+  "intrare": "Fișierul de intrare <code>chin.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte un interval.",
+  "iesire": "Fișierul de ieșire <code>chin.out</code> va conține numărul total de minute.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "orele sunt între <code>00:00</code> și <code>23:59</code>",
+    "intervalele care doar se ating nu se suprapun, dar nici nu lasă pauză. Demonii nu au pauză."
+  ],
+  "exemple": [
+    {
+      "in": "3\n08:00 09:30\n09:00 10:00\n13:15 13:45",
+      "out": "150",
+      "expl": "De la 08:00 la 10:00 sunt 120 de minute, plus 30 de minute după-amiaza."
+    }
+  ]
+}
