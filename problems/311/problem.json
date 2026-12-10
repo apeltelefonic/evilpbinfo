@@ -1,0 +1,31 @@
+{
+  "id": 311,
+  "titlu": "PunctulÎnPoligon",
+  "dificultate": "dificilă",
+  "capitol": "geometrie",
+  "fisier": "punct",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "geometrie",
+    "punct în poligon",
+    "raza"
+  ],
+  "poveste": "Comisia a trasat granița unei parcele de iad și vrea să știe, pentru fiecare suflet, dacă e înăuntru (deci al Comisiei), afară (deci al altcuiva) sau exact pe graniță (caz în care e tăiat în două, ca să fie corect).",
+  "cerinta": "Se dă un poligon simplu cu <code>n</code> vârfuri cu coordonate întregi, în ordinea parcurgerii conturului, și <code>q</code> puncte. Pentru fiecare punct, afișați <code>INTERIOR</code>, <code>EXTERIOR</code> sau <code>FRONTIERA</code>.",
+  "intrare": "Fișierul de intrare <code>punct.in</code> conține pe prima linie numerele <code>n</code> și <code>q</code>, apoi <code>n</code> linii cu vârfurile poligonului și <code>q</code> linii cu punctele, fiecare dat prin două numere întregi <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>punct.out</code> va conține <code>q</code> linii, pe fiecare unul dintre cele trei mesaje.",
+  "restrictii": [
+    "<code>3 ≤ n ≤ 1000</code>",
+    "<code>1 ≤ q ≤ 1000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "poligonul nu este neapărat convex. Comisia nu e convexă deloc."
+  ],
+  "exemple": [
+    {
+      "in": "4 3\n0 0\n4 0\n4 4\n0 4\n2 2\n4 2\n5 5",
+      "out": "INTERIOR\nFRONTIERA\nEXTERIOR"
+    }
+  ]
+}

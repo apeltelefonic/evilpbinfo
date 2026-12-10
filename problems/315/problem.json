@@ -1,0 +1,29 @@
+{
+  "id": 315,
+  "titlu": "SectaIndependentă",
+  "dificultate": "dificilă",
+  "capitol": "pd-avansata",
+  "fisier": "secta",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "programare dinamică pe arbori",
+    "mulțime independentă"
+  ],
+  "poveste": "Profesorul Belzebut vrea să formeze o sectă din demonii ierarhiei, cât mai puternică. Problema: niciun demon nu acceptă să fie în aceeași sectă cu șeful lui direct. Ego-ul în iad e o resursă regenerabilă.",
+  "cerinta": "Se dă un arbore cu <code>n</code> noduri; fiecare nod are o valoare naturală. Alegeți o mulțime de noduri astfel încât nicio muchie să nu aibă ambele capete alese și suma valorilor nodurilor alese să fie maximă. Afișați această sumă.",
+  "intrare": "Fișierul de intrare <code>secta.in</code> conține pe prima linie numărul <code>n</code>, pe a doua linie cele <code>n</code> valori, apoi <code>n - 1</code> linii cu câte două numere <code>x y</code>: muchiile arborelui.",
+  "iesire": "Fișierul de ieșire <code>secta.out</code> va conține suma maximă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "valorile sunt cel mult <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 2 3 4 5\n1 2\n1 3\n3 4\n3 5",
+      "out": "11",
+      "expl": "Se aleg nodurile 2, 4 și 5."
+    }
+  ]
+}

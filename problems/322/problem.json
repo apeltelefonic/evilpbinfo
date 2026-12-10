@@ -1,0 +1,31 @@
+{
+  "id": 322,
+  "titlu": "ExactKDistincte",
+  "dificultate": "dificilă",
+  "capitol": "tehnici",
+  "fisier": "kdistincte",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "doi pointeri",
+    "vector de frecvență",
+    "numărare"
+  ],
+  "poveste": "Comisia caută grupuri de suflete consecutive în care să existe exact <code>k</code> tipuri diferite de păcate. Nici mai multe (prea haotic), nici mai puține (prea plictisitor). Comisia e o comisie de gust.",
+  "cerinta": "Se dau <code>n</code> numere naturale și un număr <code>k</code>. Determinați numărul de secvențe (de elemente consecutive) care conțin exact <code>k</code> valori distincte.",
+  "intrare": "Fișierul de intrare <code>kdistincte.in</code> conține pe prima linie numerele <code>n</code> și <code>k</code>, iar pe a doua linie cele <code>n</code> numere.",
+  "iesire": "Fișierul de ieșire <code>kdistincte.out</code> va conține numărul de secvențe.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cuprinse între <code>0</code> și <code>1.000.000</code>",
+    "numărarea secvențelor cu cel mult <code>k</code> valori distincte e mai ușoară. Gândește-te ce poți face cu ea."
+  ],
+  "exemple": [
+    {
+      "in": "5 2\n1 2 1 2 3",
+      "out": "7",
+      "expl": "Secvențele sunt [1 2], [2 1], [1 2], [2 3], [1 2 1], [2 1 2] și [1 2 1 2]."
+    }
+  ]
+}

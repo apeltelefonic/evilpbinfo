@@ -1,0 +1,31 @@
+{
+  "id": 319,
+  "titlu": "ȘmenulLuiMars",
+  "dificultate": "medie",
+  "capitol": "tehnici",
+  "fisier": "mars",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "vector de diferențe",
+    "Șmenul lui Mars",
+    "sume parțiale"
+  ],
+  "poveste": "Lucifer dă ordine de forma: „toți demonii de la <code>l</code> la <code>r</code> primesc <code>x</code> ore suplimentare”. Dă un milion de ordine pe zi. La final vrea să știe câte ore are fiecare demon. Actualizarea fiecărui demon la fiecare ordin e prea lentă. Există un șmen. Unul faimos.",
+  "cerinta": "Se dă un vector cu <code>n</code> elemente, inițial toate egale cu 0, și <code>m</code> operații de forma <code>l r x</code>: se adaugă <code>x</code> la toate elementele de pe pozițiile de la <code>l</code> la <code>r</code>. Afișați vectorul după toate operațiile.",
+  "intrare": "Fișierul de intrare <code>mars.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>l r x</code>.",
+  "iesire": "Fișierul de ieșire <code>mars.out</code> va conține cele <code>n</code> elemente ale vectorului final, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "<code>1 ≤ m ≤ 1.000.000</code>",
+    "<code>1 ≤ l ≤ r ≤ n</code>",
+    "<code>-1.000.000.000 ≤ x ≤ 1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 3\n1 3 2\n2 5 1\n4 4 10",
+      "out": "2 3 3 11 1"
+    }
+  ]
+}

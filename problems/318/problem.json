@@ -1,0 +1,28 @@
+{
+  "id": 318,
+  "titlu": "SumePeInterval",
+  "dificultate": "ușoară",
+  "capitol": "tehnici",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sume parțiale",
+    "interogări"
+  ],
+  "poveste": "Comisia are un registru cu păcatele zilnice și primește sute de mii de întrebări de forma „câte păcate între ziua <code>l</code> și ziua <code>r</code>?”. Adunarea de la zero, de fiecare dată, a fost interzisă prin regulament, după ce un funcționar a murit de bătrânețe la birou.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi și <code>q</code> întrebări de forma <code>l r</code>. Pentru fiecare întrebare, afișați suma elementelor de pe pozițiile de la <code>l</code> la <code>r</code> (pozițiile se numerotează de la 1). Vectorul nu se modifică.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>q</code>, pe a doua linie cele <code>n</code> elemente, apoi <code>q</code> linii cu câte o întrebare.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare suma cerută.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 3\n1 2 3 4 5\n1 3\n2 5\n4 4",
+      "out": "6\n14\n4"
+    }
+  ]
+}

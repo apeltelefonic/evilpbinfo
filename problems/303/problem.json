@@ -1,0 +1,29 @@
+{
+  "id": 303,
+  "titlu": "AparițiileModelului",
+  "dificultate": "medie",
+  "capitol": "potrivire-siruri",
+  "fisier": "model",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "KMP",
+    "funcția prefix",
+    "căutare în text"
+  ],
+  "poveste": "Lucifer caută un anumit blestem într-un text uriaș, scris de un demon care nu știe ce e punctuația. Vrea să știe de câte ori apare blestemul și unde. Căutarea naivă, literă cu literă, l-a plictisit deja de două ori.",
+  "cerinta": "Se dau două șiruri de litere mici: un model <code>P</code> și un text <code>T</code>. Determinați de câte ori apare <code>P</code> în <code>T</code> ca secvență de caractere consecutive (aparițiile se pot suprapune) și pozițiile (numerotate de la 1) unde începe fiecare apariție.",
+  "intrare": "Fișierul de intrare <code>model.in</code> conține pe prima linie modelul <code>P</code>, iar pe a doua linie textul <code>T</code>.",
+  "iesire": "Fișierul de ieșire <code>model.out</code> va conține pe prima linie numărul de apariții, iar pe a doua linie pozițiile primelor cel mult 1000 de apariții, în ordine crescătoare.",
+  "restrictii": [
+    "<code>1 ≤ |P|, |T| ≤ 1.000.000</code>",
+    "compararea modelului cu fiecare poziție din text poate face 10<sup>12</sup> comparații. Lucifer nu are atâta timp, deși e nemuritor."
+  ],
+  "exemple": [
+    {
+      "in": "aba\nababa",
+      "out": "2\n1 3"
+    }
+  ]
+}

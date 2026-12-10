@@ -1,0 +1,30 @@
+{
+  "id": 321,
+  "titlu": "SubmatriceaMaximă",
+  "dificultate": "dificilă",
+  "capitol": "tehnici",
+  "fisier": "submatrice",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "sume parțiale",
+    "Kadane",
+    "matrice"
+  ],
+  "poveste": "Pe harta iadului, fiecare zonă are o „valoare imobiliară”, uneori negativă (zonele cu vedere spre Rai). Profesorul Belzebut vrea să cumpere un teren dreptunghiular cu valoarea totală maximă. Vânzătorul e chiar el, deci prețul e corect.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, cu elemente întregi. Determinați suma maximă a unei submatrice nevide (formată din linii consecutive și coloane consecutive).",
+  "intrare": "Fișierul de intrare <code>submatrice.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>submatrice.out</code> va conține suma maximă.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 300</code>",
+    "elementele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "sunt aproape două miliarde de submatrice. Profesorul Belzebut nu are răbdare nici pentru o mie."
+  ],
+  "exemple": [
+    {
+      "in": "3 4\n-1 2 -1 -4\n-8 3 4 -2\n3 8 10 1",
+      "out": "26"
+    }
+  ]
+}

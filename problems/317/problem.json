@@ -1,0 +1,30 @@
+{
+  "id": 317,
+  "titlu": "TăieturiPalindromice",
+  "dificultate": "dificilă",
+  "capitol": "pd-avansata",
+  "fisier": "taieturi",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "programare dinamică",
+    "palindroame",
+    "partiționare"
+  ],
+  "poveste": "Lucifer taie o panglică cu litere în bucăți, astfel încât fiecare bucată să se citească la fel din ambele părți. Fiecare tăietură îl costă o foarfecă de argint, care se topește imediat în iad. Vrea cât mai puține tăieturi.",
+  "cerinta": "Se dă un șir <code>s</code> format din litere mici. Determinați numărul minim de tăieturi necesare pentru a împărți șirul în secvențe consecutive care sunt toate palindroame.",
+  "intrare": "Fișierul de intrare <code>taieturi.in</code> conține șirul <code>s</code>.",
+  "iesire": "Fișierul de ieșire <code>taieturi.out</code> va conține numărul minim de tăieturi.",
+  "restrictii": [
+    "<code>1 ≤ |s| ≤ 2000</code>",
+    "un șir care este deja palindrom are nevoie de 0 tăieturi. Lucifer adoră zero."
+  ],
+  "exemple": [
+    {
+      "in": "abacdc",
+      "out": "1",
+      "expl": "„aba” | „cdc”."
+    }
+  ]
+}

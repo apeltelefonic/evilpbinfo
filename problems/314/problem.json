@@ -1,0 +1,30 @@
+{
+  "id": 314,
+  "titlu": "ÎnmulțireaMatricelor",
+  "dificultate": "dificilă",
+  "capitol": "pd-avansata",
+  "fisier": "matrice",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "programare dinamică",
+    "parantezare optimă",
+    "intervale"
+  ],
+  "poveste": "Comisia înmulțește un lanț lung de matrice, ca să calculeze pedepsele cumulate ale generațiilor de păcătoși. Ordinea înmulțirilor nu schimbă rezultatul, dar schimbă enorm numărul de operații. Comisia plătește calculatoarele la operație și vrea să economisească.",
+  "cerinta": "Se dau <code>n</code> matrice <code>A<sub>1</sub>, A<sub>2</sub>, …, A<sub>n</sub></code>, matricea <code>A<sub>i</sub></code> având dimensiunile <code>d<sub>i-1</sub> × d<sub>i</sub></code>. Înmulțirea unei matrice <code>p × q</code> cu o matrice <code>q × r</code> costă <code>p · q · r</code> operații. Determinați numărul minim de operații necesare pentru a calcula produsul <code>A<sub>1</sub> · A<sub>2</sub> · … · A<sub>n</sub></code>, alegând ordinea înmulțirilor (parantezarea).",
+  "intrare": "Fișierul de intrare <code>matrice.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n + 1</code> dimensiuni <code>d<sub>0</sub>, d<sub>1</sub>, …, d<sub>n</sub></code>.",
+  "iesire": "Fișierul de ieșire <code>matrice.out</code> va conține numărul minim de operații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 300</code>",
+    "<code>1 ≤ d<sub>i</sub> ≤ 1000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n10 30 5 60",
+      "out": "4500",
+      "expl": "(A₁ · A₂) · A₃ costă 10 · 30 · 5 + 10 · 5 · 60 = 4500, iar A₁ · (A₂ · A₃) costă 27000."
+    }
+  ]
+}

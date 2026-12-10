@@ -1,0 +1,29 @@
+{
+  "id": 316,
+  "titlu": "FărăCifreEgaleVecine",
+  "dificultate": "concurs",
+  "capitol": "pd-avansata",
+  "fisier": "cifre",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "programare dinamică pe cifre",
+    "numărare"
+  ],
+  "poveste": "Comisia a interzis numerele „bâlbâite”, adică cele care au două cifre egale una lângă alta, ca 1123 sau 900. Vrea să știe câte numere legale sunt într-un interval uriaș, ca să vadă cât de mult a stricat aritmetica.",
+  "cerinta": "Se dau două numere naturale <code>a ≤ b</code>. Determinați câte numere naturale <code>x</code> cu <code>a ≤ x ≤ b</code> nu au două cifre vecine egale în scrierea zecimală (fără zerouri la început). Numărul 0 nu are cifre vecine, deci este legal.",
+  "intrare": "Fișierul de intrare <code>cifre.in</code> conține numerele <code>a</code> și <code>b</code>, separate printr-un spațiu.",
+  "iesire": "Fișierul de ieșire <code>cifre.out</code> va conține numărul de valori legale din interval.",
+  "restrictii": [
+    "<code>0 ≤ a ≤ b ≤ 1.000.000.000.000.000.000</code>",
+    "parcurgerea intervalului număr cu număr durează cât un mileniu. Comisia are ședință într-o secundă."
+  ],
+  "exemple": [
+    {
+      "in": "1 100",
+      "out": "90",
+      "expl": "Între 1 și 99 sunt excluse 11, 22, …, 99, iar 100 conține „00”."
+    }
+  ]
+}

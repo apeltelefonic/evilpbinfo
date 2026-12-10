@@ -1,0 +1,32 @@
+{
+  "id": 313,
+  "titlu": "ComisVoiajorulDamnat",
+  "dificultate": "dificilă",
+  "capitol": "pd-avansata",
+  "fisier": "voiajor",
+  "timp": 1,
+  "memorie": "128 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "programare dinamică",
+    "măști de biți",
+    "comis-voiajor"
+  ],
+  "poveste": "Lucifer trebuie să viziteze toate cele <code>n</code> filiale ale iadului, câte o singură dată, și să se întoarcă la sediul central (filiala 1), pe drumul cel mai ieftin. Vrea să încaseze personal taxa de protecție. Nu are încredere în curieri.",
+  "cerinta": "Se dau <code>n</code> orașe și o matrice de costuri: <code>c[i][j]</code> este costul drumului direct de la orașul <code>i</code> la orașul <code>j</code> (nu neapărat egal cu <code>c[j][i]</code>). Determinați costul minim al unui traseu care pleacă din orașul 1, trece prin fiecare oraș exact o dată și se întoarce în orașul 1.",
+  "intrare": "Fișierul de intrare <code>voiajor.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte <code>n</code> numere naturale: matricea costurilor.",
+  "iesire": "Fișierul de ieșire <code>voiajor.out</code> va conține costul minim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 16</code>",
+    "costurile sunt cel mult <code>1.000.000</code>, iar <code>c[i][i] = 0</code>",
+    "pentru <code>n = 1</code>, Lucifer nu pleacă nicăieri, iar costul este 0.",
+    "încercarea tuturor celor 15! trasee durează mai mult decât e dispus Lucifer să aștepte, adică mai mult de o secundă."
+  ],
+  "exemple": [
+    {
+      "in": "4\n0 3 8 5\n3 0 4 9\n8 4 0 2\n5 9 2 0",
+      "out": "14",
+      "expl": "Traseul 1 → 2 → 3 → 4 → 1 costă 3 + 4 + 2 + 5 = 14."
+    }
+  ]
+}

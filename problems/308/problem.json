@@ -1,0 +1,30 @@
+{
+  "id": 308,
+  "titlu": "Viraj",
+  "dificultate": "ușoară",
+  "capitol": "geometrie",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "geometrie",
+    "produs vectorial",
+    "orientare"
+  ],
+  "poveste": "Profesorul Belzebut conduce un car de foc din punctul A spre punctul B, apoi spre punctul C. Elevii trebuie să spună dacă în B virează la stânga, la dreapta sau merge înainte. Cine greșește conduce data viitoare. Carul nu are frâne.",
+  "cerinta": "Se dau <code>q</code> triplete de puncte <code>A B C</code>, cu coordonate întregi. Pentru fiecare triplet, afișați <code>STANGA</code> dacă, mergând de la A la B și apoi spre C, se virează la stânga (sens trigonometric), <code>DREAPTA</code> dacă se virează la dreapta și <code>COLINIAR</code> dacă cele trei puncte sunt pe aceeași dreaptă.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte șase numere întregi <code>xA yA xB yB xC yC</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare unul dintre mesajele cerute.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "unghiurile calculate cu <code>atan2</code> și numere reale sunt aproape mereu corecte. „Aproape” e cuvântul preferat al Profesorului."
+  ],
+  "exemple": [
+    {
+      "in": "3\n0 0 1 0 1 1\n0 0 1 0 2 -1\n0 0 1 1 2 2",
+      "out": "STANGA\nDREAPTA\nCOLINIAR"
+    }
+  ]
+}

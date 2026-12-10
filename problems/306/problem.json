@@ -1,0 +1,30 @@
+{
+  "id": 306,
+  "titlu": "SubsecvențeDistincte",
+  "dificultate": "dificilă",
+  "capitol": "potrivire-siruri",
+  "fisier": "distincte",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "hashing",
+    "subsecvențe",
+    "șiruri"
+  ],
+  "poveste": "Comisia vrea să știe câte bucăți diferite de lungime exact <code>k</code> se pot tăia dintr-un șir lung, pentru că le vinde ca amulete. Bucățile identice valorează la fel, adică o singură dată.",
+  "cerinta": "Se dau un șir <code>s</code> format din litere mici și un număr <code>k</code>. Determinați câte secvențe distincte de lungime exact <code>k</code> (de caractere consecutive) are șirul.",
+  "intrare": "Fișierul de intrare <code>distincte.in</code> conține pe prima linie numărul <code>k</code>, iar pe a doua linie șirul <code>s</code>.",
+  "iesire": "Fișierul de ieșire <code>distincte.out</code> va conține numărul de secvențe distincte.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ |s| ≤ 200.000</code>",
+    "păstrarea tuturor secvențelor ca șiruri separate poate cere 20 de miliarde de caractere. Memoria iadului e mare, dar nu infinită."
+  ],
+  "exemple": [
+    {
+      "in": "2\nabab",
+      "out": "2",
+      "expl": "Secvențele de lungime 2 sunt ab, ba, ab. Distincte: ab și ba."
+    }
+  ]
+}

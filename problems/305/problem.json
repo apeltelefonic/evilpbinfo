@@ -1,0 +1,30 @@
+{
+  "id": 305,
+  "titlu": "PrefixulPalindrom",
+  "dificultate": "dificilă",
+  "capitol": "potrivire-siruri",
+  "fisier": "prefixpal",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "funcția prefix",
+    "palindrom",
+    "KMP"
+  ],
+  "poveste": "Profesorul Belzebut citește un șir și caută cel mai lung început al lui care se citește la fel și de la coadă la cap. Îl folosește ca parolă pentru seiful cu note. Nimeni nu a ghicit-o. Nimeni nu a încercat.",
+  "cerinta": "Se dă un șir <code>s</code> format din litere mici. Determinați lungimea celui mai lung prefix al lui <code>s</code> care este palindrom.",
+  "intrare": "Fișierul de intrare <code>prefixpal.in</code> conține șirul <code>s</code>.",
+  "iesire": "Fișierul de ieșire <code>prefixpal.out</code> va conține lungimea maximă.",
+  "restrictii": [
+    "<code>1 ≤ |s| ≤ 1.000.000</code>",
+    "verificarea fiecărui prefix separat ar dura cam cât pedeapsa ta. Adică mult."
+  ],
+  "exemple": [
+    {
+      "in": "abacabad",
+      "out": "7",
+      "expl": "Prefixul „abacaba” este palindrom."
+    }
+  ]
+}

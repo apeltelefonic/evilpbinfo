@@ -1,0 +1,34 @@
+{
+  "id": 309,
+  "titlu": "AriaPoligonului",
+  "dificultate": "medie",
+  "capitol": "geometrie",
+  "fisier": "aria",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "geometrie",
+    "formula lui Gauss",
+    "arie"
+  ],
+  "poveste": "Comisia măsoară parcelele de iad ca să le impoziteze. Parcelele au forme ciudate, cu multe colțuri, dar laturile nu se intersectează niciodată. Inspectorii Comisiei calculează aria exact, fără rotunjiri, pentru că rotunjirile sunt în favoarea contribuabilului.",
+  "cerinta": "Se dă un poligon simplu (cu laturile care nu se intersectează) cu <code>n</code> vârfuri cu coordonate întregi, date în ordinea parcurgerii conturului (în sens trigonometric sau invers trigonometric). Afișați aria poligonului cu exact o zecimală.",
+  "intrare": "Fișierul de intrare <code>aria.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere întregi <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>aria.out</code> va conține aria, cu exact o zecimală (de exemplu <code>12.0</code> sau <code>0.5</code>).",
+  "restrictii": [
+    "<code>3 ≤ n ≤ 100.000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "aria unui poligon cu vârfuri întregi are mereu partea zecimală 0 sau 0,5. Restul zecimalelor sunt minciuni ale tipului <code>double</code>."
+  ],
+  "exemple": [
+    {
+      "in": "4\n0 0\n4 0\n4 3\n0 3",
+      "out": "12.0"
+    },
+    {
+      "in": "3\n0 0\n1 0\n0 1",
+      "out": "0.5"
+    }
+  ]
+}

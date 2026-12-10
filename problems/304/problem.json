@@ -1,0 +1,29 @@
+{
+  "id": 304,
+  "titlu": "PerioadaMinimă",
+  "dificultate": "medie",
+  "capitol": "potrivire-siruri",
+  "fisier": "perioada",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "funcția prefix",
+    "perioada unui șir"
+  ],
+  "poveste": "Un demon repetă la nesfârșit același țipăt. Uneori se oprește la jumătatea lui, pentru că i-a obosit gâtul. Comisia vrea să afle cât de lung e țipătul de bază, ascultând doar înregistrarea.",
+  "cerinta": "Se dă un șir <code>s</code> de lungime <code>n</code>, format din litere mici. Perioada lui este cel mai mic număr natural nenul <code>p</code> astfel încât <code>s[i] = s[i + p]</code> pentru orice poziție <code>i</code> cu <code>i + p &lt; n</code> (șirul nu trebuie să se termine cu o repetare completă). Afișați perioada minimă.",
+  "intrare": "Fișierul de intrare <code>perioada.in</code> conține șirul <code>s</code>.",
+  "iesire": "Fișierul de ieșire <code>perioada.out</code> va conține perioada minimă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "orice șir are perioada <code>n</code>. Unele au și una mai mică. Pe aceea o vrem."
+  ],
+  "exemple": [
+    {
+      "in": "abcabcab",
+      "out": "3",
+      "expl": "Șirul este „abc” repetat, iar ultima repetare se oprește după „ab”."
+    }
+  ]
+}

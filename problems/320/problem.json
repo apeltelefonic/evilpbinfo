@@ -1,0 +1,32 @@
+{
+  "id": 320,
+  "titlu": "PerecheaCuSumaX",
+  "dificultate": "medie",
+  "capitol": "tehnici",
+  "fisier": "pereche",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "doi pointeri",
+    "vector sortat",
+    "numărare"
+  ],
+  "poveste": "Două suflete pot fi încătușate împreună doar dacă păcatele lor însumate dau exact <code>X</code>. Lista sufletelor e deja sortată, din fericire. Din nefericire, are un milion de nume. Verificarea tuturor perechilor ar ține până la Judecata de Apoi.",
+  "cerinta": "Se dă un vector sortat crescător (nu neapărat strict) cu <code>n</code> numere întregi și un număr <code>X</code>. Determinați numărul de perechi de poziții <code>(i, j)</code> cu <code>i &lt; j</code> și <code>a<sub>i</sub> + a<sub>j</sub> = X</code>.",
+  "intrare": "Fișierul de intrare <code>pereche.in</code> conține pe prima linie numerele <code>n</code> și <code>X</code>, iar pe a doua linie cele <code>n</code> numere, sortate crescător.",
+  "iesire": "Fișierul de ieșire <code>pereche.out</code> va conține numărul de perechi.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "<code>-2.000.000.000 ≤ X ≤ 2.000.000.000</code>",
+    "valorile egale fac totul mai interesant. Iadul adoră valorile egale."
+  ],
+  "exemple": [
+    {
+      "in": "6 6\n1 2 3 3 4 5",
+      "out": "3",
+      "expl": "Perechile de valori sunt (1, 5), (2, 4) și (3, 3)."
+    }
+  ]
+}

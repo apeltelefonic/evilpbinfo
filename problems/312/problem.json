@@ -1,0 +1,31 @@
+{
+  "id": 312,
+  "titlu": "ÎnfășurătoareaConvexă",
+  "dificultate": "concurs",
+  "capitol": "geometrie",
+  "fisier": "infasuratoare",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "geometrie",
+    "înfășurătoarea convexă",
+    "Andrew"
+  ],
+  "poveste": "Profesorul Belzebut vrea să îngrădească toate cazanele dintr-un câmp cu un gard elastic, întins cât mai strâns. Gardul e scump și se plătește pe colț. Vrea să știe câte colțuri are gardul și cât teren cuprinde.",
+  "cerinta": "Se dau <code>n</code> puncte cu coordonate întregi. Determinați numărul de vârfuri ale înfășurătorii convexe (cel mai mic poligon convex care conține toate punctele; punctele aflate pe laturi, care nu sunt colțuri, nu se numără) și dublul ariei acesteia.",
+  "intrare": "Fișierul de intrare <code>infasuratoare.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte două numere întregi <code>x y</code>.",
+  "iesire": "Fișierul de ieșire <code>infasuratoare.out</code> va conține numărul de vârfuri și dublul ariei, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "punctele pot coincide. Dacă toate punctele sunt pe o dreaptă, înfășurătoarea are două vârfuri (sau unul, dacă toate punctele coincid), iar aria este 0."
+  ],
+  "exemple": [
+    {
+      "in": "6\n0 0\n4 0\n4 4\n0 4\n2 2\n2 0",
+      "out": "4 32",
+      "expl": "Punctul (2, 0) se află pe o latură, iar (2, 2) e în interior."
+    }
+  ]
+}

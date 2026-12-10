@@ -1,0 +1,30 @@
+{
+  "id": 307,
+  "titlu": "RotațiaMinimă",
+  "dificultate": "dificilă",
+  "capitol": "potrivire-siruri",
+  "fisier": "rotatie",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "șiruri",
+    "rotații",
+    "ordine lexicografică"
+  ],
+  "poveste": "Lucifer își scrie numele pe un inel de foc. Fiecare poate citi inelul pornind din alt loc. Lucifer vrea să știe care e citirea cea mai „mică” în dicționar, ca să știe cum îl va striga cel mai modest dintre damnați.",
+  "cerinta": "Se dă un șir <code>s</code> de lungime <code>n</code>, format din litere mici. O rotație a lui <code>s</code> se obține mutând un număr de caractere de la începutul șirului la sfârșitul lui (de exemplu, rotațiile lui <code>iad</code> sunt <code>iad</code>, <code>adi</code> și <code>dia</code>). Afișați rotația cea mai mică în ordine lexicografică.",
+  "intrare": "Fișierul de intrare <code>rotatie.in</code> conține șirul <code>s</code>.",
+  "iesire": "Fișierul de ieșire <code>rotatie.out</code> va conține rotația minimă.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "compararea tuturor celor <code>n</code> rotații, caracter cu caracter, e un mod sigur de a nu termina la timp."
+  ],
+  "exemple": [
+    {
+      "in": "iadul",
+      "out": "aduli",
+      "expl": "Rotațiile sunt iadul, aduli, dulia, uliad, liadu."
+    }
+  ]
+}

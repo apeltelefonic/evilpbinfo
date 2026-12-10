@@ -1,0 +1,31 @@
+{
+  "id": 310,
+  "titlu": "SegmenteleSeTaie",
+  "dificultate": "medie",
+  "capitol": "geometrie",
+  "fisier": "segmente",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "geometrie",
+    "intersecția segmentelor",
+    "produs vectorial"
+  ],
+  "poveste": "Lucifer trage linii de foc pe hartă. Două linii care se ating sau se taie formează un „nod de foc”, unde se adună demonii să se încălzească. Lucifer vrea să știe care perechi de linii formează noduri.",
+  "cerinta": "Se dau <code>q</code> perechi de segmente cu capete întregi. Pentru fiecare pereche, afișați <code>DA</code> dacă segmentele au cel puțin un punct comun (inclusiv capete sau porțiuni suprapuse) și <code>NU</code> altfel. Segmentele au lungime nenulă.",
+  "intrare": "Fișierul de intrare <code>segmente.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte opt numere întregi <code>x1 y1 x2 y2 x3 y3 x4 y4</code>: primul segment are capetele <code>(x1, y1)</code> și <code>(x2, y2)</code>, al doilea <code>(x3, y3)</code> și <code>(x4, y4)</code>.",
+  "iesire": "Fișierul de ieșire <code>segmente.out</code> va conține <code>q</code> linii, pe fiecare <code>DA</code> sau <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "coordonatele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "segmentele coliniare sunt cazul preferat al lui Lucifer. Și al testelor."
+  ],
+  "exemple": [
+    {
+      "in": "2\n0 0 2 2 0 2 2 0\n0 0 1 1 2 2 3 3",
+      "out": "DA\nNU",
+      "expl": "A doua pereche e pe aceeași dreaptă, dar segmentele nu se ating."
+    }
+  ]
+}
