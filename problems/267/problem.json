@@ -18,7 +18,7 @@
   "restrictii": [
     "<code>1 ≤ k ≤ 100.000</code>",
     "fiecare listă are cel puțin un element",
-    "numărul total de elemente este cel mult <code>1.000.000</code>",
+    "numărul total de elemente este cel mult <code>500.000</code>",
     "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
   ],
   "exemple": [
