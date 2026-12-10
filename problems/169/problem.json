@@ -1,0 +1,29 @@
+{
+  "id": 169,
+  "titlu": "PrimaRepetare",
+  "dificultate": "medie",
+  "capitol": "frecventa",
+  "fisier": "repetare",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "frecvență",
+    "vectori"
+  ],
+  "poveste": "Sufletele intră la judecată în ordine. Primul suflet care apare a doua oară dovedește că a evadat și s-a întors. Comisia vrea să știe cine e, ca să-l felicite. Apoi să-l pedepsească.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Determinați valoarea care apare a doua oară cel mai devreme în șir (adică valoarea a cărei a doua apariție are poziția cea mai mică). Dacă nicio valoare nu se repetă, afișați <code>-1</code>.",
+  "intrare": "Fișierul de intrare <code>repetare.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>repetare.out</code> va conține valoarea cerută sau <code>-1</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cel mult <code>1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "7\n3 5 1 5 3 2 1",
+      "out": "5",
+      "expl": "Valoarea 5 reapare pe poziția 4, înaintea lui 3 (poziția 5) și a lui 1 (poziția 7)."
+    }
+  ]
+}

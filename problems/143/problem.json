@@ -1,0 +1,34 @@
+{
+  "id": 143,
+  "titlu": "FărăCifraK",
+  "dificultate": "medie",
+  "capitol": "cifre",
+  "fisier": "farak",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "cifre",
+    "construirea unui număr"
+  ],
+  "poveste": "Comisia Infernală a interzis cifra <code>k</code>. Toate numerele trebuie curățate de ea. Ce rămâne se lipește la loc, iar zerourile din față se evaporă în flăcări.",
+  "cerinta": "Se dau un număr natural <code>n</code> și o cifră <code>k</code>. Eliminați toate aparițiile cifrei <code>k</code> din <code>n</code> și afișați numărul obținut din cifrele rămase, în aceeași ordine. Zerourile de la început nu se afișează (dacă rămân doar zerouri, numărul este <code>0</code>). Dacă nu rămâne nicio cifră, afișați <code>-1</code>.",
+  "intrare": "Fișierul de intrare <code>farak.in</code> conține numerele <code>n</code> și <code>k</code>, separate printr-un spațiu.",
+  "iesire": "Fișierul de ieșire <code>farak.out</code> va conține numărul obținut sau <code>-1</code>.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "<code>0 ≤ k ≤ 9</code>"
+  ],
+  "exemple": [
+    {
+      "in": "1050 1",
+      "out": "50",
+      "expl": "Rămân cifrele 0, 5, 0, adică numărul 50."
+    },
+    {
+      "in": "777 7",
+      "out": "-1",
+      "expl": "Nu rămâne nicio cifră."
+    }
+  ]
+}

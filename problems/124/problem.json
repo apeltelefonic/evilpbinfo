@@ -1,0 +1,30 @@
+{
+  "id": 124,
+  "titlu": "CazaneleNecesare",
+  "dificultate": "ușoară",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "operatori",
+    "rotunjire",
+    "long long"
+  ],
+  "poveste": "Comisia Infernală a primit <code>n</code> suflete noi. Fiecare cazan încape exact <code>c</code> suflete, iar regulamentul interzice să lași un suflet afară, oricât de enervant ar fi.",
+  "cerinta": "Se dau numerele naturale <code>n</code> și <code>c</code>. Determinați numărul minim de cazane necesare pentru <code>n</code> suflete, știind că fiecare cazan are <code>c</code> locuri, și câte locuri rămân libere în total în aceste cazane.",
+  "intrare": "Programul citește de la tastatură numerele naturale <code>n</code> și <code>c</code>, separate printr-un spațiu.",
+  "iesire": "Programul va afișa pe ecran numărul minim de cazane și numărul de locuri libere, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n, c ≤ 1.000.000.000.000.000.000</code>",
+    "cazanele nu se umplu pe jumătate din milă. Doar din aritmetică."
+  ],
+  "exemple": [
+    {
+      "in": "17 5",
+      "out": "4 3",
+      "expl": "Trei cazane țin 15 suflete, mai trebuie unul pentru ultimele 2. În al patrulea rămân 3 locuri libere."
+    }
+  ]
+}

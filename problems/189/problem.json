@@ -1,0 +1,30 @@
+{
+  "id": 189,
+  "titlu": "JoculMorții",
+  "dificultate": "medie",
+  "capitol": "matrice-diverse",
+  "fisier": "joc",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "matrice",
+    "simulare",
+    "vecini"
+  ],
+  "poveste": "Lucifer s-a plictisit și a inventat un joc. Pe o tablă, fiecare căsuță e fie un suflet chinuit (<code>#</code>), fie gol (<code>.</code>). La fiecare tură, soarta fiecărei căsuțe depinde de vecini. Lucifer se uită ore întregi. Are probleme.",
+  "cerinta": "Se dă o tablă cu <code>n</code> linii și <code>m</code> coloane. Vecinii unei căsuțe sunt cele cel mult 8 căsuțe care o ating pe orizontală, verticală sau diagonală (căsuțele din afara tablei sunt considerate goale). La fiecare tură, toate căsuțele se actualizează simultan: o căsuță ocupată rămâne ocupată doar dacă are 2 sau 3 vecini ocupați, iar o căsuță goală devine ocupată doar dacă are exact 3 vecini ocupați. Afișați tabla după <code>k</code> ture.",
+  "intrare": "Fișierul de intrare <code>joc.in</code> conține pe prima linie numerele <code>n m k</code>, apoi <code>n</code> linii cu câte <code>m</code> caractere <code>#</code> sau <code>.</code>.",
+  "iesire": "Fișierul de ieșire <code>joc.out</code> va conține tabla după <code>k</code> ture, în același format.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 100</code>",
+    "<code>0 ≤ k ≤ 100</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5 5 1\n.....\n..#..\n..#..\n..#..\n.....",
+      "out": ".....\n.....\n.###.\n.....\n.....",
+      "expl": "Cele trei suflete în linie se rotesc. Vor face asta la nesfârșit."
+    }
+  ]
+}

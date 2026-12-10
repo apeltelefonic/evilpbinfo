@@ -1,0 +1,30 @@
+{
+  "id": 162,
+  "titlu": "RadicalulDamnat",
+  "dificultate": "medie",
+  "capitol": "cautare-binara",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "căutare binară",
+    "radical",
+    "precizie"
+  ],
+  "poveste": "Lucifer nu are încredere în funcția <code>sqrt</code>. Spune că minte la numere mari. Are dreptate, și e foarte mândru de asta.",
+  "cerinta": "Se dau <code>q</code> numere naturale. Pentru fiecare număr <code>n</code>, afișați partea întreagă a radicalului său, adică cel mai mare număr natural <code>r</code> cu <code>r² ≤ n</code>.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, iar pe a doua linie <code>q</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran răspunsurile, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "<code>(long long)sqrt(n)</code> greșește exact acolo unde contează. Lucifer a pus teste exact acolo."
+  ],
+  "exemple": [
+    {
+      "in": "3\n15 16 1000000000000000000",
+      "out": "3 4 1000000000"
+    }
+  ]
+}

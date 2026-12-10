@@ -1,0 +1,29 @@
+{
+  "id": 180,
+  "titlu": "LiniaGoală",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-matrice",
+  "fisier": "liniagoala",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "matrice",
+    "numărare"
+  ],
+  "poveste": "În registrul iadului, zerourile înseamnă zile fără păcate. Comisia caută linia cu cele mai multe astfel de zile, ca să afle cine a fost leneș la păcătuit.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, cu elemente numere întregi. Determinați numărul de ordine al liniei care conține cele mai multe elemente egale cu 0 (liniile se numerotează de la 1). Dacă sunt mai multe, afișați-o pe prima. Dacă matricea nu conține niciun 0, afișați <code>0</code>.",
+  "intrare": "Fișierul de intrare <code>liniagoala.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>liniagoala.out</code> va conține numărul liniei cerute.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 4\n1 0 2 0\n0 0 0 5\n7 0 8 9",
+      "out": "2",
+      "expl": "A doua linie are trei zerouri."
+    }
+  ]
+}

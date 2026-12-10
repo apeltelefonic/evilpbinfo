@@ -1,0 +1,31 @@
+{
+  "id": 135,
+  "titlu": "SumaCâturilor",
+  "dificultate": "dificilă",
+  "capitol": "sume",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "sume",
+    "radical",
+    "optimizare"
+  ],
+  "poveste": "Lucifer împarte <code>n</code> suflete la 1, la 2, la 3, și tot așa, până la <code>n</code>, și adună câturile. O face pentru <code>n</code> cu 12 cifre. Pentru el e un hobby. Pentru tine e un test.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Calculați <code>S = [n/1] + [n/2] + [n/3] + … + [n/n]</code>, unde <code>[x]</code> este partea întreagă a lui <code>x</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran valoarea lui <code>S</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000.000.000</code>",
+    "o buclă de la 1 la <code>n</code> e un mod elegant de a lua TLE.",
+    "indiciu pentru cei disperați: câturile <code>[n/i]</code> au puține valori distincte."
+  ],
+  "exemple": [
+    {
+      "in": "6",
+      "out": "14",
+      "expl": "6 + 3 + 2 + 1 + 1 + 1 = 14."
+    }
+  ]
+}

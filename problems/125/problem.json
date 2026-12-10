@@ -1,0 +1,35 @@
+{
+  "id": 125,
+  "titlu": "UltimeleDouăCifre",
+  "dificultate": "medie",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "operatori",
+    "restul împărțirii",
+    "capcană"
+  ],
+  "poveste": "Lucifer înmulțește numere uriașe doar ca să afle ultimele două cifre. Restul cifrelor le aruncă în lavă. E risipitor, dar e iadul lui.",
+  "cerinta": "Se dau numerele naturale <code>a</code> și <code>b</code>. Afișați ultimele două cifre ale produsului <code>a · b</code>. Rezultatul se afișează mereu cu exact două cifre (de exemplu <code>07</code> sau <code>00</code>).",
+  "intrare": "Programul citește de la tastatură numerele naturale <code>a</code> și <code>b</code>, separate printr-un spațiu.",
+  "iesire": "Programul va afișa pe ecran două cifre: ultimele două cifre ale produsului.",
+  "restrictii": [
+    "<code>0 ≤ a, b ≤ 1.000.000.000.000.000.000</code>",
+    "produsul nu încape în niciun tip întreg din C++. Lucifer știe asta. Acum știi și tu."
+  ],
+  "exemple": [
+    {
+      "in": "12345 678",
+      "out": "10",
+      "expl": "12345 · 678 = 8369910."
+    },
+    {
+      "in": "7 1",
+      "out": "07",
+      "expl": "Produsul are o singură cifră, deci se completează cu un zero în față."
+    }
+  ]
+}

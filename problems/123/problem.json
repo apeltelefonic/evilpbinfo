@@ -1,0 +1,30 @@
+{
+  "id": 123,
+  "titlu": "SentințaÎnSecunde",
+  "dificultate": "ușoară",
+  "capitol": "operatori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "operatori",
+    "împărțire",
+    "long long"
+  ],
+  "poveste": "Tribunalul infernal dă sentințele în secunde, ca să pară mai lungi. Condamnații vor totuși să știe câte zile au de stat. Tribunalul refuză să-i ajute, așa că ajutați-i voi. Sau nu.",
+  "cerinta": "Se dă un număr natural <code>S</code>, durata unei sentințe în secunde. Scrieți-l ca <code>Z</code> zile, <code>H</code> ore, <code>M</code> minute și <code>T</code> secunde, unde <code>H &lt; 24</code>, <code>M &lt; 60</code>, <code>T &lt; 60</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>S</code>.",
+  "iesire": "Programul va afișa pe ecran numerele <code>Z H M T</code>, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>0 ≤ S ≤ 1.000.000.000.000.000</code>",
+    "o zi are 86400 de secunde. În iad, fiecare se simte ca o veșnicie, dar matematica rămâne aceeași."
+  ],
+  "exemple": [
+    {
+      "in": "100000",
+      "out": "1 3 46 40",
+      "expl": "100000 = 86400 + 3·3600 + 46·60 + 40."
+    }
+  ]
+}

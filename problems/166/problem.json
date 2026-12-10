@@ -1,0 +1,30 @@
+{
+  "id": 166,
+  "titlu": "CelMultKValori",
+  "dificultate": "dificilă",
+  "capitol": "secvente",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "secvențe",
+    "doi pointeri",
+    "vector de frecvență"
+  ],
+  "poveste": "Lucifer vrea un șir lung de suflete consecutive, dar nu suportă diversitatea: în grup să fie cel mult <code>k</code> tipuri diferite de păcate. Restul îl plictisesc.",
+  "cerinta": "Se dau <code>n</code> numere naturale și un număr <code>k</code>. Determinați lungimea maximă a unei secvențe de elemente consecutive care conține cel mult <code>k</code> valori distincte.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>k</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran lungimea maximă.",
+  "restrictii": [
+    "<code>1 ≤ k ≤ n ≤ 1.000.000</code>",
+    "elementele sunt cuprinse între <code>0</code> și <code>1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "7 2\n1 2 1 3 4 3 3",
+      "out": "4",
+      "expl": "Secvența 3, 4, 3, 3 are doar două valori distincte."
+    }
+  ]
+}

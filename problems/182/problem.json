@@ -1,0 +1,28 @@
+{
+  "id": 182,
+  "titlu": "ȘarpeleDinMatrice",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-matrice",
+  "fisier": "sarpe",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "matrice",
+    "parcurgere"
+  ],
+  "poveste": "Un șarpe infernal se târăște prin matrice: pe prima linie de la stânga la dreapta, pe a doua înapoi, pe a treia iar înainte. Se plânge că are rău de mișcare, dar nimeni nu-l ascultă.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane. Afișați elementele ei parcurgând liniile de sus în jos: liniile cu număr de ordine impar de la stânga la dreapta, iar cele cu număr de ordine par de la dreapta la stânga.",
+  "intrare": "Fișierul de intrare <code>sarpe.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>sarpe.out</code> va conține elementele în ordinea parcurgerii, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 500</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 3\n4 5 6\n7 8 9",
+      "out": "1 2 3 6 5 4 7 8 9"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 126,
+  "titlu": "TemperaturaCazanului",
+  "dificultate": "ușoară",
+  "capitol": "decizie",
+  "fisier": "cazan",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "decizie",
+    "if"
+  ],
+  "poveste": "Fiecare cazan are un termometru. Demonii nu știu să citească cifre, așa că vor un cuvânt. Unul singur. Scris cu majuscule, ca să se audă.",
+  "cerinta": "Se dau <code>n</code> temperaturi întregi. Pentru fiecare temperatură <code>t</code> afișați: <code>RECE</code> dacă <code>t &lt; 100</code>, <code>CALDUT</code> dacă <code>100 ≤ t &lt; 500</code>, <code>FIERBINTE</code> dacă <code>500 ≤ t &lt; 1000</code> și <code>INFERNAL</code> dacă <code>t ≥ 1000</code>.",
+  "intrare": "Fișierul de intrare <code>cazan.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi separate prin spații.",
+  "iesire": "Fișierul de ieșire <code>cazan.out</code> va conține <code>n</code> linii, pe fiecare câte un cuvânt, în ordinea citirii temperaturilor.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "<code>-1.000.000.000 ≤ t ≤ 1.000.000.000</code>",
+    "temperaturile negative sunt posibile. Unii demoni sunt reci la suflet."
+  ],
+  "exemple": [
+    {
+      "in": "4\n99 100 666 1000",
+      "out": "RECE\nCALDUT\nFIERBINTE\nINFERNAL"
+    }
+  ]
+}

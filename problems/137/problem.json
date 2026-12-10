@@ -1,0 +1,31 @@
+{
+  "id": 137,
+  "titlu": "PesteMedie",
+  "dificultate": "ușoară",
+  "capitol": "sume",
+  "fisier": "medie",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "sume",
+    "medie aritmetică",
+    "vectori"
+  ],
+  "poveste": "Într-o clasă din iad, cei peste medie sunt pedepsiți pentru că strică media. Cei sub medie sunt pedepsiți pentru că o trag în jos. Azi îi numărăm doar pe primii.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Determinați câte dintre ele sunt strict mai mari decât media aritmetică a tuturor numerelor.",
+  "intrare": "Fișierul de intrare <code>medie.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>medie.out</code> va conține numărul de elemente strict mai mari decât media.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "media poate fi un număr cu zecimale. Numerele reale pot fi trădătoare."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 2 3 5",
+      "out": "2",
+      "expl": "Media este 2,75. Doar 3 și 5 sunt mai mari."
+    }
+  ]
+}

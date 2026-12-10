@@ -1,0 +1,30 @@
+{
+  "id": 151,
+  "titlu": "CiclulPătratelor",
+  "dificultate": "medie",
+  "capitol": "siruri-generate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "șiruri",
+    "cifre",
+    "cicluri"
+  ],
+  "poveste": "Lucifer pune un număr într-o mașinărie care îl transformă în suma pătratelor cifrelor lui. Mașinăria merge la nesfârșit, dar mai devreme sau mai târziu începe să se repete. Ca orice pedeapsă bună.",
+  "cerinta": "Pentru un număr natural <code>a</code>, se construiește șirul <code>x<sub>1</sub> = a</code>, iar <code>x<sub>i+1</sub></code> este suma pătratelor cifrelor lui <code>x<sub>i</sub></code>. Pentru fiecare dintre cele <code>q</code> numere date, afișați câte valori distincte apar în șir înainte de prima repetare și care este prima valoare care se repetă.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, iar pe a doua linie <code>q</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare două numere: numărul de valori distincte și prima valoare care se repetă.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 10.000</code>",
+    "<code>1 ≤ a ≤ 1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "2\n7 4",
+      "out": "6 1\n8 4",
+      "expl": "Pentru 7: 7, 49, 97, 130, 10, 1, 1, … (6 valori distincte, apoi se repetă 1). Pentru 4: 4, 16, 37, 58, 89, 145, 42, 20, 4, …"
+    }
+  ]
+}

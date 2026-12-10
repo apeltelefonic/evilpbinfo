@@ -1,0 +1,31 @@
+{
+  "id": 165,
+  "titlu": "SecvențeCuSumaK",
+  "dificultate": "medie",
+  "capitol": "secvente",
+  "fisier": "sumak",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "secvențe",
+    "doi pointeri"
+  ],
+  "poveste": "Comisia caută grupuri de suflete consecutive care au împreună exact <code>k</code> păcate. Nici mai mult, nici mai puțin. Comisia e pedantă. De aceea e în iad.",
+  "cerinta": "Se dau <code>n</code> numere naturale nenule și un număr <code>k</code>. Determinați numărul de secvențe (de elemente consecutive) care au suma exact <code>k</code>.",
+  "intrare": "Fișierul de intrare <code>sumak.in</code> conține pe prima linie numerele <code>n</code> și <code>k</code>, iar pe a doua linie <code>n</code> numere naturale nenule.",
+  "iesire": "Fișierul de ieșire <code>sumak.out</code> va conține numărul de secvențe.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "elementele sunt între <code>1</code> și <code>1.000.000.000</code>",
+    "<code>1 ≤ k ≤ 1.000.000.000.000.000</code>",
+    "toate numerele sunt pozitive. Folosește asta, sau folosește timpul tău liber pe următorii zece ani."
+  ],
+  "exemple": [
+    {
+      "in": "6 5\n1 2 3 2 5 1",
+      "out": "3",
+      "expl": "Secvențele sunt (2, 3), (3, 2) și (5)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 132,
+  "titlu": "PașiiSpreZero",
+  "dificultate": "medie",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "repetitive",
+    "simulare",
+    "long long"
+  ],
+  "poveste": "Un suflet coboară spre fundul iadului, care este la nivelul 0. Dacă numărul nivelului se împarte la 3, sare direct la nivelul de trei ori mai mic. Altfel, coboară o singură treaptă, plângând.",
+  "cerinta": "Se dă un număr natural <code>n</code>. La fiecare pas, dacă <code>n</code> este divizibil cu 3, <code>n</code> devine <code>n / 3</code>, altfel <code>n</code> devine <code>n - 1</code>. Determinați câți pași sunt necesari pentru ca <code>n</code> să devină <code>0</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de pași.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "dacă <code>n = 0</code> de la început, sufletul e deja acolo unde merită. Răspunsul e 0."
+  ],
+  "exemple": [
+    {
+      "in": "10",
+      "out": "4",
+      "expl": "10 → 9 → 3 → 1 → 0."
+    }
+  ]
+}

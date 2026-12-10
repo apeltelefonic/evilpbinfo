@@ -1,0 +1,30 @@
+{
+  "id": 149,
+  "titlu": "PuterileLuiK",
+  "dificultate": "ușoară",
+  "capitol": "siruri-generate",
+  "fisier": "puteri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "puteri",
+    "depășire",
+    "long long"
+  ],
+  "poveste": "Profesorul Belzebut înmulțește cu <code>k</code> la nesfârșit. Se oprește doar când depășește <code>n</code>. Sau când depășește <code>long long</code>, caz în care nu se mai oprește niciodată și ia WA.",
+  "cerinta": "Se dau numerele naturale <code>k</code> și <code>n</code>. Afișați, în ordine crescătoare, toate puterile lui <code>k</code> (începând cu <code>k<sup>0</sup> = 1</code>) care sunt mai mici sau egale cu <code>n</code>.",
+  "intrare": "Fișierul de intrare <code>puteri.in</code> conține numerele <code>k</code> și <code>n</code>, separate printr-un spațiu.",
+  "iesire": "Fișierul de ieșire <code>puteri.out</code> va conține puterile cerute, separate prin câte un spațiu.",
+  "restrictii": [
+    "<code>2 ≤ k ≤ 1.000.000.000.000.000.000</code>",
+    "<code>1 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "testul cu <code>k = 3</code> și <code>n</code> cu 18 cifre nu iartă înmulțirea neatentă."
+  ],
+  "exemple": [
+    {
+      "in": "2 20",
+      "out": "1 2 4 8 16"
+    }
+  ]
+}

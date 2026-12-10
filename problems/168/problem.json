@@ -1,0 +1,29 @@
+{
+  "id": 168,
+  "titlu": "AnagrameNumerice",
+  "dificultate": "ușoară",
+  "capitol": "frecventa",
+  "fisier": "anagrame",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "frecvență",
+    "cifre"
+  ],
+  "poveste": "Două numere sunt anagrame dacă sunt făcute din exact aceleași cifre, doar așezate altfel. Profesorul Belzebut le consideră impostoare și le pedepsește la fel.",
+  "cerinta": "Se dau <code>q</code> perechi de numere naturale <code>a b</code>. Pentru fiecare pereche, afișați <code>DA</code> dacă cele două numere sunt formate din exact aceleași cifre, de același număr de ori, și <code>NU</code> altfel.",
+  "intrare": "Fișierul de intrare <code>anagrame.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere naturale.",
+  "iesire": "Fișierul de ieșire <code>anagrame.out</code> va conține <code>q</code> linii, pe fiecare <code>DA</code> sau <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "2\n1213 3121\n100 10",
+      "out": "DA\nNU",
+      "expl": "100 are două cifre de 0, iar 10 doar una."
+    }
+  ]
+}

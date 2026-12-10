@@ -1,0 +1,31 @@
+{
+  "id": 155,
+  "titlu": "PerechiCuSumăPară",
+  "dificultate": "medie",
+  "capitol": "parcurgere-vectori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "vectori",
+    "paritate",
+    "numărare"
+  ],
+  "poveste": "Două suflete pot împărți un cazan doar dacă suma păcatelor lor e pară. E o regulă veche. Nimeni nu știe de ce. Toată lumea o respectă de frică.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Determinați numărul de perechi de poziții <code>(i, j)</code> cu <code>i &lt; j</code> pentru care <code>a<sub>i</sub> + a<sub>j</sub></code> este număr par.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran numărul de perechi.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "cu un milion de numere, perechile sunt cam jumătate de trilion. Verificarea lor una câte una durează puțin mai mult de o secundă."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 2 3 4",
+      "out": "2",
+      "expl": "Perechile sunt (1, 3) și (2, 4)."
+    }
+  ]
+}

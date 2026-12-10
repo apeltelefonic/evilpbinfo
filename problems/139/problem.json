@@ -1,0 +1,30 @@
+{
+  "id": 139,
+  "titlu": "RecorduriInfernale",
+  "dificultate": "ușoară",
+  "capitol": "maxime",
+  "fisier": "recorduri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "maxim",
+    "recorduri"
+  ],
+  "poveste": "Termometrul iadului înregistrează temperatura în fiecare zi. O zi este record dacă e mai fierbinte decât toate zilele dinaintea ei. Prima zi e record din oficiu, pentru că nu avea cu cine să se compare.",
+  "cerinta": "Se dau <code>n</code> numere întregi, temperaturile din <code>n</code> zile consecutive. Determinați câte zile sunt recorduri, adică au temperatura strict mai mare decât toate zilele anterioare. Prima zi este întotdeauna record.",
+  "intrare": "Fișierul de intrare <code>recorduri.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>recorduri.out</code> va conține numărul de recorduri.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "temperaturile sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "egalarea unui record nu este un record. Nici în iad."
+  ],
+  "exemple": [
+    {
+      "in": "7\n3 1 4 1 5 9 2",
+      "out": "4",
+      "expl": "Recordurile sunt 3, 4, 5 și 9."
+    }
+  ]
+}

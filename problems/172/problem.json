@@ -1,0 +1,28 @@
+{
+  "id": 172,
+  "titlu": "DiferențaMulțimilor",
+  "dificultate": "medie",
+  "capitol": "interclasare",
+  "fisier": "diferenta",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "interclasare",
+    "mulțimi"
+  ],
+  "poveste": "Comisia are lista A cu sufletele condamnate și lista B cu sufletele care au făcut recurs. Vrea să știe cine din A nu a făcut recurs, ca să înceapă pedeapsa imediat.",
+  "cerinta": "Se dau două mulțimi <code>A</code> și <code>B</code>, fiecare dată ca un vector strict crescător. Afișați elementele lui <code>A</code> care nu aparțin lui <code>B</code>, în ordine crescătoare. Dacă nu există niciun astfel de element, afișați <code>VID</code>.",
+  "intrare": "Fișierul de intrare <code>diferenta.in</code> conține pe prima linie numărul <code>n</code>, pe a doua linie cele <code>n</code> elemente ale lui <code>A</code>, pe a treia linie numărul <code>m</code>, iar pe a patra linie cele <code>m</code> elemente ale lui <code>B</code>.",
+  "iesire": "Fișierul de ieșire <code>diferenta.out</code> va conține elementele cerute, separate prin spații, sau mesajul <code>VID</code>.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 200.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 3 5 7 9\n3\n3 4 9",
+      "out": "1 5 7"
+    }
+  ]
+}

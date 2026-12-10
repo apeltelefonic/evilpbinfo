@@ -1,0 +1,28 @@
+{
+  "id": 138,
+  "titlu": "MinimulȘiPozițiile",
+  "dificultate": "ușoară",
+  "capitol": "maxime",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "minim",
+    "vectori"
+  ],
+  "poveste": "Cel mai slab suflet din cazan primește o pedeapsă specială. Problema e că sunt mai mulți la fel de slabi. Profesorul Belzebut vrea lista completă. Nu lasă pe nimeni pe dinafară.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Afișați valoarea minimă și toate pozițiile (numerotate de la 1) pe care apare aceasta.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran pe prima linie valoarea minimă, iar pe a doua linie pozițiile pe care apare, în ordine crescătoare, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "6\n4 2 7 2 9 2",
+      "out": "2\n2 4 6"
+    }
+  ]
+}

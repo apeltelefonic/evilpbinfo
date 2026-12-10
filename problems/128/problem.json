@@ -1,0 +1,35 @@
+{
+  "id": 128,
+  "titlu": "PunctulȘiCercul",
+  "dificultate": "medie",
+  "capitol": "decizie",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "decizie",
+    "geometrie",
+    "long long"
+  ],
+  "poveste": "Lucifer a desenat un cerc de foc pe podea. Cine stă în cerc e protejat. Cine stă pe cerc arde puțin. Cine stă în afară arde mult. Unde stă sufletul nostru?",
+  "cerinta": "Se dă un cerc prin centrul <code>(a, b)</code> și raza <code>r</code>, precum și un punct <code>(x, y)</code>. Afișați <code>INTERIOR</code> dacă punctul este strict în interiorul cercului, <code>PE CERC</code> dacă este pe cerc și <code>EXTERIOR</code> altfel.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele întregi <code>a b r</code>, iar pe a doua linie numerele întregi <code>x y</code>.",
+  "iesire": "Programul va afișa pe ecran unul dintre mesajele <code>INTERIOR</code>, <code>PE CERC</code>, <code>EXTERIOR</code>.",
+  "restrictii": [
+    "<code>-1.000.000.000 ≤ a, b, x, y ≤ 1.000.000.000</code>",
+    "<code>1 ≤ r ≤ 1.000.000.000</code>",
+    "folosiți <code>sqrt</code> pe propria răspundere. Răspunderea e mare."
+  ],
+  "exemple": [
+    {
+      "in": "0 0 5\n3 4",
+      "out": "PE CERC",
+      "expl": "Distanța de la (0, 0) la (3, 4) este exact 5."
+    },
+    {
+      "in": "1 1 2\n2 2",
+      "out": "INTERIOR"
+    }
+  ]
+}

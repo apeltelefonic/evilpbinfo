@@ -1,0 +1,27 @@
+{
+  "id": 170,
+  "titlu": "IntrusulȘiDispărutul",
+  "dificultate": "medie",
+  "capitol": "frecventa",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "frecvență",
+    "permutări"
+  ],
+  "poveste": "Lucifer avea <code>n</code> suflete numerotate de la 1 la <code>n</code>. Unul a evadat, iar în locul lui a intrat o clonă a altui suflet. Lucifer vrea numele amândurora: al intrusului și al dispărutului.",
+  "cerinta": "Se dau <code>n</code> numere naturale cuprinse între 1 și <code>n</code>. Exact o valoare apare de două ori, exact o valoare lipsește, iar celelalte apar o singură dată. Afișați valoarea care apare de două ori și valoarea care lipsește.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie cele <code>n</code> numere.",
+  "iesire": "Programul va afișa pe ecran valoarea dublată și valoarea lipsă, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>2 ≤ n ≤ 1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n3 1 3 5 2",
+      "out": "3 4"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pick = (arr, seed) => arr[Math.abs(seed ?? Math.floor(Math.random() * 1e9)) % arr.length];
-const ROMAN = { 9: 'IX', 10: 'X', 11: 'XI' };
+const ROMAN = { 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII' };
 
 async function api(path, opts) {
   const r = await fetch('/api' + path, opts);

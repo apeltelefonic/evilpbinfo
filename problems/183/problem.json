@@ -1,0 +1,28 @@
+{
+  "id": 183,
+  "titlu": "SimetriaPedepsei",
+  "dificultate": "ușoară",
+  "capitol": "matrice-patratice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "matrice pătratice",
+    "diagonala principală"
+  ],
+  "poveste": "Profesorul Belzebut are o obsesie: pedepsele trebuie să fie simetrice. Dacă sufletul <code>i</code> îl chinuie pe <code>j</code> cu <code>x</code> grade, atunci și <code>j</code> trebuie să-l chinuie pe <code>i</code> exact la fel.",
+  "cerinta": "Se dă o matrice pătratică de dimensiune <code>n</code>. Verificați dacă matricea este simetrică față de diagonala principală, adică <code>a[i][j] = a[j][i]</code> pentru orice <code>i</code> și <code>j</code>.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran <code>DA</code> dacă matricea este simetrică și <code>NU</code> altfel.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1 2 3\n2 5 6\n3 6 9",
+      "out": "DA"
+    }
+  ]
+}

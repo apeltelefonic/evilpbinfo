@@ -1,0 +1,35 @@
+{
+  "id": 147,
+  "titlu": "PutereaDinFactorial",
+  "dificultate": "medie",
+  "capitol": "divizibilitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "factorial",
+    "numere prime",
+    "Legendre"
+  ],
+  "poveste": "Lucifer calculează <code>n!</code> pentru <code>n</code> cu 18 cifre. Nu îl interesează rezultatul, doar de câte ori se împarte la numărul lui prim preferat. E un hobby ciudat, dar e iadul lui.",
+  "cerinta": "Se dau un număr natural <code>n</code> și un număr prim <code>p</code>. Determinați cel mai mare număr natural <code>e</code> astfel încât <code>p<sup>e</sup></code> divide <code>n! = 1 · 2 · … · n</code>.",
+  "intrare": "Programul citește de la tastatură numerele <code>n</code> și <code>p</code>, separate printr-un spațiu.",
+  "iesire": "Programul va afișa pe ecran numărul <code>e</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "<code>2 ≤ p ≤ 1.000.000.000</code>, <code>p</code> este prim",
+    "calcularea lui <code>n!</code> este lăsată ca exercițiu pentru următoarea viață."
+  ],
+  "exemple": [
+    {
+      "in": "10 2",
+      "out": "8",
+      "expl": "10! = 3628800 = 2⁸ · 14175."
+    },
+    {
+      "in": "25 5",
+      "out": "6"
+    }
+  ]
+}

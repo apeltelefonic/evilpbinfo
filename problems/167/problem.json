@@ -1,0 +1,29 @@
+{
+  "id": 167,
+  "titlu": "CifraPreferată",
+  "dificultate": "ușoară",
+  "capitol": "frecventa",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "frecvență",
+    "cifre"
+  ],
+  "poveste": "Fiecare demon are o cifră preferată. Comisia a decis că cifra preferată a iadului este cea care apare cel mai des în dosarele sufletelor. Cifra câștigătoare primește un premiu: nimic.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Determinați cifra care apare de cele mai multe ori în scrierea tuturor numerelor. Dacă sunt mai multe astfel de cifre, afișați-o pe cea mai mică.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran cifra cerută.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n121 33 4",
+      "out": "1",
+      "expl": "Cifrele 1 și 3 apar de câte două ori. Se alege cea mai mică."
+    }
+  ]
+}

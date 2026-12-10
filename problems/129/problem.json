@@ -1,0 +1,31 @@
+{
+  "id": 129,
+  "titlu": "DreptunghiurileSuprapuse",
+  "dificultate": "medie",
+  "capitol": "decizie",
+  "fisier": "suprapuse",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "decizie",
+    "geometrie",
+    "intersecție"
+  ],
+  "poveste": "Doi demoni și-au revendicat câte o parcelă dreptunghiulară de iad. Zona comună e motiv de război. Calculați cât de mare e războiul.",
+  "cerinta": "Se dau două dreptunghiuri cu laturile paralele cu axele. Fiecare este dat prin colțul din stânga-jos <code>(x1, y1)</code> și colțul din dreapta-sus <code>(x2, y2)</code>. Afișați aria intersecției lor (0 dacă nu au o zonă comună de arie nenulă).",
+  "intrare": "Fișierul de intrare <code>suprapuse.in</code> conține două linii, fiecare cu patru numere întregi <code>x1 y1 x2 y2</code> care descriu un dreptunghi.",
+  "iesire": "Fișierul de ieșire <code>suprapuse.out</code> va conține aria intersecției.",
+  "restrictii": [
+    "coordonatele sunt între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "<code>x1 &lt; x2</code>, <code>y1 &lt; y2</code>",
+    "dreptunghiurile care se ating doar pe margine nu se ceartă. Aria comună e 0."
+  ],
+  "exemple": [
+    {
+      "in": "0 0 4 3\n2 1 6 5",
+      "out": "4",
+      "expl": "Zona comună este dreptunghiul de la (2, 1) la (4, 3), cu aria 2 · 2 = 4."
+    }
+  ]
+}

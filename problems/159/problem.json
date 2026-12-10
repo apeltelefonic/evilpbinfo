@@ -1,0 +1,30 @@
+{
+  "id": 159,
+  "titlu": "SchimbulDeLocuri",
+  "dificultate": "dificilă",
+  "capitol": "sortare",
+  "fisier": "schimb",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "permutări",
+    "cicluri",
+    "sortare"
+  ],
+  "poveste": "Sufletele stau la coadă, numerotate de la 1 la <code>n</code>, dar într-o ordine haotică. Demonul de serviciu poate schimba între ele oricare două suflete. Fiecare schimb îl costă o țigară. Și vrea să-i rămână țigări.",
+  "cerinta": "Se dă o permutare a numerelor de la 1 la <code>n</code>. Printr-o operație se pot interschimba oricare două elemente (nu neapărat vecine). Determinați numărul minim de operații necesare pentru a ordona crescător permutarea.",
+  "intrare": "Fișierul de intrare <code>schimb.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie permutarea.",
+  "iesire": "Fișierul de ieșire <code>schimb.out</code> va conține numărul minim de interschimbări.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "dacă ai de gând să simulezi sortarea prin selecție, demonul de serviciu va muri de bătrânețe."
+  ],
+  "exemple": [
+    {
+      "in": "5\n2 3 1 5 4",
+      "out": "3",
+      "expl": "Pozițiile 1, 2, 3 formează un ciclu (2 interschimbări), iar pozițiile 4, 5 formează alt ciclu (o interschimbare)."
+    }
+  ]
+}

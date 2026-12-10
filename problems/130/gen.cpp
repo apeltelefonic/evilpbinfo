@@ -1,0 +1,11 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(int c,char**v){int t=atoi(v[1]);mt19937_64 r(t*313);
+const long long E=1000000000000000000LL;
+if(t==1){puts("5");return 0;}
+if(t==2){puts("1");return 0;}
+if(t==3){puts("2");return 0;}
+if(t==4){printf("%lld\n",E);return 0;}
+if(t==5){printf("%lld\n",E-1);return 0;}
+long long n=t<7?r()%1000+1:r()%E+1;printf("%lld\n",n);}

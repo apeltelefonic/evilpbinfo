@@ -1,0 +1,29 @@
+{
+  "id": 144,
+  "titlu": "RădăcinaDigitală",
+  "dificultate": "medie",
+  "capitol": "cifre",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "cifre",
+    "suma cifrelor",
+    "repetitive"
+  ],
+  "poveste": "Lucifer comprimă numerele: le înlocuiește cu suma cifrelor lor, din nou și din nou, până când rămâne o singură cifră. Apoi se laudă cu câți pași a avut nevoie.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Cât timp <code>n</code> are cel puțin două cifre, înlocuiți-l cu suma cifrelor sale. Afișați cifra obținută la final și numărul de înlocuiri efectuate.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran cifra finală și numărul de pași, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "9875",
+      "out": "2 3",
+      "expl": "9875 → 29 → 11 → 2."
+    }
+  ]
+}

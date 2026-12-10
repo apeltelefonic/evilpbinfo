@@ -1,0 +1,32 @@
+{
+  "id": 131,
+  "titlu": "DobândaDiavolului",
+  "dificultate": "ușoară",
+  "capitol": "repetitive",
+  "fisier": "dobanda",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "repetitive",
+    "while",
+    "simulare"
+  ],
+  "poveste": "Ai împrumutat un suflet de la diavol. Datoria crește în fiecare an cu <code>p</code> la sută, rotunjit în jos, pentru că diavolul e corect. Doar puțin.",
+  "cerinta": "O datorie are inițial valoarea <code>d</code>. La sfârșitul fiecărui an, datoria crește cu <code>[d · p / 100]</code> (partea întreagă), unde <code>d</code> este valoarea datoriei din acel moment. Determinați după câți ani datoria devine cel puțin <code>T</code>. Dacă <code>d ≥ T</code> de la început, răspunsul este <code>0</code>.",
+  "intrare": "Fișierul de intrare <code>dobanda.in</code> conține numerele naturale <code>d p T</code>, separate prin spații.",
+  "iesire": "Fișierul de ieșire <code>dobanda.out</code> va conține numărul de ani.",
+  "restrictii": [
+    "<code>100 ≤ d ≤ 1.000.000.000</code>",
+    "<code>1 ≤ p ≤ 100</code>",
+    "<code>1 ≤ T ≤ 1.000.000.000.000</code>",
+    "diavolul nu acceptă plata anticipată. A încercat cineva o dată. Încă plătește."
+  ],
+  "exemple": [
+    {
+      "in": "1000 10 1500",
+      "out": "5",
+      "expl": "Datoria trece prin 1100, 1210, 1331, 1464, 1610. Abia în anul al cincilea ajunge cel puțin 1500."
+    }
+  ]
+}

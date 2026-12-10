@@ -1,0 +1,31 @@
+{
+  "id": 133,
+  "titlu": "PerechiDeAceeașiParitate",
+  "dificultate": "ușoară",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "repetitive",
+    "paritate",
+    "citire până la 0"
+  ],
+  "poveste": "Sufletele intră în iad unul câte unul. Când doi consecutivi au aceeași paritate, portarul râde. Comisia vrea să știe de câte ori a râs portarul azi.",
+  "cerinta": "Se citesc numere întregi nenule până la întâlnirea valorii <code>0</code>, care nu face parte din șir. Determinați câte perechi de numere aflate pe poziții consecutive în șir au aceeași paritate.",
+  "intrare": "Programul citește de la tastatură numere întregi separate prin spații sau linii noi; ultimul număr citit este <code>0</code>.",
+  "iesire": "Programul va afișa pe ecran numărul de perechi.",
+  "restrictii": [
+    "șirul are cel mult <code>1.000.000</code> de elemente",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "atenție: <code>-3 % 2</code> nu este ce crezi. Portarul râde și de asta."
+  ],
+  "exemple": [
+    {
+      "in": "3 5 2 8 7 0",
+      "out": "2",
+      "expl": "Perechile (3, 5) și (2, 8) au aceeași paritate."
+    }
+  ]
+}

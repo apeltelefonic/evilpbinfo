@@ -1,0 +1,29 @@
+{
+  "id": 150,
+  "titlu": "PiramidaDeNumere",
+  "dificultate": "medie",
+  "capitol": "siruri-generate",
+  "fisier": "piramida",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "șiruri",
+    "formule"
+  ],
+  "poveste": "Comisia construiește o piramidă din numere: pe nivelul 1 scrie 1, pe nivelul 2 scrie 1 2, pe nivelul 3 scrie 1 2 3, și tot așa. Apoi o citește pe un singur rând, ca să fie mai greu.",
+  "cerinta": "Se consideră șirul <code>1, 1, 2, 1, 2, 3, 1, 2, 3, 4, …</code>, obținut scriind succesiv secvențele <code>1, 2, …, k</code> pentru <code>k = 1, 2, 3, …</code>. Pentru fiecare dintre cele <code>q</code> întrebări, afișați termenul de pe poziția <code>n</code>.",
+  "intrare": "Fișierul de intrare <code>piramida.in</code> conține pe prima linie numărul <code>q</code>, iar pe următoarele <code>q</code> linii câte un număr <code>n</code>.",
+  "iesire": "Fișierul de ieșire <code>piramida.out</code> va conține <code>q</code> linii, pe fiecare termenul cerut.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ n ≤ 1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1\n8\n10",
+      "out": "1\n2\n4",
+      "expl": "Șirul începe cu 1, 1, 2, 1, 2, 3, 1, 2, 3, 4."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 184,
+  "titlu": "CelePatruZone",
+  "dificultate": "medie",
+  "capitol": "matrice-patratice",
+  "fisier": "zone",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "matrice pătratice",
+    "diagonale",
+    "zone"
+  ],
+  "poveste": "Comisia împarte iadul pătrat după cele două diagonale. Ies patru teritorii: Nord, Est, Sud și Vest. Diagonalele sunt zonă neutră, unde nu stă nimeni, pentru că acolo bate vântul.",
+  "cerinta": "Se dă o matrice pătratică de dimensiune <code>n</code>, cu liniile și coloanele numerotate de la 1. Cele două diagonale împart elementele care nu se află pe nicio diagonală în patru zone: Nord (<code>i &lt; j</code> și <code>i + j &lt; n + 1</code>), Est (<code>i &lt; j</code> și <code>i + j &gt; n + 1</code>), Sud (<code>i &gt; j</code> și <code>i + j &gt; n + 1</code>) și Vest (<code>i &gt; j</code> și <code>i + j &lt; n + 1</code>). Afișați suma elementelor din fiecare zonă.",
+  "intrare": "Fișierul de intrare <code>zone.in</code> conține pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>zone.out</code> va conține patru numere separate prin spații: sumele zonelor Nord, Est, Sud și Vest, în această ordine.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "o zonă fără elemente are suma 0."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16",
+      "out": "5 20 29 14",
+      "expl": "Nord: 2 + 3. Est: 8 + 12. Sud: 14 + 15. Vest: 5 + 9."
+    }
+  ]
+}

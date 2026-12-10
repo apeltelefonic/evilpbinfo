@@ -1,0 +1,29 @@
+{
+  "id": 152,
+  "titlu": "LaLoculLor",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-vectori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "vectori",
+    "parcurgere"
+  ],
+  "poveste": "Fiecare suflet are un loc numerotat în coada spre cazan. Unii, din pură întâmplare, stau exact pe locul care poartă numărul lor. Comisia îi suspectează de ordine și vrea să-i numere.",
+  "cerinta": "Se dă un vector cu <code>n</code> elemente numere naturale, cu pozițiile numerotate de la 1. Determinați pentru câte poziții <code>i</code> elementul de pe poziția <code>i</code> este egal cu <code>i</code>.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Programul va afișa pe ecran numărul de poziții cerut.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "elementele vectorului sunt cel mult <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n1 3 3 2 5",
+      "out": "3",
+      "expl": "Pozițiile 1, 3 și 5 conțin chiar numărul lor."
+    }
+  ]
+}

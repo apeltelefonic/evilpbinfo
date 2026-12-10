@@ -1,0 +1,29 @@
+{
+  "id": 164,
+  "titlu": "SecvențaPară",
+  "dificultate": "ușoară",
+  "capitol": "secvente",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "secvențe",
+    "paritate"
+  ],
+  "poveste": "Profesorul Belzebut caută cel mai lung șir de suflete consecutive care au toate un număr par de păcate. Le consideră „echilibrate” și le pedepsește în grup, cu reducere.",
+  "cerinta": "Se dau <code>n</code> numere întregi, dintre care cel puțin unul este par. Determinați lungimea maximă a unei secvențe de elemente consecutive care sunt toate pare și poziția de început a primei astfel de secvențe de lungime maximă (pozițiile se numerotează de la 1).",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran lungimea maximă și poziția de început, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "8\n1 2 4 3 6 8 10 5",
+      "out": "3 5",
+      "expl": "Secvența 6, 8, 10 începe pe poziția 5."
+    }
+  ]
+}

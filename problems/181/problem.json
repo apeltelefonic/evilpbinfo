@@ -1,0 +1,30 @@
+{
+  "id": 181,
+  "titlu": "PuncteȘa",
+  "dificultate": "medie",
+  "capitol": "parcurgere-matrice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "matrice",
+    "minim",
+    "maxim"
+  ],
+  "poveste": "Un punct șa este un element care se crede cel mai mic de pe linia lui și, în același timp, cel mai mare de pe coloana lui. E un suflet complicat. Lucifer îi adoră pe cei complicați.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane. Un element este punct șa dacă este cel mai mic de pe linia sa (pot exista și alte elemente egale cu el pe linie) și cel mai mare de pe coloana sa (pot exista și alte elemente egale cu el pe coloană). Determinați numărul de puncte șa.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran numărul de puncte șa.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 3\n4 5 6\n7 8 9",
+      "out": "1",
+      "expl": "Elementul 7 este minimul liniei a treia și maximul primei coloane."
+    }
+  ]
+}

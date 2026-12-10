@@ -1,0 +1,30 @@
+{
+  "id": 136,
+  "titlu": "SumaPătratelor",
+  "dificultate": "medie",
+  "capitol": "sume",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sume",
+    "formule",
+    "modulo"
+  ],
+  "poveste": "Comisia adună pătratele numerelor de la 1 la <code>n</code>. Pentru că <code>n</code> are 18 cifre, rezultatul nu încape nici în iad, așa că se cere doar restul împărțirii la 1.000.000.007.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Calculați <code>(1² + 2² + … + n²) mod 1.000.000.007</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran restul cerut.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "formula e cunoscută. Împărțirea la 6 cu modulo nu e chiar așa de cunoscută."
+  ],
+  "exemple": [
+    {
+      "in": "3",
+      "out": "14",
+      "expl": "1 + 4 + 9 = 14."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 158,
+  "titlu": "PareȘiImpare",
+  "dificultate": "medie",
+  "capitol": "sortare",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "sortare",
+    "paritate"
+  ],
+  "poveste": "Lucifer separă sufletele în pare și impare. Pe cele pare le așază frumos, crescător. Pe cele impare le așază descrescător, ca să le arate că nu sunt la fel de importante.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Afișați mai întâi numerele pare în ordine crescătoare, apoi numerele impare în ordine descrescătoare.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran numerele în ordinea cerută, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "și numerele negative au paritate. Doar că <code>%</code> uită uneori asta."
+  ],
+  "exemple": [
+    {
+      "in": "6\n5 2 -3 8 1 4",
+      "out": "2 4 8 5 1 -3"
+    }
+  ]
+}

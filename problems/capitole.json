@@ -240,6 +240,97 @@
           ]
         }
       ]
+    },
+    {
+      "clasa": 12,
+      "titlu": "Clasa a XII-a",
+      "motto": "Bacalaureatul se apropie. Olimpiada te pândește. Noi doar zâmbim.",
+      "grupe": [
+        {
+          "id": "structuri-avansate",
+          "titlu": "Structuri de date avansate",
+          "capitole": [
+            {
+              "id": "heap",
+              "titlu": "Cozi de prioritate (heap)"
+            },
+            {
+              "id": "dsu",
+              "titlu": "Păduri de mulțimi disjuncte"
+            },
+            {
+              "id": "arbori-intervale",
+              "titlu": "Arbori indexați binar și arbori de intervale"
+            }
+          ]
+        },
+        {
+          "id": "teoria-numerelor",
+          "titlu": "Teoria numerelor",
+          "capitole": [
+            {
+              "id": "ciur",
+              "titlu": "Ciurul lui Eratostene"
+            },
+            {
+              "id": "aritmetica-modulara",
+              "titlu": "Aritmetică modulară și combinatorică"
+            }
+          ]
+        },
+        {
+          "id": "grafuri-avansate",
+          "titlu": "Grafuri avansate",
+          "capitole": [
+            {
+              "id": "sortare-topologica",
+              "titlu": "Sortare topologică"
+            },
+            {
+              "id": "apm",
+              "titlu": "Arbori parțiali de cost minim"
+            },
+            {
+              "id": "dijkstra",
+              "titlu": "Algoritmul lui Dijkstra"
+            }
+          ]
+        },
+        {
+          "id": "algoritmi-siruri",
+          "titlu": "Algoritmi pe șiruri",
+          "capitole": [
+            {
+              "id": "potrivire-siruri",
+              "titlu": "Potrivirea șirurilor (KMP, hashing)"
+            }
+          ]
+        },
+        {
+          "id": "geometrie",
+          "titlu": "Geometrie computațională",
+          "capitole": [
+            {
+              "id": "geometrie",
+              "titlu": "Puncte, segmente și poligoane"
+            }
+          ]
+        },
+        {
+          "id": "tehnici-avansate",
+          "titlu": "Tehnici de optimizare",
+          "capitole": [
+            {
+              "id": "tehnici",
+              "titlu": "Sume parțiale, Șmenul lui Mars, doi pointeri"
+            },
+            {
+              "id": "pd-avansata",
+              "titlu": "Programare dinamică avansată"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

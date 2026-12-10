@@ -1,0 +1,28 @@
+{
+  "id": 179,
+  "titlu": "SumelePeColoane",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-matrice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "matrice",
+    "sume"
+  ],
+  "poveste": "Profesorul Belzebut ține evidența păcatelor într-un tabel: pe linii sunt zilele, pe coloane sunt sufletele. La final de an vrea totalul pentru fiecare suflet. Manual. Adică tu.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, cu elemente numere întregi. Afișați suma elementelor de pe fiecare coloană.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran <code>m</code> numere separate prin spații: sumele coloanelor, de la stânga la dreapta.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "2 3\n1 2 3\n4 5 6",
+      "out": "5 7 9"
+    }
+  ]
+}

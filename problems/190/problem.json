@@ -1,0 +1,32 @@
+{
+  "id": 190,
+  "titlu": "TurnurileDamnate",
+  "dificultate": "medie",
+  "capitol": "matrice-diverse",
+  "fisier": "turnuri",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "tablă de șah",
+    "numărare",
+    "sortare"
+  ],
+  "poveste": "Pe o tablă uriașă stau <code>k</code> turnuri ale iadului. Un turn arde tot ce se află pe linia și pe coloana lui. Sufletele caută căsuțele sigure. Sunt mai puține decât speră.",
+  "cerinta": "O tablă are <code>n</code> linii și <code>m</code> coloane. Pe tablă se află <code>k</code> turnuri, în căsuțe distincte. O căsuță este sigură dacă pe linia ei și pe coloana ei nu se află niciun turn. Determinați numărul de căsuțe sigure.",
+  "intrare": "Fișierul de intrare <code>turnuri.in</code> conține pe prima linie numerele <code>n m k</code>, apoi <code>k</code> linii cu câte două numere <code>x y</code>: linia și coloana unui turn.",
+  "iesire": "Fișierul de ieșire <code>turnuri.out</code> va conține numărul de căsuțe sigure.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1.000.000.000</code>",
+    "<code>1 ≤ k ≤ 100.000</code>",
+    "<code>1 ≤ x ≤ n</code>, <code>1 ≤ y ≤ m</code>",
+    "tabla are până la un trilion de trilioane de căsuțe. Nu o desena."
+  ],
+  "exemple": [
+    {
+      "in": "3 4 2\n1 1\n2 3",
+      "out": "2",
+      "expl": "Liniile 1, 2 și coloanele 1, 3 sunt arse. Rămân căsuțele (3, 2) și (3, 4)."
+    }
+  ]
+}

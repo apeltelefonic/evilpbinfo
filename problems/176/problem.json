@@ -1,0 +1,30 @@
+{
+  "id": 176,
+  "titlu": "DubluDupăPar",
+  "dificultate": "ușoară",
+  "capitol": "stergeri-inserari",
+  "fisier": "dublu",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "inserări",
+    "vectori",
+    "paritate"
+  ],
+  "poveste": "Comisia a hotărât că fiecare suflet cu număr par de păcate trebuie urmat în coadă de geamănul lui, care are de două ori mai multe. De unde apar gemenii nu e treaba voastră.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. După fiecare element par se inserează un nou element, egal cu dublul acestuia. Afișați vectorul obținut.",
+  "intrare": "Fișierul de intrare <code>dublu.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>dublu.out</code> va conține elementele vectorului obținut, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "dublul unui miliard nu mai încape în <code>int</code>. Comisia știe. Comisia speră că tu nu."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 2 3 4",
+      "out": "1 2 4 3 4 8"
+    }
+  ]
+}

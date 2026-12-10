@@ -1,0 +1,30 @@
+{
+  "id": 188,
+  "titlu": "VârfuriDeFoc",
+  "dificultate": "ușoară",
+  "capitol": "matrice-diverse",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "matrice",
+    "vecini"
+  ],
+  "poveste": "Pe harta iadului, un vârf de foc este o zonă mai fierbinte decât toți vecinii ei. Acolo se fac grătarele de duminică. Comisia vrea să știe câte grătare se pot organiza.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane. Un element este vârf dacă este strict mai mare decât toți vecinii săi existenți (sus, jos, stânga, dreapta). Determinați numărul de vârfuri.",
+  "intrare": "Programul citește de la tastatură pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran numărul de vârfuri.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "un element fără niciun vecin este vârf. E singur, dar măcar e primul."
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 1\n2 5 2\n1 2 1",
+      "out": "1",
+      "expl": "Doar 5 este mai mare decât toți vecinii săi."
+    }
+  ]
+}

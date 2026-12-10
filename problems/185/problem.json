@@ -1,0 +1,30 @@
+{
+  "id": 185,
+  "titlu": "PătratulMagic",
+  "dificultate": "ușoară",
+  "capitol": "matrice-patratice",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "matrice pătratice",
+    "sume"
+  ],
+  "poveste": "Lucifer colecționează pătrate magice. Unii vrăjitori i-au trimis falsuri. Verificați colecția înainte ca Lucifer să se facă de râs la expoziția anuală a iadului.",
+  "cerinta": "Se dă o matrice pătratică de dimensiune <code>n</code>. Ea este pătrat magic dacă suma fiecărei linii, suma fiecărei coloane și sumele celor două diagonale sunt toate egale. Afișați <code>DA</code> dacă matricea este pătrat magic și <code>NU</code> altfel.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, apoi <code>n</code> linii cu câte <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran <code>DA</code> sau <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "numerele nu trebuie să fie distincte. Lucifer e tolerant cu repetițiile."
+  ],
+  "exemple": [
+    {
+      "in": "3\n2 7 6\n9 5 1\n4 3 8",
+      "out": "DA",
+      "expl": "Toate liniile, coloanele și diagonalele au suma 15."
+    }
+  ]
+}

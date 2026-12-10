@@ -1,0 +1,30 @@
+{
+  "id": 157,
+  "titlu": "SortareDupăSumaCifrelor",
+  "dificultate": "medie",
+  "capitol": "sortare",
+  "fisier": "sumacif",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "sortare",
+    "cifre",
+    "comparator"
+  ],
+  "poveste": "Comisia Infernală nu sortează sufletele după valoare, ci după suma cifrelor lor. E un sistem nou. A fost votat cu unanimitate de un singur membru.",
+  "cerinta": "Se dau <code>n</code> numere naturale. Ordonați-le crescător după suma cifrelor. Numerele cu aceeași sumă a cifrelor se ordonează crescător după valoare.",
+  "intrare": "Fișierul de intrare <code>sumacif.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>sumacif.out</code> va conține numerele ordonate, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n91 19 100 5 23",
+      "out": "100 5 23 19 91",
+      "expl": "Sumele cifrelor sunt 10, 10, 1, 5, 5."
+    }
+  ]
+}

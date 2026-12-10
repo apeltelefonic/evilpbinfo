@@ -1,0 +1,31 @@
+{
+  "id": 177,
+  "titlu": "AnihilareaPerechilor",
+  "dificultate": "medie",
+  "capitol": "stergeri-inserari",
+  "fisier": "anihilare",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "ștergeri",
+    "stivă",
+    "simulare"
+  ],
+  "poveste": "Când două suflete identice ajung unul lângă altul, se anihilează reciproc într-un mic big bang infernal. Lucifer stă cu popcorn și așteaptă să vadă ce rămâne.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere naturale. Cât timp există două elemente vecine egale, acestea sunt eliminate amândouă din vector (cele rămase se alipesc). Afișați vectorul final sau <code>VID</code> dacă nu mai rămâne niciun element. Se poate demonstra că rezultatul nu depinde de ordinea eliminărilor.",
+  "intrare": "Fișierul de intrare <code>anihilare.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale.",
+  "iesire": "Fișierul de ieșire <code>anihilare.out</code> va conține elementele rămase, separate prin spații, sau mesajul <code>VID</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000</code>",
+    "simularea naivă, cu ștergeri repetate, e foarte satisfăcătoare. Și foarte lentă."
+  ],
+  "exemple": [
+    {
+      "in": "7\n1 2 3 3 2 4 4",
+      "out": "1",
+      "expl": "1 2 3 3 2 4 4 → 1 2 2 4 4 → 1 4 4 → 1."
+    }
+  ]
+}

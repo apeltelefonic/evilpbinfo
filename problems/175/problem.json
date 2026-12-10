@@ -1,0 +1,28 @@
+{
+  "id": 175,
+  "titlu": "ȘtergereaZerourilor",
+  "dificultate": "ușoară",
+  "capitol": "stergeri-inserari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "ștergeri",
+    "vectori"
+  ],
+  "poveste": "Profesorul Belzebut nu suportă sufletele cu zero păcate. Le consideră o insultă la adresa instituției. Le șterge din registru fără milă și fără formular.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Eliminați din vector toate elementele egale cu <code>0</code> și afișați vectorul rămas. Dacă nu rămâne niciun element, afișați <code>VID</code>.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran elementele rămase, separate prin spații, sau mesajul <code>VID</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "6\n0 3 0 0 5 1",
+      "out": "3 5 1"
+    }
+  ]
+}

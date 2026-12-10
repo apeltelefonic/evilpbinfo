@@ -1,0 +1,30 @@
+{
+  "id": 130,
+  "titlu": "SumaAlternantă",
+  "dificultate": "ușoară",
+  "capitol": "repetitive",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "formule",
+    "capcană",
+    "long long"
+  ],
+  "poveste": "Lucifer adună și scade pe rând, ca un contabil bipolar: plus unu, minus doi, plus trei, minus patru... Ar vrea să ajungă până la un număr cu 18 cifre. Cazanul are răbdare. Evaluatorul nu.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Calculați <code>S = 1 - 2 + 3 - 4 + … ± n</code> (termenul <code>k</code> are semnul plus dacă <code>k</code> este impar și minus dacă <code>k</code> este par).",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran valoarea lui <code>S</code>.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "o buclă până la <code>n</code> va termina cam pe când se răcește iadul."
+  ],
+  "exemple": [
+    {
+      "in": "5",
+      "out": "3",
+      "expl": "1 - 2 + 3 - 4 + 5 = 3."
+    }
+  ]
+}

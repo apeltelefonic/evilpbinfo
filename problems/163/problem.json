@@ -1,0 +1,31 @@
+{
+  "id": 163,
+  "titlu": "FabricaDeSuflete",
+  "dificultate": "dificilă",
+  "capitol": "cautare-binara",
+  "fisier": "fabrica",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "căutare binară pe rezultat",
+    "depășire"
+  ],
+  "poveste": "În fabrica iadului sunt <code>n</code> demoni-muncitori. Demonul <code>i</code> produce un suflet chinuit la fiecare <code>t<sub>i</sub></code> secunde. Șeful vrea <code>m</code> suflete. Toți încep în același timp și lucrează în paralel, fără pauză de țigară.",
+  "cerinta": "Se dau <code>n</code> timpi <code>t<sub>1</sub>, …, t<sub>n</sub></code> și un număr <code>m</code>. Muncitorul <code>i</code> termină câte un produs la momentele <code>t<sub>i</sub>, 2·t<sub>i</sub>, 3·t<sub>i</sub>, …</code>. Determinați momentul minim la care s-au terminat, în total, cel puțin <code>m</code> produse.",
+  "intrare": "Fișierul de intrare <code>fabrica.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, iar pe a doua linie <code>n</code> numere naturale <code>t<sub>i</sub></code>.",
+  "iesire": "Fișierul de ieșire <code>fabrica.out</code> va conține momentul minim.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "<code>1 ≤ m ≤ 1.000.000.000</code>",
+    "<code>1 ≤ t<sub>i</sub> ≤ 1.000.000.000</code>",
+    "răspunsul poate avea 18 cifre, iar suma produselor poate depăși orice tip întreg dacă nu ai grijă."
+  ],
+  "exemple": [
+    {
+      "in": "3 7\n2 3 7",
+      "out": "8",
+      "expl": "La momentul 8 s-au terminat 4 + 2 + 1 = 7 produse. La momentul 7 erau doar 3 + 2 + 1 = 6."
+    }
+  ]
+}

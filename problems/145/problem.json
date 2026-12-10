@@ -1,0 +1,28 @@
+{
+  "id": 145,
+  "titlu": "CmmdcȘirului",
+  "dificultate": "ușoară",
+  "capitol": "divizibilitate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "cmmdc",
+    "Euclid"
+  ],
+  "poveste": "Profesorul Belzebut caută divizorul comun al tuturor păcatelor. Apoi îi numără pe cei care sunt exact atât de păcătoși, nici mai mult, nici mai puțin.",
+  "cerinta": "Se dau <code>n</code> numere naturale nenule. Determinați cel mai mare divizor comun al tuturor numerelor și câte dintre numere sunt egale cu acesta.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere naturale nenule.",
+  "iesire": "Programul va afișa pe ecran cel mai mare divizor comun și numărul de elemente egale cu el, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cel mult <code>1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4\n12 18 6 24",
+      "out": "6 1"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 186,
+  "titlu": "AntidiagonalePeRând",
+  "dificultate": "medie",
+  "capitol": "matrice-patratice",
+  "fisier": "antidiag",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "matrice",
+    "diagonale",
+    "parcurgere"
+  ],
+  "poveste": "Un demon cu strabism citește matricea doar pe diagonale secundare. Așa i se pare mai logic. Ceilalți demoni s-au obișnuit și citesc la fel, din solidaritate.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane, numerotate de la 1. Afișați elementele grupate după valoarea <code>i + j</code>: pentru fiecare valoare <code>s</code> de la <code>2</code> la <code>n + m</code>, pe câte o linie separată, afișați elementele <code>a[i][j]</code> cu <code>i + j = s</code>, în ordinea crescătoare a lui <code>i</code>.",
+  "intrare": "Fișierul de intrare <code>antidiag.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>antidiag.out</code> va conține <code>n + m - 1</code> linii, fiecare conținând elementele unei antidiagonale, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 500</code>",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 3\n1 2 3\n4 5 6\n7 8 9",
+      "out": "1\n2 4\n3 5 7\n6 8\n9"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": 140,
+  "titlu": "ProdusulMaximDeTrei",
+  "dificultate": "medie",
+  "capitol": "maxime",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "maxim",
+    "numere negative",
+    "sortare"
+  ],
+  "poveste": "Lucifer alege trei suflete și înmulțește păcatele lor. Unele păcate sunt negative (fapte bune, dezgustător). Dar minus ori minus face plus, iar Lucifer adoră matematica.",
+  "cerinta": "Se dau <code>n</code> numere întregi. Alegeți trei numere aflate pe poziții diferite astfel încât produsul lor să fie maxim. Afișați acest produs.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran produsul maxim.",
+  "restrictii": [
+    "<code>3 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>",
+    "cele mai mari trei numere nu sunt mereu răspunsul. Lucifer contează pe asta."
+  ],
+  "exemple": [
+    {
+      "in": "5\n-10 -10 1 3 2",
+      "out": "300",
+      "expl": "(-10) · (-10) · 3 = 300."
+    }
+  ]
+}

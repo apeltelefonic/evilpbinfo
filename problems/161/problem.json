@@ -1,0 +1,30 @@
+{
+  "id": 161,
+  "titlu": "NumărareaPeInterval",
+  "dificultate": "medie",
+  "capitol": "cautare-binara",
+  "fisier": "interval",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "căutare binară",
+    "sortare",
+    "intervale"
+  ],
+  "poveste": "Comisia Infernală vrea să știe câte suflete au păcatele între două limite. Întreabă de sute de mii de ori, pentru că nu ține minte răspunsurile. Comisiile nu țin minte nimic.",
+  "cerinta": "Se dau <code>n</code> numere întregi și <code>q</code> întrebări. Fiecare întrebare conține două numere <code>a ≤ b</code>; răspunsul este câte dintre cele <code>n</code> numere <code>x</code> verifică <code>a ≤ x ≤ b</code>.",
+  "intrare": "Fișierul de intrare <code>interval.in</code> conține pe prima linie numerele <code>n</code> și <code>q</code>, pe a doua linie <code>n</code> numere întregi, apoi <code>q</code> linii cu câte două numere <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>interval.out</code> va conține <code>q</code> linii, pe fiecare răspunsul la întrebarea corespunzătoare.",
+  "restrictii": [
+    "<code>1 ≤ n, q ≤ 200.000</code>",
+    "toate numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "6 2\n7 2 9 4 4 1\n2 4\n5 6",
+      "out": "3\n0",
+      "expl": "În intervalul [2, 4] sunt numerele 2, 4, 4. În [5, 6] nu e niciunul."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": 142,
+  "titlu": "CifraMaximăȘiApariții",
+  "dificultate": "ușoară",
+  "capitol": "cifre",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "cifre",
+    "maxim"
+  ],
+  "poveste": "Fiecare număr are o cifră care se crede șefa. Profesorul Belzebut vrea să știe cine e și câte clone are.",
+  "cerinta": "Se dă un număr natural <code>n</code>. Afișați cea mai mare cifră a lui <code>n</code> și de câte ori apare aceasta în scrierea lui <code>n</code>.",
+  "intrare": "Programul citește de la tastatură numărul natural <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran cifra maximă și numărul de apariții, separate printr-un spațiu.",
+  "restrictii": [
+    "<code>0 ≤ n ≤ 1.000.000.000.000.000.000</code>",
+    "și 0 are cifre. Una singură, dar o are."
+  ],
+  "exemple": [
+    {
+      "in": "9091",
+      "out": "9 2"
+    }
+  ]
+}

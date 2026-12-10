@@ -1,0 +1,30 @@
+{
+  "id": 154,
+  "titlu": "SumeleSufixelor",
+  "dificultate": "medie",
+  "capitol": "parcurgere-vectori",
+  "fisier": "sufixe",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Lucifer",
+  "etichete": [
+    "vectori",
+    "sume",
+    "eficiență"
+  ],
+  "poveste": "Lucifer vrea să știe, pentru fiecare suflet din coadă, câte păcate au în total el și toți cei din spatele lui. Coada are o sută de mii de suflete. Lucifer are o secundă.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi <code>a<sub>1</sub>, …, a<sub>n</sub></code>. Pentru fiecare poziție <code>i</code>, afișați suma <code>a<sub>i</sub> + a<sub>i+1</sub> + … + a<sub>n</sub></code>.",
+  "intrare": "Fișierul de intrare <code>sufixe.in</code> conține pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Fișierul de ieșire <code>sufixe.out</code> va conține <code>n</code> numere separate prin spații: sumele cerute, în ordinea pozițiilor.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>",
+    "două bucle imbricate sunt o invitație directă la TLE."
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 2 3 4",
+      "out": "10 9 7 4"
+    }
+  ]
+}

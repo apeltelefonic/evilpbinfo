@@ -1,0 +1,29 @@
+{
+  "id": 178,
+  "titlu": "MediileInserate",
+  "dificultate": "ușoară",
+  "capitol": "stergeri-inserari",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "inserări",
+    "medie aritmetică"
+  ],
+  "poveste": "Între două suflete vecine se strecoară uneori un al treilea, exact „la mijloc”. Dar numai dacă mijlocul este un număr întreg. Iadul nu lucrează cu jumătăți de suflet.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Între oricare două elemente vecine din vectorul inițial a căror sumă este pară se inserează media lor aritmetică. Afișați vectorul obținut.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran elementele vectorului obținut, separate prin spații.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 3 4 8",
+      "out": "1 2 3 4 6 8",
+      "expl": "Între 1 și 3 se pune 2, între 4 și 8 se pune 6. Suma 3 + 4 este impară."
+    }
+  ]
+}

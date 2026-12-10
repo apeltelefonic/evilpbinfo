@@ -1,0 +1,27 @@
+{
+  "id": 173,
+  "titlu": "TreiCozi",
+  "dificultate": "ușoară",
+  "capitol": "interclasare",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "interclasare"
+  ],
+  "poveste": "La poarta iadului s-au format trei cozi, fiecare ordonată după gravitatea păcatelor. Portarul vrea o singură coadă, tot ordonată. Și o vrea acum.",
+  "cerinta": "Se dau trei vectori sortați crescător. Afișați toate elementele lor, la un loc, în ordine crescătoare.",
+  "intrare": "Programul citește de la tastatură trei perechi de linii: pe prima linie a fiecărei perechi este numărul de elemente al vectorului, iar pe a doua elementele lui, sortate crescător.",
+  "iesire": "Programul va afișa pe ecran toate elementele, în ordine crescătoare, separate prin spații.",
+  "restrictii": [
+    "fiecare vector are între <code>1</code> și <code>100.000</code> de elemente",
+    "elementele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "2\n1 5\n3\n2 3 9\n1\n4",
+      "out": "1 2 3 4 5 9"
+    }
+  ]
+}

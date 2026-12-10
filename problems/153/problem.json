@@ -1,0 +1,33 @@
+{
+  "id": 153,
+  "titlu": "OglindaVectorului",
+  "dificultate": "ușoară",
+  "capitol": "parcurgere-vectori",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "vectori",
+    "palindrom",
+    "parcurgere"
+  ],
+  "poveste": "Profesorul Belzebut ține un vector în fața oglinzii. Dacă imaginea din oglindă arată la fel ca vectorul, vectorul e declarat narcisist și trimis la terapie infernală.",
+  "cerinta": "Se dă un vector cu <code>n</code> numere întregi. Afișați elementele în ordine inversă, apoi verificați dacă vectorul este palindrom (se citește la fel de la stânga la dreapta și de la dreapta la stânga).",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran pe prima linie elementele vectorului în ordine inversă, separate prin spații, iar pe a doua linie <code>DA</code> dacă vectorul este palindrom sau <code>NU</code> altfel.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "4\n1 2 3 4",
+      "out": "4 3 2 1\nNU"
+    },
+    {
+      "in": "5\n7 2 9 2 7",
+      "out": "7 2 9 2 7\nDA"
+    }
+  ]
+}

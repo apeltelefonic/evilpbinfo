@@ -1,0 +1,29 @@
+{
+  "id": 156,
+  "titlu": "MedianaPedepselor",
+  "dificultate": "ușoară",
+  "capitol": "sortare",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "sortare",
+    "mediană"
+  ],
+  "poveste": "Profesorul Belzebut nu dă nici cea mai mare pedeapsă, nici cea mai mică. Dă pedeapsa din mijloc. Spune că așa e corect. Nimeni nu e convins.",
+  "cerinta": "Se dau <code>n</code> numere întregi, unde <code>n</code> este impar. Afișați mediana lor, adică elementul care ar ocupa poziția din mijloc dacă numerele ar fi sortate crescător.",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>n</code>, iar pe a doua linie <code>n</code> numere întregi.",
+  "iesire": "Programul va afișa pe ecran mediana.",
+  "restrictii": [
+    "<code>1 ≤ n ≤ 100.000</code>, <code>n</code> impar",
+    "numerele sunt cuprinse între <code>-1.000.000.000</code> și <code>1.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "5\n7 1 9 3 5",
+      "out": "5",
+      "expl": "Sortat: 1 3 5 7 9. Elementul din mijloc este 5."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 148,
+  "titlu": "ScaraRepetată",
+  "dificultate": "medie",
+  "capitol": "siruri-generate",
+  "fisier": "",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "anonim (nu vrei să știi)",
+  "etichete": [
+    "șiruri",
+    "formule",
+    "căutare"
+  ],
+  "poveste": "Pe scara iadului, treapta 1 apare o dată, treapta 2 de două ori, treapta 3 de trei ori, și tot așa. Cine urcă scara are impresia că nu mai avansează. Are dreptate.",
+  "cerinta": "Se consideră șirul <code>1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …</code>, în care fiecare număr natural <code>k</code> apare de exact <code>k</code> ori. Pentru fiecare dintre cele <code>q</code> întrebări, afișați termenul de pe poziția <code>n</code> (pozițiile se numerotează de la 1).",
+  "intrare": "Programul citește de la tastatură pe prima linie numărul <code>q</code>, iar pe următoarele <code>q</code> linii câte un număr <code>n</code>.",
+  "iesire": "Programul va afișa pe ecran <code>q</code> linii, pe fiecare termenul cerut.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 100.000</code>",
+    "<code>1 ≤ n ≤ 1.000.000.000.000.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3\n1\n7\n10",
+      "out": "1\n4\n4"
+    }
+  ]
+}

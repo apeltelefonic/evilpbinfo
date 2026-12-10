@@ -1,0 +1,31 @@
+{
+  "id": 146,
+  "titlu": "SufleteÎnfrățite",
+  "dificultate": "medie",
+  "capitol": "divizibilitate",
+  "fisier": "infratite",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Comisia Infernală",
+  "etichete": [
+    "divizori",
+    "numere prietene",
+    "radical"
+  ],
+  "poveste": "Două suflete sunt înfrățite dacă suma divizorilor proprii ai unuia este exact celălalt, și invers. Comisia Infernală le pune în același cazan, ca să nu se plictisească.",
+  "cerinta": "Pentru un număr natural <code>x</code>, divizorii proprii sunt divizorii lui <code>x</code> mai mici decât <code>x</code>. Două numere distincte <code>a</code> și <code>b</code> sunt înfrățite dacă suma divizorilor proprii ai lui <code>a</code> este <code>b</code> și suma divizorilor proprii ai lui <code>b</code> este <code>a</code>. Se dau <code>q</code> perechi. Pentru fiecare, afișați <code>DA</code> dacă numerele sunt înfrățite și <code>NU</code> altfel.",
+  "intrare": "Fișierul de intrare <code>infratite.in</code> conține pe prima linie numărul <code>q</code>, apoi <code>q</code> linii cu câte două numere naturale distincte <code>a b</code>.",
+  "iesire": "Fișierul de ieșire <code>infratite.out</code> va conține <code>q</code> linii, pe fiecare <code>DA</code> sau <code>NU</code>.",
+  "restrictii": [
+    "<code>1 ≤ q ≤ 10</code>",
+    "<code>1 ≤ a, b ≤ 1.000.000.000.000</code>",
+    "căutarea divizorilor până la <code>x</code> e un pact cu TLE-ul."
+  ],
+  "exemple": [
+    {
+      "in": "3\n220 284\n1184 1210\n100 200",
+      "out": "DA\nDA\nNU",
+      "expl": "220 are divizorii proprii 1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110, cu suma 284, iar divizorii proprii ai lui 284 au suma 220."
+    }
+  ]
+}

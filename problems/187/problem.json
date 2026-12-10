@@ -1,0 +1,30 @@
+{
+  "id": 187,
+  "titlu": "SumeÎnDreptunghi",
+  "dificultate": "medie",
+  "capitol": "matrice-diverse",
+  "fisier": "dreptunghi",
+  "timp": 1,
+  "memorie": "64 MB",
+  "autor": "Prof. Belzebut",
+  "etichete": [
+    "matrice",
+    "sume parțiale 2D"
+  ],
+  "poveste": "Profesorul Belzebut are harta iadului ca o matrice de temperaturi. Primește sute de mii de cereri: „care e suma temperaturilor din dreptunghiul ăsta?”. Dacă le calculează pe toate de la zero, se pensionează înainte să termine.",
+  "cerinta": "Se dă o matrice cu <code>n</code> linii și <code>m</code> coloane (numerotate de la 1) și <code>q</code> întrebări. Fiecare întrebare conține patru numere <code>x1 y1 x2 y2</code> (<code>x1 ≤ x2</code>, <code>y1 ≤ y2</code>); răspunsul este suma elementelor <code>a[i][j]</code> cu <code>x1 ≤ i ≤ x2</code> și <code>y1 ≤ j ≤ y2</code>.",
+  "intrare": "Fișierul de intrare <code>dreptunghi.in</code> conține pe prima linie numerele <code>n m q</code>, apoi <code>n</code> linii cu câte <code>m</code> numere întregi, apoi <code>q</code> linii cu câte o întrebare.",
+  "iesire": "Fișierul de ieșire <code>dreptunghi.out</code> va conține <code>q</code> linii, pe fiecare răspunsul la o întrebare.",
+  "restrictii": [
+    "<code>1 ≤ n, m ≤ 1000</code>",
+    "<code>1 ≤ q ≤ 200.000</code>",
+    "elementele sunt cuprinse între <code>-1.000.000</code> și <code>1.000.000</code>"
+  ],
+  "exemple": [
+    {
+      "in": "3 3 2\n1 2 3\n4 5 6\n7 8 9\n1 1 2 2\n2 2 3 3",
+      "out": "12\n28",
+      "expl": "1 + 2 + 4 + 5 = 12 și 5 + 6 + 8 + 9 = 28."
+    }
+  ]
+}
