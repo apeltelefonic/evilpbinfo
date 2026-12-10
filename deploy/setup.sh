@@ -64,8 +64,11 @@ systemctl restart evilpbinfo.service
 
 echo "==> Caddy (HTTPS)"
 # Adresa site-ului: SITE_ADDR=www.domeniu.ro sau SITE_ADDR=1.2.3.4. Se ține minte în /etc/evilpbinfo-site.
+# Cu un domeniu, SITE_IP=1.2.3.4 păstrează și adresa IP, ca redirect spre domeniu (în /etc/evilpbinfo-ip).
 [ -n "${SITE_ADDR:-}" ] && echo "$SITE_ADDR" > /etc/evilpbinfo-site
+[ -n "${SITE_IP:-}" ] && echo "$SITE_IP" > /etc/evilpbinfo-ip
 SITE_ADDR=$(cat /etc/evilpbinfo-site 2>/dev/null || true)
+SITE_IP=$(cat /etc/evilpbinfo-ip 2>/dev/null || true)
 if [ -z "$SITE_ADDR" ]; then
   echo "    SITE_ADDR nu e setat: rulează o dată cu SITE_ADDR=<ip sau www.domeniu> ca să activezi HTTPS."
 else
@@ -96,7 +99,25 @@ $SITE_ADDR {
 EOF
   else
     BARE=${SITE_ADDR#www.}
-    cat > /etc/caddy/Caddyfile <<EOF
+    : > /etc/caddy/Caddyfile
+    if [[ "$SITE_IP" =~ ^[0-9.]+$ ]]; then
+      cat > /etc/caddy/Caddyfile <<EOF
+{
+	default_sni $SITE_IP
+}
+
+$SITE_IP {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	redir https://$SITE_ADDR{uri} permanent
+}
+
+EOF
+    fi
+    cat >> /etc/caddy/Caddyfile <<EOF
 $SITE_ADDR {
 	encode gzip
 	reverse_proxy 127.0.0.1:3000
