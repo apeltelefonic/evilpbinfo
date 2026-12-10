@@ -310,3 +310,77 @@ html.jx-bone, html.jx-bone * { cursor: url("data:image/svg+xml,%3Csvg xmlns='htt
   .john-flash { animation-duration: 1.4s; background: rgba(255, 255, 255, .5); }
   html.jx-drunk #app, .jx-wobble, .john-clones .jc span, .tung-svg .t-body, .tung.drumming .t-bat { animation: none !important; }
 }
+
+/* ---------- vocile: John și Tung, fiecare cu vocea lui ---------- */
+.john-voicebox { max-width: 760px; }
+.jv-panel { height: 100%; padding: 10px 12px; border: 1px solid var(--bs-border-color); border-radius: .6rem; background: var(--bs-body-bg); }
+.jv-ava { width: 34px; height: 34px; flex: none; border-radius: 9px; overflow: hidden; padding-top: 3px; background: radial-gradient(ellipse at 50% 30%, #8cc95a, #3f7a22); }
+.jv-ava.tung { background: linear-gradient(#0b1638, #24346e 65%, #3d3060); }
+.jv-ava svg { width: 100%; height: auto; display: block; }
+.jv-neural { padding: 8px 10px; border-radius: .5rem; background: rgba(var(--bs-body-color-rgb), .04); border: 1px dashed var(--bs-border-color); }
+
+/* ---------- peste 90%: ușile de scăpare ---------- */
+.john-escape { max-width: 760px; }
+.je-door { padding: 10px 12px; border-radius: .6rem; border: 1px solid var(--bs-border-color); background: var(--bs-tertiary-bg); }
+.je-door.boss { border-color: rgba(var(--ev-blood-rgb), .55); background: linear-gradient(160deg, rgba(var(--ev-blood-rgb), .14), transparent 70%), var(--bs-tertiary-bg); }
+.je-h { font-weight: 700; margin-bottom: 4px; }
+
+/* ---------- Exorcistul Antivirus ---------- */
+.jav-shield { width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; color: #fff; background: linear-gradient(#e0475c, #8f0f22); }
+.jav-shield.ok { background: linear-gradient(#3ccf6b, #1d7a3c); }
+.jav-shield.bad { background: linear-gradient(#777, #3a3a3a); }
+.jav-log { height: 170px; overflow: hidden; margin-top: 10px; padding: 6px 8px; border-radius: .4rem; background: #0c0c10; color: #9aa3ad;
+  font: .72rem/1.45 ui-monospace, Consolas, monospace; mask-image: linear-gradient(#000 60%, transparent); }
+.jav-log > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jav-log .jav-bad { color: #ff7a85; }
+.jav-log .jav-ok { color: #6be38f; }
+.jav-log .jav-john { color: #ffd36b; white-space: normal; }
+
+/* ---------- lupta finală ---------- */
+.jboss { position: fixed; inset: 0; z-index: 3000; overflow: hidden; touch-action: none; user-select: none; cursor: crosshair; outline: none;
+  background: radial-gradient(ellipse at 50% 15%, #4a0d18, #16060a 60%, #070204);
+  background-size: auto; }
+.jboss::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background: repeating-linear-gradient(0deg, transparent 0 39px, #ff5468 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, #ff5468 39px 40px);
+  mask-image: linear-gradient(transparent, #000 70%); }
+.jb-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jb-boss { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .6)); }
+.jb-boss svg { width: 100%; height: auto; display: block; }
+.jb-boss.hit svg { filter: brightness(1.8) saturate(.6); }
+.jb-boss.rage svg { filter: drop-shadow(0 0 14px #ff2d55) hue-rotate(-12deg) saturate(1.4); }
+.jb-boss.rage.hit svg { filter: brightness(1.8); }
+.jb-boss.dead svg { animation: jbdead 2.6s ease-in forwards; transform-origin: 50% 60%; }
+@keyframes jbdead { 0% { transform: none; } 30% { transform: rotate(-12deg) scale(1.05); } 100% { transform: rotate(540deg) scale(0); opacity: 0; } }
+.jb-tung { opacity: 0; transition: opacity .5s; }
+.jb-tung.in { opacity: 1; }
+.jb-tung.leave { opacity: 0; transition: opacity 2s; }
+.jb-tung.swing .t-bat { animation: jbswing .45s ease-out; transform-box: fill-box; transform-origin: 10% 90%; }
+@keyframes jbswing { 30% { transform: rotate(-55deg); } }
+.jb-say { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px) scale(.9); width: max-content; max-width: min(320px, 70vw); padding: 7px 11px;
+  border-radius: 12px; background: #fff; color: #222; font-size: .85rem; line-height: 1.3; opacity: 0; transition: opacity .2s, transform .2s; text-align: center; }
+.jb-say.tung { background: #f3e2c2; }
+.jb-say.show { opacity: 1; transform: translate(-50%, 6px) scale(1); }
+.jb-hud { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 14px; padding: 10px 14px; pointer-events: none; color: #fff; }
+.jb-hp { flex: 1; max-width: 560px; }
+.jb-name { font: 700 .8rem/1.2 var(--ev-display); letter-spacing: .04em; margin-bottom: 3px; text-shadow: 0 1px 2px #000; }
+.jb-name span { opacity: .75; margin-left: 4px; }
+.jb-bar { position: relative; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .12); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.jb-fill { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, #ff2d55, #ff8a3d); transition: width .15s; }
+.jb-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, .55); }
+.jb-lives { font-size: 1.15rem; color: #ff4d6d; letter-spacing: 3px; white-space: nowrap; }
+.jb-quit { pointer-events: auto; margin-left: auto; border: 1px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .35); color: #fff; border-radius: 8px; padding: 4px 10px; font-size: .8rem; }
+.jb-quit kbd { font-size: .7rem; padding: 1px 4px; }
+.jb-center { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font: 700 clamp(2.4rem, 9vw, 5rem)/1 var(--ev-display); color: #fff;
+  text-shadow: 0 0 24px #ff2d55; opacity: 0; pointer-events: none; }
+.jb-center.show { animation: jbcount .65s ease-out; }
+@keyframes jbcount { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); } 25% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.9); } }
+.jb-help { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .75rem; color: rgba(255, 255, 255, .55); pointer-events: none; padding: 0 8px; }
+.jb-end { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 90vw); padding: 22px; border-radius: 16px; text-align: center; color: #fff;
+  background: rgba(10, 4, 6, .9); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); cursor: default; }
+.jb-end h2 { font: 700 2rem/1.1 var(--ev-display); margin-bottom: 8px; }
+.jb-end.win h2 { color: #6be38f; }
+.jb-end.lose h2 { color: #ff4d6d; }
+@media (prefers-reduced-motion: reduce) {
+  .jb-boss.dead svg { animation: none; opacity: 0; transition: opacity 1s; }
+  .jb-tung.swing .t-bat, .jb-center.show { animation: none; opacity: 1; }
+}

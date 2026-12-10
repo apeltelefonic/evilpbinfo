@@ -10,8 +10,10 @@ $ProblemsDir = Join-Path $Root 'problems'
 $DataDir     = Join-Path $Root 'data'
 $SourcesDir  = Join-Path $DataDir 'surse'
 $SubsFile    = Join-Path $DataDir 'evaluari.json'
+$PluginsDir  = Join-Path $DataDir 'pluginuri'
 $Utf8        = New-Object System.Text.UTF8Encoding $false
 New-Item -ItemType Directory -Force -Path $SourcesDir | Out-Null
+New-Item -ItemType Directory -Force -Path $PluginsDir | Out-Null
 # Cand consola e UTF-8, .NET scrie un BOM (EF BB BF) la inceputul stdin-ului fiecarui program evaluat,
 # iar cin/scanf se blocheaza in el. Codificarea fara BOM previne asta.
 try { [Console]::InputEncoding = $Utf8 } catch { }
@@ -207,6 +209,13 @@ function Send-Error($ctx, [string]$msg, [int]$code) { Send-Json $ctx @{ error = 
 $Mime = @{ '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'application/javascript; charset=utf-8';
            '.svg' = 'image/svg+xml'; '.png' = 'image/png'; '.ico' = 'image/x-icon'; '.json' = 'application/json; charset=utf-8' }
 
+# starea pluginurilor (John, Verity) pe cont: un fisier JSON pe utilizator, cu numele in hex
+# (Windows nu face diferenta intre "Ana" si "ana", site-ul da)
+function Get-PluginFile([string]$name) {
+    $hex = -join ($Utf8.GetBytes($name) | ForEach-Object { $_.ToString('x2') })
+    return (Join-Path $PluginsDir "$hex.json")
+}
+
 function Get-SubSummary($s) {
     return @{ id = $s.id; user = $s.user; problema = $s.problema; titlu = $s.titlu; scor = $s.scor; compilat = $s.compilat; data = $s.data }
 }
@@ -348,6 +357,24 @@ function Handle-Request($ctx) {
         $users = @($Subs | ForEach-Object { $_.user } | Sort-Object -Unique)
         Send-Json $ctx @{ probleme = $Problems.Count; evaluari = $Subs.Count; utilizatori = $users.Count;
                           corecte = @($Subs | Where-Object { $_.scor -eq 100 }).Count }
+        return
+    }
+
+    if ($path -match '^/api/pluginuri/([A-Za-z0-9_.\-]{2,24})$') {
+        $file = Get-PluginFile $Matches[1]
+        if ($method -eq 'GET') {
+            $json = '{}'
+            if (Test-Path $file) { $json = [IO.File]::ReadAllText($file, $Utf8) }
+            Send-Bytes $ctx ($Utf8.GetBytes($json)) 'application/json; charset=utf-8' 200
+            return
+        }
+        if ($method -ne 'PUT') { Send-Error $ctx 'Metoda nepermisa.' 405; return }
+        $reader = New-Object IO.StreamReader($req.InputStream, $Utf8)
+        $body = $reader.ReadToEnd(); $reader.Close()
+        if ($body.Length -gt 16384 -or -not $body.TrimStart().StartsWith('{')) { Send-Error $ctx 'Cerere invalida.' 400; return }
+        try { $null = $body | ConvertFrom-Json } catch { Send-Error $ctx 'Cerere invalida.' 400; return }
+        [IO.File]::WriteAllText($file, $body, $Utf8)
+        Send-Bytes $ctx ($Utf8.GetBytes($body)) 'application/json; charset=utf-8' 200
         return
     }
 

@@ -3,12 +3,12 @@
    Subliniază greșelile, aprinde un bec verde lângă rând și, la clic pe bec (sau cu mouse-ul pe ce e subliniat),
    arată un comentariu scurt cu sugestia lui Verity, uneori cu reparația gata făcută. Nu vorbește, nu sună, nu cere acces.
    Analiza rulează în browser, cu reguli scrise de mână: nu e un compilator, deci prinde greșelile clasice, nu pe toate.
-   Se încarcă înaintea lui app.js; toast, modal și route sunt folosite doar la rulare. */
+   Ține de cont: instalarea cere un cont, iar starea (instalat, sugestii) stă pe server, prin Pluginuri (pluginuri.js).
+   Se încarcă înaintea lui app.js; toast, modal, route, user și loginModal sunt folosite doar la rulare. */
 
 const Verity = (() => {
-  const K = { on: 'evilpb_verity', tips: 'evilpb_verity_tips' };
-  const installed = () => localStorage.getItem(K.on) === '1';
-  const tipsOn = () => localStorage.getItem(K.tips) !== '0';
+  const installed = () => Pluginuri.get('verity', 'on') === true;
+  const tipsOn = () => Pluginuri.get('verity', 'tips', true) !== false;
   const $ = id => document.getElementById(id);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1703,7 +1703,10 @@ const Verity = (() => {
     run(cm);
     return st;
   }
-  const hookEditor = (cm, o) => { if (installed() && window.CodeMirror) attach(cm, { fisier: o?.fisier }); };
+  const hookEditor = (cm, o) => {   // starea contului poate fi încă pe drum: așteaptă-o
+    if (!window.CodeMirror) return;
+    Pluginuri.ready().then(() => { if (installed() && !cm.state.verity && document.body.contains(cm.getWrapperElement())) attach(cm, { fisier: o?.fisier }); });
+  };
 
   /* ================= Magazinul de pluginuri: cardul lui Verity ================= */
   const REVIEWS = [
@@ -1743,7 +1746,8 @@ int main()
               <label class="form-check-label" for="vrtips">Arată și sugestiile, nu doar erorile și avertismentele</label></div>
             <div class="small text-body-secondary mt-1"><kbd>Ctrl</kbd>+<kbd>.</kbd> deschide becul de pe rândul curent · <kbd>F8</kbd> sare la următoarea problemă</div>
             <button class="btn btn-outline-verity btn-sm mt-3" id="vruninst"><i class="bi bi-trash"></i> Dezinstalează</button>`
-          : `<button class="btn btn-verity" id="vrdl"><i class="bi bi-download"></i> Descarcă</button>
+          : `${Pluginuri.account() ? '' : '<div class="small text-body-secondary mb-2"><i class="bi bi-person-lock"></i> Pluginurile țin de cont: semnează pactul ca să-l instalezi.</div>'}
+            <button class="btn btn-verity" id="vrdl"><i class="bi bi-download"></i> Descarcă</button>
             <div class="progress vr-progress mt-3 d-none" id="vrbarw" style="height:8px"><div class="progress-bar" id="vrbar" style="width:0"></div></div>
             <div class="small text-body-secondary mt-1" id="vrlbl"></div>`}
         </div>
@@ -1775,12 +1779,17 @@ int main()
     } else demo?.closest('.vr-demo')?.classList.add('d-none');
     $('vrdl')?.addEventListener('click', download);
     $('vrtips')?.addEventListener('change', e => {
-      localStorage.setItem(K.tips, e.target.checked ? '1' : '0');
+      Pluginuri.set('verity', 'tips', e.target.checked);
       if (typeof toast === 'function') toast(e.target.checked ? 'Verity îți arată și sugestiile.' : 'Doar erori și avertismente. Sugestiile și le ține pentru el.');
     });
     $('vruninst')?.addEventListener('click', uninstallDialog);
   }
   async function download() {
+    if (!Pluginuri.account()) {   // fără cont nu se instalează nimic
+      if (typeof loginModal === 'function') loginModal(async () => { await Pluginuri.ready(); if (typeof route === 'function') await route(); $('vrdl')?.click(); });
+      return;
+    }
+    if (!Pluginuri.usable()) { if (typeof toast === 'function') toast('Nu pot ajunge la contul tău acum. Verity așteaptă, tu mai încearcă.'); return; }
     const btn = $('vrdl'), barw = $('vrbarw'), bar = $('vrbar'), lbl = $('vrlbl');
     btn.disabled = true;
     barw.classList.remove('d-none');
@@ -1791,7 +1800,7 @@ int main()
       await sleep(340);
     }
     await sleep(450);
-    localStorage.setItem(K.on, '1');
+    Pluginuri.set('verity', 'on', true);
     if (typeof toast === 'function') toast('Verity Checker e instalat. Becul se aprinde în editor, la fiecare problemă.');
     if ((location.hash || '').startsWith('#/pluginuri') && typeof route === 'function') route();
   }
@@ -1802,8 +1811,7 @@ int main()
         <p class="mb-1">Dezinstalezi Verity Checker?</p><p class="small text-body-secondary mb-0">Greșelile rămân. Doar nu le mai vezi.</p></div>
       <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Rămâne</button><button class="btn btn-outline-verity" id="vrgo">Dezinstalează</button></div>`);
     m.el.querySelector('#vrgo').onclick = () => {
-      localStorage.removeItem(K.on);
-      localStorage.removeItem(K.tips);
+      Pluginuri.clear('verity');
       m.close();
       if (typeof toast === 'function') toast('Verity Checker a fost dezinstalat. Greșelile tale sunt din nou un secret.');
       if (typeof route === 'function') route();

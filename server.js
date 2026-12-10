@@ -94,6 +94,59 @@ function saveSubs() {
   }).catch(e => log('Eroare la salvare:', e.message));
   return saving;
 }
+/* ---------------- pluginuri: starea lui John și a lui Verity, pe cont ---------------- */
+// conturile n-au parolă (doar nume), deci starea e „a contului” în același sens: o vede oricine intră cu numele tău
+const PLUGINS_FILE = path.join(DATA_DIR, 'pluginuri.json');
+const PLUGIN_NAMES = ['john', 'verity'];
+const plugins = new Map();
+if (fs.existsSync(PLUGINS_FILE)) {
+  try { for (const [u, st] of Object.entries(JSON.parse(fs.readFileSync(PLUGINS_FILE, 'utf8').replace(/^\uFEFF/, '') || '{}'))) plugins.set(u, st); }
+  catch (e) { log('pluginuri.json nu se poate citi:', e.message); }
+}
+let pluginsTimer = null, pluginsSaving = Promise.resolve();
+function writePlugins() {
+  pluginsSaving = pluginsSaving.then(async () => {
+    const tmp = PLUGINS_FILE + '.tmp';
+    await fsp.writeFile(tmp, JSON.stringify(Object.fromEntries(plugins)));
+    await fsp.rename(tmp, PLUGINS_FILE);
+  }).catch(e => log('Eroare la salvarea pluginurilor:', e.message));
+  return pluginsSaving;
+}
+function savePlugins() {   // cel mult o scriere pe secundă
+  if (!pluginsTimer) pluginsTimer = setTimeout(() => { pluginsTimer = null; writePlugins(); }, 1000);
+}
+// păstrează doar valori simple (număr, text scurt, da/nu) în obiecte mici, pe cel mult 3 niveluri
+function cleanPluginValue(v, depth) {
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : undefined;
+  if (typeof v === 'string') return v.slice(0, 200);
+  if (!v || typeof v !== 'object' || Array.isArray(v) || depth > 3) return undefined;
+  const out = {};
+  for (const [k, x] of Object.entries(v).slice(0, 40)) {
+    if (!/^[a-zA-Z][a-zA-Z0-9]{0,31}$/.test(k)) continue;
+    const c = cleanPluginValue(x, depth + 1);
+    if (c !== undefined) out[k] = c;
+  }
+  return out;
+}
+function cleanPlugins(obj) {
+  const out = {};
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+  for (const name of PLUGIN_NAMES) {
+    const c = cleanPluginValue(obj[name], 1);
+    if (c && typeof c === 'object' && Object.keys(c).length) out[name] = c;
+  }
+  return out;
+}
+const pluginWrites = new Map();   // ip -> { t, n }: cel mult 90 de salvări pe minut
+function pluginWriteAllowed(ip) {
+  const now = Date.now();
+  if (pluginWrites.size > 5000) for (const [k, w] of pluginWrites) if (now - w.t > 60000) pluginWrites.delete(k);
+  let w = pluginWrites.get(ip);
+  if (!w || now - w.t > 60000) { w = { t: now, n: 0 }; pluginWrites.set(ip, w); }
+  return ++w.n <= 90;
+}
+
 const summary = s => ({ id: s.id, user: s.user, problema: s.problema, titlu: s.titlu, scor: s.scor, compilat: s.compilat, data: s.data, stare: s.stare || 'gata' });
 
 /* ---------------- coada ---------------- */
@@ -400,6 +453,19 @@ async function handle(req, res) {
     saveSubs();
     return json(res, { ...s, pozitie: queuePosition(id) }, 202);
   }
+  if ((m = p.match(/^\/api\/pluginuri\/([A-Za-z0-9_.\-]{2,24})$/))) {
+    const name = m[1];
+    if (method === 'GET') return json(res, plugins.get(name) || {});
+    if (method !== 'PUT') return fail(res, 405, 'Metodă nepermisă.');
+    if (!pluginWriteAllowed(clientIp(req))) return fail(res, 429, 'Prea multe modificări. Pluginurile au nevoie de odihnă.');
+    let data;
+    try { data = JSON.parse(await readBody(req, 16 * 1024)); } catch { return fail(res, 400, 'Cerere invalidă.'); }
+    const st = cleanPlugins(data);
+    if (!plugins.has(name) && plugins.size >= 100000) return fail(res, 507, 'Iadul e plin. Nu mai încap pluginuri.');
+    if (Object.keys(st).length) plugins.set(name, st); else plugins.delete(name);
+    savePlugins();
+    return json(res, st);
+  }
   if (p.startsWith('/api/')) return fail(res, 404, 'Rută necunoscută.');
 
   // fișiere statice
@@ -425,4 +491,9 @@ server.listen(CFG.port, CFG.host, () => {
   if (CFG.judge !== 'isolate') log('ATENȚIE: evaluator fără sandbox. Doar pentru dezvoltare locală.');
   for (let b = 0; b < CFG.workers; b++) worker(b);
 });
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => { log('Opresc...'); await saving; process.exit(0); });
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => {
+  log('Opresc...');
+  if (pluginsTimer) { clearTimeout(pluginsTimer); pluginsTimer = null; writePlugins(); }
+  await Promise.all([saving, pluginsSaving]);
+  process.exit(0);
+});

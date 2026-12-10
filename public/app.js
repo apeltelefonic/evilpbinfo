@@ -40,6 +40,7 @@ function setUser(u) {
   cache.me = null;
   if (u) localStorage.setItem('evilpb_user', u); else localStorage.removeItem('evilpb_user');
   renderNavUser();
+  if (typeof Pluginuri !== 'undefined') Pluginuri.use(u);   // pluginurile țin de cont: se încarcă starea contului nou
 }
 function renderNavUser() {
   const nav = document.getElementById('navuser');
@@ -1253,6 +1254,7 @@ async function pageAbout() {
 /* ---------------- start ---------------- */
 document.getElementById('fhost').textContent = location.hostname;
 renderNavUser();
+if (typeof Pluginuri !== 'undefined') Pluginuri.use(user);
 initTheme();
 cookieBar();
 footStats();

@@ -1,19 +1,20 @@
 'use strict';
 /* Talking John Dog — pluginul „descărcabil” din Magazinul de pluginuri.
-   „Accesul complet” e doar un număr în localStorage: cu cât apeși mai des Allow, cu atât John face mai multe (și mai rele)
-   și cu atât îl sună mai des pe prietenul lui, Tung Tung Sahur (doar John îl poate suna).
+   Ține de cont: se instalează doar cu un cont, iar starea lui (instalat, accesul, refuzurile, vocile, setările) stă pe
+   server, prin Pluginuri (pluginuri.js). Alt cont, alt John; fără cont, niciun John.
+   „Accesul complet” e doar un număr: cu cât apeși mai des Allow, cu atât John face mai multe (și mai rele) și cu atât îl
+   sună mai des pe prietenul lui, Tung Tung Sahur (doar John îl poate suna). Peste 90%, John nu mai pleacă prin dezinstalare;
+   rămân lupta finală (john-boss.js), care îl șterge sigur dacă o câștigi, și curățarea cu antivirus, care reușește doar uneori.
    Singura permisiune reală e camera, și doar dacă o pornești tu: imaginea e analizată în browser (luminozitate, mișcare,
    culoare) și nu pleacă nicăieri. Notificările pe desktop sunt tot opționale. Liniile „ajutătoare” din cod sunt marcate cu 🐶.
-   Vocea e cea a browserului (Web Speech): John alege singur cea mai bună voce românească, iar din Pluginuri se pot schimba
-   vocea, tonul și viteza. Se încarcă înaintea lui app.js; funcțiile de acolo (toast, modal, pick, esc, setTitle, app, route)
-   sunt folosite doar la rulare. */
+   Vocile sunt doar românești: vocea neurală Mihai (voce-worker.js) sau vocile românești ale browserului, alese separat
+   pentru John și pentru Tung. Se încarcă înaintea lui app.js; funcțiile de acolo (toast, modal, pick, esc, setTitle, app,
+   route, loginModal) sunt folosite doar la rulare. */
 
 const John = (() => {
-  const K = { on: 'evilpb_john', voice: 'evilpb_john_voice', access: 'evilpb_john_access', no: 'evilpb_john_no', pos: 'evilpb_john_pos',
-    notif: 'evilpb_john_notif', vname: 'evilpb_john_vname', pitch: 'evilpb_john_pitch', rate: 'evilpb_john_rate' };
-  const OLD_FRIENDS = 'evilpb_john_friends';   // prietenii din versiunea trecută; se șterg la pornire
+  const K = { pos: 'evilpb_john_pos' };   // poziția ferestrei ține de ecran, nu de cont: rămâne în browser
   const PERM_EVERY = 60000;          // întrebarea despre acces: o dată pe minut, nenegociabil
-  const LOCK_AT = 70;                // peste 70% acces, John nu mai poate fi dezinstalat
+  const LOCK_AT = 90;                // peste 90% acces, John nu mai poate fi dezinstalat (doar învins sau curățat)
   const T = {};                      // timerele cu nume
   const timers = new Set();          // timerele efectelor
   const undo = new Set();            // ce trebuie refăcut dacă efectele sunt oprite brusc
@@ -22,24 +23,27 @@ const John = (() => {
   let tung = null;                   // Tung Tung Sahur în apel: { state: 'calling' | 'in', leaveAt }
   let lastAct = Date.now(), idleSaid = false, lastEdit = 0, editIdleSaid = false, typedLog = [], delBurst = 0, delAt = 0;
   let lastTypeTalk = 0, lastKeyTalk = 0, lastPetTalk = 0, pets = [];
+  let running = false;               // John e pornit pe pagină (pentru contul curent)
+  let paused = false;                // lupta finală sau curățarea cu antivirus: fără întrebări, evenimente și vorbărie
 
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
-  const installed = () => localStorage.getItem(K.on) === '1';
-  const num = k => parseInt(localStorage.getItem(k) || '0', 10) || 0;
+  const installed = () => Pluginuri.get('john', 'on') === true;
+  const stat = k => Number(Pluginuri.get('john', k, 0)) || 0;
+  const setStat = (k, v) => Pluginuri.set('john', k, v);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rnd = (a, b) => a + Math.random() * (b - a);
   const rndi = (a, b) => Math.floor(rnd(a, b + 1));
   const times = n => (n === 1 ? 'o dată' : n % 100 >= 20 || n % 100 === 0 ? `de ${n} de ori` : `de ${n} ori`);   // „o dată”, „de 5 ori”, „de 20 de ori”
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rndi(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const voiceOn = () => localStorage.getItem(K.voice) !== '0';
+  const voiceOn = () => Pluginuri.get('john', 'voice', true) !== false;
   const pipVisible = () => { const p = $('johnPip'); return !!p && !p.classList.contains('hidden'); };
-  const access = () => Math.min(100, num(K.access));
+  const access = () => clamp(Math.round(stat('access')), 0, 100);
   const tier = () => Math.floor(access() / 25);              // 0..4: la fiecare 25%, alt nivel de răutate
   const pace = () => 1 - access() / 100 * 0.72;              // la 100% acces, totul vine de ~3,5 ori mai des
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canTalk = (gap = 7000) => installed() && !permOpen && !document.hidden && Date.now() - lastSaid > gap;
+  const canTalk = (gap = 7000) => installed() && !permOpen && !paused && !document.hidden && Date.now() - lastSaid > gap;
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
   function fxFor(ms, apply, restore) {           // un efect care se strică singur după ms
     apply();
@@ -184,44 +188,130 @@ const John = (() => {
   };
   const sfx = n => { try { SFX[n]?.(); } catch { /* fără sunet */ } };
 
-  /* ---------- vocea ----------
-     Alege cea mai bună voce românească instalată (vocile „Natural” din Edge > Google > restul), spune replica propoziție cu
-     propoziție (Chrome taie replicile lungi, iar pauzele sună mai natural), schimbă tonul după stare (vesel, supărat, trist)
-     și mișcă gura pe fiecare cuvânt. Tung are aceeași voce (sau alta românească, dacă există), mult mai gravă și mai rară. */
+  /* ---------- vocile (doar românești) ----------
+     John și Tung au fiecare vocea, tonul și viteza lor, alese din Pluginuri și ținute pe cont. Vocea poate fi:
+     • „neural”: Mihai, o voce neurală Piper rulată în browser (voce-worker.js); sună la fel în orice browser și se descarcă
+       o singură dată (~80 MB), apoi stă în cache;
+     • numele unei voci românești a browserului (Edge are vocile „Natural” Alina și Emil, Windows are Andrei, Apple are Ioana);
+     • '' (automat): John ia o voce „Natural” din Edge, apoi Mihai, apoi cea mai bună voce românească a browserului; Tung ia
+       Mihai, apoi altă voce decât a lui John. Cât timp Mihai se descarcă, vorbesc cu vocile browserului.
+     Vocile în alte limbi nu se folosesc deloc: fără nicio voce românească, John doar mișcă din gură până vine Mihai. */
   const VOICE = { john: { pitch: 1.4, rate: 1.04 }, tung: { pitch: 0.42, rate: 0.84 } };
+  const VKEY = { john: ['jVoice', 'jPitch', 'jRate'], tung: ['tVoice', 'tPitch', 'tRate'] };
   const MOOD = { happy: [0.14, 0.05], angry: [-0.24, 0.12], sad: [-0.2, -0.12] };
   let voices = [];
   function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } }
   const isRo = v => /^ro([-_]|$)/i.test(v.lang);
-  const quality = v => (isRo(v) ? 100 : 0) + (/natural|neural/i.test(v.name) ? 40 : 0) + (/online/i.test(v.name) ? 10 : 0) + (/google/i.test(v.name) ? 15 : 0);
+  const quality = v => (/natural|neural/i.test(v.name) ? 40 : 0) + (/online/i.test(v.name) ? 10 : 0) + (/google/i.test(v.name) ? 15 : 0);
   const roVoices = () => voices.filter(isRo).sort((a, b) => quality(b) - quality(a));
-  const shortName = v => v.name.replace(/^Microsoft\s+/, '').replace(/\s+-\s+.*$/, '');
-  function voiceFor(who) {
-    const ro = roVoices(), saved = localStorage.getItem(K.vname);
-    const john = (saved && voices.find(v => v.name === saved)) || ro[0] || null;
-    if (who !== 'tung') return john;
-    return ro.find(v => v !== john && /emil|andrei|male/i.test(v.name)) || ro.find(v => v !== john) || john;
+  const shortName = v => v.name.replace(/^Microsoft\s+/, '').replace(/\s+-\s+.*$/, '').replace(/\s*\(.*\)\s*$/, '') + (/natural/i.test(v.name) ? ' (Natural)' : '');
+  const vget = (who, i) => Pluginuri.get('john', VKEY[who][i]);
+  const chosenVoice = who => { const v = vget(who, 0); return typeof v === 'string' ? v : ''; };
+  const userPitch = who => clamp(parseFloat(vget(who, 1)) || VOICE[who].pitch, 0.3, 2);
+  const userRate = who => clamp(parseFloat(vget(who, 2)) || VOICE[who].rate, 0.5, 1.6);
+  function pickVoice(who) {   // → 'neural', o voce românească a browserului sau null (nicio voce românească)
+    const want = chosenVoice(who), ro = roVoices(), nr = Neural.ready();
+    if (want === 'neural') return nr ? 'neural' : ro[0] || null;
+    if (want) { const v = ro.find(x => x.name === want); if (v) return v; }
+    if (who !== 'tung') return ro.find(v => /natural/i.test(v.name) && /emil/i.test(v.name)) || ro.find(v => /natural/i.test(v.name)) || (nr ? 'neural' : ro[0] || null);
+    if (nr) return 'neural';
+    const j = pickVoice('john');
+    return ro.find(v => v !== j && /emil|andrei|male/i.test(v.name)) || ro.find(v => v !== j) || ro[0] || null;
   }
-  const userPitch = () => clamp(parseFloat(localStorage.getItem(K.pitch)) || VOICE.john.pitch, 0.5, 2);
-  const userRate = () => clamp(parseFloat(localStorage.getItem(K.rate)) || VOICE.john.rate, 0.6, 1.6);
+  const voiceLabel = v => (v === 'neural' ? 'Mihai (neurală)' : v ? shortName(v) : 'niciuna');
+
+  /* vocea neurală Mihai: modelul rulează în voce-worker.js; aici se cer replicile și se cântă prin WebAudio */
+  const Neural = (() => {
+    const MODEL = 'https://huggingface.co/rhasspy/piper-voices/resolve/b955d4c0b44d917ff51af8cd5710545f874ccc54/ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx';
+    const CACHE = 'evilpb-voce';
+    let worker = null, state = 'off', progress = 0, err = '', ctx = null, seq = 0;
+    const waiting = new Map(), subs = new Set(), clips = new Map();
+    const emit = () => subs.forEach(fn => { try { fn(); } catch { /* fereastra s-a închis */ } });
+    const supported = () => !!(window.Worker && window.WebAssembly && (window.AudioContext || window.webkitAudioContext));
+    function load() {
+      if (state === 'loading' || state === 'ready') return;
+      if (!supported()) { state = 'error'; err = 'browserul nu poate rula vocea neurală'; emit(); return; }
+      try { worker = worker || new Worker('/voce-worker.js'); } catch (e) { state = 'error'; err = String(e.message || e); emit(); return; }
+      state = 'loading'; progress = 0; err = ''; emit();
+      worker.onmessage = e => {
+        const m = e.data || {};
+        if (m.t === 'progress') { progress = m.total ? m.loaded / m.total : 0; emit(); }
+        else if (m.t === 'ready') { state = 'ready'; progress = 1; emit(); }
+        else if (m.t === 'error') { state = 'error'; err = m.msg || 'eroare'; emit(); }
+        else if (m.t === 'audio' || m.t === 'fail') {
+          const w = waiting.get(m.id);
+          if (w) { waiting.delete(m.id); if (m.t === 'audio') w.ok(m); else w.no(new Error(m.msg)); }
+        }
+      };
+      worker.onerror = e => { state = 'error'; err = e.message || 'worker'; worker = null; waiting.forEach(w => w.no(new Error(err))); waiting.clear(); emit(); };
+      worker.postMessage({ t: 'load', model: MODEL, cache: CACHE });
+    }
+    async function cached() { try { return !!(await (await caches.open(CACHE)).match(MODEL)); } catch { return false; } }
+    // se descarcă singur doar dacă nu economisești date și dispozitivul are memorie; altfel doar la cerere
+    const light = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) || (navigator.deviceMemory && navigator.deviceMemory < 4); };
+    async function auto() {
+      if (state !== 'off' && state !== 'error') return;
+      const wants = ['john', 'tung'].some(w => chosenVoice(w) === 'neural' || (chosenVoice(w) === '' && !(w === 'john' && roVoices().some(v => /natural/i.test(v.name)))));
+      if (!wants || !voiceOn() || !supported()) return;
+      if (chosenVoice('john') === 'neural' || chosenVoice('tung') === 'neural' || !light() || await cached()) load();
+    }
+    function audio() {
+      if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch { return null; } }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+    function clip(text, len) {   // → AudioBuffer (ultimele 30 de replici stau în memorie)
+      const key = len.toFixed(3) + '|' + text;
+      if (clips.has(key)) { const b = clips.get(key); clips.delete(key); clips.set(key, b); return Promise.resolve(b); }
+      if (!worker || state !== 'ready') return Promise.reject(new Error('vocea nu e gata'));
+      const id = ++seq;
+      return new Promise((ok, no) => { waiting.set(id, { ok, no }); worker.postMessage({ t: 'say', id, text, len }); }).then(m => {
+        const c = audio();
+        if (!c) throw new Error('fără WebAudio');
+        const buf = c.createBuffer(1, m.pcm.length, m.rate);
+        buf.copyToChannel(m.pcm, 0);
+        clips.set(key, buf);
+        while (clips.size > 30) clips.delete(clips.keys().next().value);
+        return buf;
+      });
+    }
+    return { load, auto, audio, clip, supported, ready: () => state === 'ready', state: () => state, progress: () => progress, error: () => err,
+      on: fn => { subs.add(fn); return () => subs.delete(fn); } };
+  })();
+  // browserele pornesc sunetul doar după un clic sau o tastă: la primul, John își pregătește difuzorul
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (installed() && voiceOn() && Neural.ready()) Neural.audio(); }, { capture: true, passive: true }));
+
   const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
   const sentences = t => (t.match(/[^.!?…]+[.!?…]*/g) || [t]).map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s));
-  let speakTok = 0;
+  let speakTok = 0, playing = null, cutVoice = null;
+  function stopVoice() {
+    if (cutVoice) { const f = cutVoice; cutVoice = null; f(); }   // replica neurală întreruptă se termină acum, nu la plasa de siguranță
+    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch { /* nimic */ }
+    if (playing) { try { playing.onended = null; playing.stop(); } catch { /* s-a oprit deja */ } playing = null; }
+    document.querySelectorAll('.j-jaw, .t-jaw').forEach(j => { j.style.transform = ''; });
+  }
   function speak(text, who = 'john', mood) {
     const said = clean(text), parts = sentences(said), est = clamp(said.length * 62, 1400, 9000);
-    const silent = () => { const tok = ++speakTok; setTalking(who, true); return sleep(est).then(() => { if (tok === speakTok) setTalking(who, false); }); };
-    if (!voiceOn() || !('speechSynthesis' in window) || !parts.length) return silent();
+    const tok = ++speakTok;
+    stopVoice();
+    const silent = () => { setTalking(who, true); return sleep(est).then(() => { if (tok === speakTok) setTalking(who, false); }); };
+    if (!voiceOn() || !parts.length) return silent();
     if (!voices.length) loadVoices();
-    const tok = ++speakTok, v = voiceFor(who), m = MOOD[mood] || [0, 0];
-    const base = who === 'tung' ? [VOICE.tung.pitch, VOICE.tung.rate] : [userPitch(), userRate()];
+    const v = pickVoice(who);
+    if (v === 'neural') return speakNeural(parts, who, mood, tok, est).catch(() => (tok === speakTok ? speakBrowser(parts, who, mood, tok, est, roVoices()[0]) : null));
+    return speakBrowser(parts, who, mood, tok, est, v);
+  }
+  function speakBrowser(parts, who, mood, tok, est, v) {
+    if (!v || !('speechSynthesis' in window)) { setTalking(who, true); return sleep(est).then(() => { if (tok === speakTok) setTalking(who, false); }); }
+    const m = MOOD[mood] || [0, 0], base = [userPitch(who), userRate(who)];
     return new Promise(resolve => {
       let left = parts.length, done = false, words = false;
       const finish = () => { if (done) return; done = true; clearTimeout(guard); if (tok === speakTok) setTalking(who, false); resolve(); };
       const guard = setTimeout(finish, est * 2 + 4000);
-      try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); speechSynthesis.resume(); } catch { /* nimic */ }
+      try { speechSynthesis.resume(); } catch { /* nimic */ }
       parts.forEach(p => {
         const u = new SpeechSynthesisUtterance(p);
-        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ro-RO';
+        u.voice = v; u.lang = v.lang;
         u.pitch = clamp(base[0] + m[0] + rnd(-0.05, 0.05), 0.1, 2);
         u.rate = clamp(base[1] + m[1] + (/!$/.test(p) ? 0.05 : 0) + (/\?$/.test(p) ? -0.03 : 0), 0.5, 2);
         u.onstart = () => { if (tok === speakTok && !words) setTalking(who, true); };   // fără cuvinte anunțate, gura merge continuu
@@ -233,6 +323,58 @@ const John = (() => {
         u.onend = u.onerror = () => { if (--left <= 0) finish(); };
         try { speechSynthesis.speak(u); } catch { finish(); }
       });
+    });
+  }
+  // Mihai: tonul vine din viteza de redare, iar modelul vorbește mai rar sau mai repede ca durata să rămână cea aleasă;
+  // gura urmează volumul sunetului
+  function speakNeural(parts, who, mood, tok, est) {
+    const c = Neural.audio();
+    if (!c) return Promise.reject(new Error('fără WebAudio'));
+    const m = MOOD[mood] || [0, 0];
+    const factor = clamp(1 + (userPitch(who) + m[0] + rnd(-0.03, 0.03) - 1) * 0.6, 0.45, 1.8);
+    const len = factor / clamp(userRate(who) + m[1], 0.5, 2);
+    const reqs = parts.map(p => Neural.clip(p, len));   // toate deodată: worker-ul le face pe rând, cât se aude prima
+    reqs.forEach(r => r.catch(() => {}));
+    const an = c.createAnalyser(); an.fftSize = 512; an.connect(c.destination);
+    const data = new Float32Array(an.fftSize), sel = `${who$(who)} ${who === 'tung' ? '.t-jaw' : '.j-jaw'}`;
+    let tick = 0, level = 0;
+    const mouth = () => {   // la 50 ms, nu pe cadre: merge la fel și când browserul încetinește animațiile
+      an.getFloatTimeDomainData(data);
+      let s = 0; for (let i = 0; i < data.length; i += 2) s += data[i] * data[i];
+      level = level * 0.35 + clamp(Math.sqrt(s / (data.length / 2)) * 9, 0, 1) * 0.65;
+      const t = `scaleY(${(0.3 + level * 0.85).toFixed(3)})`;
+      document.querySelectorAll(sel).forEach(j => { j.style.transform = t; });
+    };
+    return new Promise((resolve, reject) => {
+      let i = 0, started = false, done = false;
+      const finish = () => {
+        if (done) return; done = true;
+        if (cutVoice === finish) cutVoice = null;
+        clearTimeout(guard); clearInterval(tick);
+        try { an.disconnect(); } catch { /* nimic */ }
+        if (tok === speakTok) { document.querySelectorAll(sel).forEach(j => { j.style.transform = ''; }); setTalking(who, false); }
+        resolve();
+      };
+      const guard = setTimeout(finish, est * 3 + 12000);
+      cutVoice = finish;
+      const next = async () => {
+        if (tok !== speakTok || i >= reqs.length) return finish();
+        let buf;
+        try { buf = await reqs[i++]; } catch (e) {
+          if (started || done) return next();
+          done = true; if (cutVoice === finish) cutVoice = null; clearTimeout(guard);
+          try { an.disconnect(); } catch { /* nimic */ }
+          reject(e); return;
+        }
+        if (tok !== speakTok) return finish();
+        const src = c.createBufferSource();
+        src.buffer = buf; src.playbackRate.value = factor; src.connect(an);
+        src.onended = () => { if (playing === src) playing = null; next(); };
+        playing = src;
+        if (!started) { started = true; tick = setInterval(mouth, 50); }
+        src.start();
+      };
+      next();
     });
   }
   const hideBubbles = () => { $('johnBubble')?.classList.remove('show'); $('jpSay')?.classList.remove('show'); };
@@ -248,7 +390,7 @@ const John = (() => {
   }
   let sayTok = 0;
   function say(text, mood, who = 'john') {   // întoarce o promisiune: se termină când tace
-    if (!installed() || !text) return Promise.resolve();
+    if (!running || !installed() || !text) return Promise.resolve();
     lastSaid = Date.now();
     const tok = ++sayTok, ps = permOpen && who === 'john' && $('jpSay');
     if (ps) {            // în timpul întrebării despre acces, John vorbește din fereastra întrebării
@@ -285,7 +427,7 @@ const John = (() => {
     setTimeout(() => n.remove(), life + 400);
   }
   function desktopNote(text) {
-    if (localStorage.getItem(K.notif) !== '1' || !('Notification' in window) || Notification.permission !== 'granted') return;
+    if (Pluginuri.get('john', 'notif') !== true || !('Notification' in window) || Notification.permission !== 'granted') return;
     johnPng().then(icon => {
       try { const n = new Notification('Talking John Dog', { body: text, icon, tag: 'john', renotify: true }); n.onclick = () => { focus(); n.close(); }; } catch { /* telefoanele nu vor */ }
     });
@@ -515,9 +657,9 @@ const John = (() => {
   function schedulePerm(ms = PERM_EVERY) { clearTimeout(T.perm); T.perm = setTimeout(askPerm, ms); }
   function askPerm() {
     if (!installed() || permOpen) return;
-    if (document.hidden) { permPending = true; return; }
+    if (document.hidden || paused) { permPending = true; return; }
     permOpen = true;
-    const a0 = access(), no = num(K.no), more = a0 >= 100;
+    const a0 = access(), no = stat('no'), more = a0 >= 100;
     const deny = `<button class="jp-deny" style="font-size:${Math.max(0.62, 1 - no * 0.07).toFixed(2)}em">Don't allow</button>`;
     const allow = '<button class="jp-allow">Allow</button>';
     const el = document.createElement('div');
@@ -554,16 +696,16 @@ const John = (() => {
     const close = () => { clearInterval(T.plead); el.remove(); lock(false); permOpen = false; hideBubbles(); schedulePerm(); };
     a.onclick = () => {
       const was = access(), now = Math.min(100, was + Math.round(rnd(9, 19)));
-      localStorage.setItem(K.access, String(now));
+      setStat('access', now);
       close();
       if (was >= 100) say('Mersi! Nu mai aveam ce lua, dar mi-a făcut plăcere să întreb. 🐶', 'happy');
       else if (now >= 100) say('ACCES COMPLET! Acum îți folosesc procesorul ca să latru mai tare. 🐶', 'happy');
-      else if (was < LOCK_AT && now >= LOCK_AT) say(`${now}%! Gata, acum nu mă mai poți dezinstala. Suntem o familie. 🐶`, 'happy');
+      else if (was < LOCK_AT && now >= LOCK_AT) say(`${now}%! Gata, acum nu mă mai poți dezinstala. Doar dacă mă învingi. Nu mă învingi. 🐶`, 'happy');
       else say(pick(L.allow)(now), 'happy');
       if (Math.floor(now / 25) > Math.floor(was / 25)) later(() => say('Am deblocat lucruri noi. O să-ți placă. Ție nu, mie da.', 'happy'), 4500);
     };
     d.onclick = () => {
-      localStorage.setItem(K.no, String(num(K.no) + 1));
+      setStat('no', stat('no') + 1);
       close();
       const pip = $('johnPip');
       if (pip) { pip.classList.remove('angry'); void pip.offsetWidth; pip.classList.add('angry'); setTimeout(() => pip.classList.remove('angry'), 900); }
@@ -636,9 +778,9 @@ const John = (() => {
     clearTimeout(T.tungAct);
     T.tungAct = setTimeout(async () => {
       if (!tungAlive(me)) return;
-      if (permOpen || document.hidden) me.leaveAt += wait;   // cât stă întrebarea deschisă (sau pagina ascunsă), Tung nu-și consumă timpul
+      if (permOpen || paused || document.hidden) me.leaveAt += wait;   // cât stă întrebarea deschisă (sau pagina ascunsă), Tung nu-și consumă timpul
       if (Date.now() >= me.leaveAt && !permOpen) { tungLeave(); return; }
-      if (!permOpen && !document.hidden) { try { await tungAct(me); } catch (err) { console.warn('Tung:', err); } }
+      if (!permOpen && !paused && !document.hidden) { try { await tungAct(me); } catch (err) { console.warn('Tung:', err); } }
       tungLoop(me);
     }, wait);
   }
@@ -649,7 +791,7 @@ const John = (() => {
     const act = force || pick(acts);
     if (act === 'talk') {
       swing(1200);
-      return tungSay(pick(num(K.no) && Math.random() < 0.35 ? TUNG.talkDenied : TUNG.talk));
+      return tungSay(pick(stat('no') && Math.random() < 0.35 ? TUNG.talkDenied : TUNG.talk));
     }
     if (act === 'bonk') {
       const el = pickVisible('#app .btn, #app .badge, #app h1, #app h2, #app .fact, #app .seal, .ev-brand, .ev-nav .nav-link, #app .card-title');
@@ -724,7 +866,7 @@ const John = (() => {
   function scheduleTung() {   // oricând, dar cu cât are mai mult acces, cu atât îl sună mai des
     clearTimeout(T.tungCheck);
     T.tungCheck = setTimeout(() => {
-      if (installed() && !tung && pipVisible() && !permOpen && !document.hidden && Math.random() < 0.07 + access() / 100 * 0.5) callTung();
+      if (installed() && !paused && !tung && pipVisible() && !permOpen && !document.hidden && Math.random() < 0.07 + access() / 100 * 0.5) callTung();
       scheduleTung();
     }, rnd(40000, 75000));
   }
@@ -787,7 +929,7 @@ const John = (() => {
   };
   function maybeHelp(force) {
     const e = editor();
-    if (!installed() || busy || !e) return false;
+    if (!running || !installed() || busy || paused || !e) return false;
     const chance = 0.22 + access() / 100 * 0.3, cool = 15000 - access() * 90;   // mai mult acces = mai mult „ajutor”
     if (!force && (Date.now() - lastHelp < cool || Math.random() > chance)) return false;
     if (!e.selEmpty()) return false;
@@ -825,7 +967,7 @@ const John = (() => {
     });
   }
   function checkIdle() {   // nu te miști de 2 minute, sau stai cu cursorul în editor fără să scrii
-    if (!installed() || document.hidden || permOpen) return;
+    if (!installed() || document.hidden || permOpen || paused) return;
     const now = Date.now();
     if (!idleSaid && now - lastAct > 120000 && now - lastSaid > 20000) { idleSaid = true; say(pick(L.idle), 'sad'); return; }
     const inEd = document.activeElement?.closest?.('#submit .CodeMirror');
@@ -1258,7 +1400,7 @@ const John = (() => {
   function scheduleEvent() {
     clearTimeout(T.ev);
     T.ev = setTimeout(() => {
-      if (installed() && !permOpen && !document.hidden) {
+      if (installed() && !permOpen && !paused && !document.hidden) {
         runEvent();
         const t = tier();
         if (t >= 3 && Math.random() < (t >= 4 ? 0.5 : 0.35)) later(() => { if (!permOpen) runEvent(); }, 2600);   // combo
@@ -1269,7 +1411,7 @@ const John = (() => {
 
   /* ---------- vorbăria ---------- */
   function chatter() {
-    const d = new Date(), h = d.getHours(), a = access(), no = num(K.no);
+    const d = new Date(), h = d.getHours(), a = access(), no = stat('no');
     if (Math.random() < 0.35) { const c = codeLine(); if (c) return c; }
     const pool = [...L.chat];
     if (h >= 23 || h < 5) pool.push(...L.night, ...L.night);
@@ -1280,7 +1422,7 @@ const John = (() => {
     pool.push(a < 100 ? `Am ${a}% din dispozitivul tău. Mai vreau ${100 - a}.` : 'Am 100% din dispozitivul tău. Mă simt ca acasă.');
     if (!cam && a >= 25) pool.push('Pornește camera. Vreau să văd ce faci. Butonul cu camera, sub mine.');
     if (!tung) pool.push('Poate îl sun pe Tung. Sau poate nu. Vei afla.', 'Tung Tung Sahur te salută. De departe. Deocamdată.');
-    if (a >= LOCK_AT) pool.push('Știi ce e frumos? Că nu mă mai poți dezinstala.');
+    if (a >= LOCK_AT) pool.push('Știi ce e frumos? Că nu mă mai poți dezinstala.', 'Am auzit că vrei să te lupți cu mine. Ha. Am un buștean cu bâtă de partea mea.');
     return pick(pool);
   }
   function scheduleChatter() {
@@ -1309,7 +1451,7 @@ const John = (() => {
     T.away = setTimeout(() => awayTalk(pick(AWAY)), rnd(25000, 45000) * (0.6 + pace() * 0.4));
   }
   function onVisibility() {
-    if (!installed()) return;
+    if (!running || !installed() || paused) return;
     if (document.hidden) {
       awaySince = Date.now(); awayN = 0;
       clearTimeout(T.away);
@@ -1352,8 +1494,11 @@ const John = (() => {
     return pick(['Ce facem azi? Eu zic să ne uităm la mine.', 'Woof.', 'Hai să rezolvăm ceva. Adică tu. Eu mă uit.', 'Ochiul ăla de pe pagină e vărul meu.']);
   }
 
-  /* ---------- instalare / sesiune / dezinstalare ---------- */
+  /* ---------- instalare / sesiune / dezinstalare ----------
+     Totul ține de cont: la intrare, la ieșire sau la schimbarea contului, John se oprește și pornește din nou doar dacă e
+     instalat pe contul nou (Pluginuri.onAccount). Poziția ferestrei apelului rămâne în browser. */
   function startSession(greet) {
+    running = true; paused = false;
     showPip(greet);
     schedulePerm();
     scheduleEvent();
@@ -1361,15 +1506,23 @@ const John = (() => {
     scheduleTung();
     clearInterval(T.idle);
     T.idle = setInterval(checkIdle, 15000);
+    Neural.auto();
+  }
+  function resume() {   // după luptă sau după scanare, John își reia obiceiurile
+    paused = false;
+    if (permPending && running && !document.hidden) { permPending = false; schedulePerm(5000); }
   }
   function install() {
-    localStorage.setItem(K.on, '1');
-    localStorage.setItem(K.access, '0');
-    localStorage.setItem(K.no, '0');
+    Pluginuri.set('john', 'on', true);
+    setStat('access', 0);
+    setStat('no', 0);
     callStart = 0;
+    running = true;
+    Neural.auto();   // vocea neurală vine în fundal, cât sună telefonul
     ring(() => startSession('Salut! Sunt John. De acum suntem prieteni. Pentru totdeauna. 🐶'));
   }
-  function uninstall() {
+  function teardown() {   // oprește John pe pagina asta, fără să-i atingă starea de pe cont
+    running = false; paused = false;
     camOff(true);
     tung = null;
     Object.values(T).forEach(t => { clearTimeout(t); clearInterval(t); });
@@ -1380,17 +1533,21 @@ const John = (() => {
     document.querySelectorAll('.john-perm, .john-fx, .jx-flyer').forEach(el => el.remove());
     if (permOpen) lock(false);
     permOpen = false; permPending = false; callStart = 0;
-    try { speechSynthesis.cancel(); } catch { /* nimic */ }
-    [K.on, K.access, K.no, K.pos, K.notif, OLD_FRIENDS].forEach(k => localStorage.removeItem(k));
+    ++speakTok; ++sayTok;
+    stopVoice();
+  }
+  function uninstall() {
+    teardown();
+    Pluginuri.clear('john');
+    localStorage.removeItem(K.pos);
   }
   function boot() {
-    localStorage.removeItem(OLD_FRIENDS);
     if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
     const active = () => { lastAct = Date.now(); idleSaid = false; };
     ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, active, { passive: true, capture: true }));
     document.addEventListener('keydown', e => {
       if (e.target.id === 'code' && e.key === 'Enter' && !e.ctrlKey && !e.metaKey) enterHit = true;
-      if (!(e.ctrlKey || e.metaKey) || e.altKey || !installed() || Date.now() - lastKeyTalk < 30000) return;
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || !running || !installed() || Date.now() - lastKeyTalk < 30000) return;
       const k = e.key.toLowerCase();
       if ((k === 'c' || k === 'a') && Math.random() < 0.35 && canTalk(5000)) { lastKeyTalk = Date.now(); later(() => say(pick(k === 'c' ? L.copy : L.selectAll)), 400); }
     }, true);
@@ -1398,10 +1555,21 @@ const John = (() => {
     document.addEventListener('visibilitychange', onVisibility);
     addEventListener('pagehide', () => camOff(true));
     addEventListener('hashchange', () => {
-      if (!installed() || permOpen || Math.random() > 0.45) return;
-      setTimeout(() => { if (!permOpen) say(comment()); }, 1400);
+      if (!running || !installed() || permOpen || paused || Math.random() > 0.45) return;
+      setTimeout(() => { if (canTalk(0)) say(comment()); }, 1400);
     });
-    if (installed()) startSession(pick(L.greet));
+    let was = Neural.state(), since = 0;
+    Neural.on(() => {   // a venit vocea Mihai: John se laudă, dar doar după o descărcare adevărată (nu din cache)
+      const s = Neural.state();
+      if (s === 'loading' && was !== 'loading') since = Date.now();
+      if (s === 'ready' && was === 'loading' && Date.now() - since > 5000 && running && installed() && pickVoice('john') === 'neural')
+        later(() => { if (canTalk(3000)) say('Ai auzit? Am voce nouă. Neurală. Acum te cert mult mai convingător.', 'happy'); }, 1500);
+      was = s;
+    });
+    Pluginuri.onAccount(() => {   // alt cont, alt John (sau niciunul)
+      teardown();
+      if (installed()) startSession(pick(L.greet));
+    });
   }
 
   /* ---------- Magazinul de pluginuri ---------- */
@@ -1416,55 +1584,118 @@ const John = (() => {
     ['Prof. Belzebut', 1, 'Mi-a adăugat return 0; în mijlocul lui main. Am picat propria mea problemă.'],
     ['copiatorul_suprem', 2, 'Am apăsat Allow de 40 de ori. Acum mă sună un buștean cu bâtă. În fiecare minut.'],
     ['anonim (nu vrei să știi)', 1, 'Nu pot să-l dezinstalez. Butonul are lacăt. Mă privește.'],
+    ['del_cel_viteaz', 4, 'L-am bătut în lupta finală. Din a unsprezecea încercare. Tung m-a lovit de zece ori cu același buștean.'],
+    ['antivirus_fan', 2, 'Trei curățări profunde. Trei eșecuri. John s-a mutat în BIOS și și-a făcut și grădină.'],
   ];
-  const LOCKED_LINES = ['Nu. Am peste 70% din dispozitivul tău. Eu decid acum.', 'Dezinstalare? Nu cunosc cuvântul ăsta.', 'Butonul ăla e decorativ. Ca refuzurile tale.',
-    'Încearcă din nou peste o sută de ani. Tot nu.'];
+  const LOCKED_LINES = [`Nu. Am peste ${LOCK_AT}% din dispozitivul tău. Eu decid acum.`, 'Dezinstalare? Nu cunosc cuvântul ăsta.', 'Butonul ăla e decorativ. Ca refuzurile tale.',
+    'Încearcă din nou peste o sută de ani. Tot nu.', 'Vrei să scapi de mine? Învinge-mă. Spoiler: nu.'];
+  const LOSE_PENALTY = 2, SCAN_PENALTY = 3, SCAN_COOL = 120000;
+  const scanChance = () => 0.25 + (100 - access()) / 100 * 0.5;   // 30% la 90% acces, 25% la 100%
+  const scanWait = () => Math.max(0, stat('scanAt') + SCAN_COOL - Date.now());
+  const mmss = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const VTEST_TUNG = ['Tung tung tung. Așa sună vocea mea. Grav. Ca o bâtă.', 'Test. Tung. Test. Dacă mă auzi, scrie codul.', 'Sunt Tung Tung Sahur. Vorbesc doar românește. Și cu bâta.'];
+  const voicePanel = (who, name) => `<div class="col-md-6"><div class="jv-panel">
+      <div class="d-flex align-items-center gap-2 mb-2"><span class="jv-ava ${who}">${who === 'tung' ? tungSvg() : dogSvg()}</span><b>${name}</b></div>
+      <label class="form-label small mb-1" for="jv-${who}">Voce</label><select class="form-select form-select-sm mb-2" id="jv-${who}"></select>
+      <div class="row g-2">
+        <div class="col-6"><label class="form-label small mb-1" for="jp-${who}">Ton: <b id="jpv-${who}"></b></label><input type="range" class="form-range" id="jp-${who}" min="0.3" max="2" step="0.05"></div>
+        <div class="col-6"><label class="form-label small mb-1" for="jr-${who}">Viteză: <b id="jrv-${who}"></b></label><input type="range" class="form-range" id="jr-${who}" min="0.6" max="1.5" step="0.05"></div></div>
+      <div class="d-flex gap-2 flex-wrap"><button class="btn btn-outline-secondary btn-sm" data-vtest="${who}"><i class="bi bi-play-fill"></i> Ascultă-l</button>
+        <button class="btn btn-link btn-sm" data-vreset="${who}">Valorile implicite</button></div></div></div>`;
   const voiceBox = () => `<div class="john-voicebox mt-3">
-      <div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-soundwave accent"></i><b>Vocea lui John</b></div>
-      <div class="row g-3 align-items-end">
-        <div class="col-lg-6"><label class="form-label small mb-1" for="jvname">Voce</label><select class="form-select form-select-sm" id="jvname"></select></div>
-        <div class="col-6 col-lg-3"><label class="form-label small mb-1" for="jpitch">Ton: <b id="jpitchv"></b></label><input type="range" class="form-range" id="jpitch" min="0.6" max="2" step="0.05"></div>
-        <div class="col-6 col-lg-3"><label class="form-label small mb-1" for="jrate">Viteză: <b id="jratev"></b></label><input type="range" class="form-range" id="jrate" min="0.7" max="1.5" step="0.05"></div>
-      </div>
-      <div class="d-flex gap-2 flex-wrap align-items-center"><button class="btn btn-outline-secondary btn-sm" id="jvtest"><i class="bi bi-play-fill"></i> Ascultă-l</button>
-        <button class="btn btn-link btn-sm" id="jvreset">Valorile implicite</button></div>
+      <div class="d-flex align-items-center gap-2 mb-2 flex-wrap"><i class="bi bi-soundwave accent"></i><b>Vocile</b><span class="small text-body-secondary">doar românești, salvate pe contul tău</span></div>
+      <div class="jv-neural small mb-3" id="jvneural"></div>
+      <div class="row g-3">${voicePanel('john', 'John')}${voicePanel('tung', 'Tung Tung Sahur')}</div>
       <div class="small text-body-secondary mt-2" id="jvhint"></div></div>`;
   function bindVoiceBox() {
-    const sel = $('jvname'), p = $('jpitch'), r = $('jrate');
-    if (!sel) return;
-    const fill = () => {
-      loadVoices();
-      const ro = roVoices(), other = voices.filter(v => !isRo(v)), saved = localStorage.getItem(K.vname) || '';
-      const opt = v => `<option value="${esc(v.name)}" ${v.name === saved ? 'selected' : ''}>${esc(shortName(v))}${/natural|neural/i.test(v.name) ? ' ⭐' : ''} (${esc(v.lang)})</option>`;
-      sel.innerHTML = `<option value="">Automat${ro[0] ? ': ' + esc(shortName(ro[0])) : ''}</option>`
-        + (ro.length ? `<optgroup label="Română">${ro.map(opt).join('')}</optgroup>` : '')
-        + (other.length ? `<optgroup label="Alte limbi (citesc româna cu accent)">${other.map(opt).join('')}</optgroup>` : '');
-      const edge = /Edg\//.test(navigator.userAgent), natural = ro.some(v => /natural|neural/i.test(v.name));
-      $('jvhint').innerHTML = !('speechSynthesis' in window) || !voices.length ? 'Browserul tău nu are voci de citire. John o să vorbească doar în bule.'
-        : !ro.length ? 'Nu ai nicio voce românească instalată, așa că John vorbește cu accent. Pe Windows: <b>Setări → Oră și limbă → Vorbire → Adaugă voci → Română</b>, apoi reîncarcă pagina.'
-          + (edge ? '' : ' În Microsoft Edge are și voci „Natural”, mult mai bune.')
-        : natural ? 'Vocile cu ⭐ sunt cele „Natural”, care sună cel mai omenesc.'
-        : edge ? 'Vocea e cea instalată în Windows.' : 'Pentru o voce mult mai naturală, deschide site-ul în <b>Microsoft Edge</b>: are voci românești „Natural” (Alina și Emil), pe care John le alege singur.';
+    if (!$('jv-john')) return;
+    const fill = who => {   // lista se reface doar când se schimbă vocile; în rest se actualizează doar textele
+      const sel = $('jv-' + who), want = chosenVoice(who), ro = roVoices(), s = Neural.state();
+      const nl = 'Mihai · neurală, orice browser' + (s === 'ready' ? ' ⭐' : s === 'loading' ? ` · se descarcă ${Math.round(Neural.progress() * 100)}%` : ' · nedescărcată');
+      const auto = `Automat (acum: ${voiceLabel(pickVoice(who))})`;
+      const sig = [Neural.supported(), want, ...ro.map(v => v.name)].join('|');
+      if (sel.dataset.sig !== sig) {
+        sel.dataset.sig = sig;
+        let h = `<option value="">${esc(auto)}</option>`;
+        if (Neural.supported()) h += `<option value="neural">${esc(nl)}</option>`;
+        h += ro.length ? `<optgroup label="Vocile românești ale browserului">${ro.map(v => `<option value="${esc(v.name)}">${esc(shortName(v))}</option>`).join('')}</optgroup>`
+          : '<option disabled>Browserul nu are voci românești</option>';
+        if (want && want !== 'neural' && !ro.some(v => v.name === want)) h += `<option value="${esc(want)}">${esc(want)} (lipsește din acest browser)</option>`;
+        sel.innerHTML = h;
+        sel.value = want;
+      } else {
+        sel.options[0].textContent = auto;
+        const n = sel.querySelector('option[value="neural"]');
+        if (n) n.textContent = nl;
+      }
     };
-    fill();
-    if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (sel.isConnected) fill(); }, { once: true });
-    const show = () => { $('jpitchv').textContent = (+p.value).toFixed(2); $('jratev').textContent = (+r.value).toFixed(2) + '×'; };
-    const test = () => { if (!voiceOn()) { toast('Vocea e oprită. Pornește „Vocea și sunetele lui John” de mai sus.'); return; } say(pick(L.voiceTest), 'happy'); };
-    p.value = userPitch(); r.value = userRate(); show();
-    sel.onchange = () => { if (sel.value) localStorage.setItem(K.vname, sel.value); else localStorage.removeItem(K.vname); test(); };
-    p.oninput = r.oninput = show;
-    p.onchange = () => { localStorage.setItem(K.pitch, p.value); test(); };
-    r.onchange = () => { localStorage.setItem(K.rate, r.value); test(); };
-    $('jvtest').onclick = test;
-    $('jvreset').onclick = () => { [K.vname, K.pitch, K.rate].forEach(k => localStorage.removeItem(k)); fill(); p.value = userPitch(); r.value = userRate(); show(); test(); };
+    const status = () => {
+      const el = $('jvneural'), s = Neural.state(), pc = Math.round(Neural.progress() * 100);
+      el.innerHTML = !Neural.supported() ? '<i class="bi bi-x-circle"></i> Browserul tău nu poate rula vocea neurală Mihai.'
+        : s === 'ready' ? '<i class="bi bi-check-circle-fill text-success"></i> Vocea neurală <b>Mihai</b> e gata. Sună la fel în orice browser și rămâne descărcată.'
+        : s === 'loading' ? `<div class="d-flex justify-content-between gap-2"><span><i class="bi bi-cloud-download"></i> Se descarcă vocea neurală <b>Mihai</b>... (o singură dată)</span><b>${pc}%</b></div>
+            <div class="progress mt-1" style="height:6px"><div class="progress-bar" style="width:${pc}%"></div></div>`
+        : s === 'error' ? `<i class="bi bi-exclamation-triangle text-warning"></i> Vocea neurală n-a pornit (${esc(Neural.error())}). <button class="btn btn-link btn-sm p-0 align-baseline" data-nload>Încearcă din nou</button>`
+        : '<i class="bi bi-stars accent"></i> Vocea neurală <b>Mihai</b> (română, sună natural în orice browser) nu e descărcată. <button class="btn btn-outline-secondary btn-sm py-0 ms-1" data-nload>Descarcă (~90 MB)</button>';
+    };
+    const hint = () => {
+      const ro = roVoices(), edge = /Edg\//.test(navigator.userAgent), natural = ro.some(v => /natural/i.test(v.name));
+      $('jvhint').innerHTML = !ro.length ? `Browserul tău nu are voci românești, iar vocile în alte limbi nu le folosim. ${Neural.ready() ? 'John și Tung vorbesc cu Mihai.' : 'Până vine Mihai, John și Tung doar mișcă din gură.'}
+          Pe Windows poți adăuga o voce: <b>Setări → Oră și limbă → Vorbire → Adaugă voci → Română</b>.`
+        : natural ? 'Vocile „Natural” din Edge sunt cele mai omenești voci ale browserului; Mihai e cea mai bună în rest.'
+        : edge ? 'Vocile browserului sunt cele instalate în Windows. Mihai sună mult mai natural.'
+        : 'În <b>Microsoft Edge</b> ai și vocile românești „Natural” (Alina și Emil), pe care John le alege singur.';
+    };
+    let off = () => {};
+    const all = () => { if (!$('jv-john')) { off(); return; } fill('john'); fill('tung'); status(); hint(); };
+    off = Neural.on(all);
+    loadVoices(); all();
+    if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if ($('jv-john')) all(); }, { once: true });
+    const test = who => {
+      if (!voiceOn()) { toast('Vocea e oprită. Pornește „Vocile și sunetele” de mai sus.'); return; }
+      if (who === 'tung') tungSay(pick(VTEST_TUNG)); else say(pick(L.voiceTest), 'happy');
+    };
+    for (const who of ['john', 'tung']) {
+      const sel = $('jv-' + who), p = $('jp-' + who), r = $('jr-' + who);
+      const show = () => { $('jpv-' + who).textContent = (+p.value).toFixed(2); $('jrv-' + who).textContent = (+r.value).toFixed(2) + '×'; };
+      const vals = () => { p.value = userPitch(who); r.value = userRate(who); show(); };
+      vals();
+      sel.onchange = () => {
+        Pluginuri.set('john', VKEY[who][0], sel.value || null);
+        if (sel.value === 'neural' && !Neural.ready()) { Neural.load(); toast('Se descarcă vocea Mihai. Până vine, vorbește vocea browserului.'); }
+        all(); test(who);
+      };
+      p.oninput = r.oninput = show;
+      p.onchange = () => { Pluginuri.set('john', VKEY[who][1], +p.value); test(who); };
+      r.onchange = () => { Pluginuri.set('john', VKEY[who][2], +r.value); test(who); };
+      app.querySelector(`[data-vtest="${who}"]`).onclick = () => test(who);
+      app.querySelector(`[data-vreset="${who}"]`).onclick = () => { VKEY[who].forEach(k => Pluginuri.set('john', k, null)); vals(); all(); test(who); };
+    }
+    $('jvneural').onclick = e => { if (e.target.closest('[data-nload]')) Neural.load(); };
   }
+  const escapeBox = a => {
+    const wait = scanWait();
+    return `<div class="john-escape mt-3" id="jescape">
+      <div class="small text-danger mb-2"><i class="bi bi-lock-fill"></i> John are ${a}% din dispozitivul tău. Peste ${LOCK_AT}%, butonul de dezinstalare nu mai merge. Au rămas două uși:</div>
+      <div class="row g-2">
+        <div class="col-md-6"><div class="je-door boss h-100"><div class="je-h"><i class="bi bi-joystick"></i> Lupta finală</div>
+          <p class="small mb-2">Învinge-l pe John (la jumătate vine și Tung, cu bâta). Dacă câștigi, John e dezinstalat <b>sigur</b>. Dacă pierzi, mai ia ${LOSE_PENALTY}% acces.</p>
+          <button class="btn btn-danger btn-sm" id="jboss"><i class="bi bi-lightning-charge-fill"></i> Luptă cu John</button></div></div>
+        <div class="col-md-6"><div class="je-door av h-100"><div class="je-h"><i class="bi bi-shield-shaded"></i> Curățare profundă</div>
+          <p class="small mb-2"><b>Exorcistul Antivirus 6.66</b> scanează tot, cam 40 de secunde. Șansa de reușită: <b>${Math.round(scanChance() * 100)}%</b>.
+            Dacă eșuează, John se ascunde mai adânc (+${SCAN_PENALTY}% acces), iar scanerul se răcește ${SCAN_COOL / 60000} minute.</p>
+          <button class="btn btn-outline-secondary btn-sm" id="jscan" ${wait ? 'disabled' : ''}><i class="bi bi-virus"></i> <span>${wait ? `Scanerul se răcește (${mmss(wait)})` : 'Pornește curățarea'}</span></button></div></div>
+      </div></div>`;
+  };
   async function pagePlugins() {
     setTitle('Pluginuri');
-    const on = installed(), a = access(), locked = a >= LOCK_AT;
+    await Pluginuri.ready();
+    if (!/^#\/pluginuri\/?$/.test(location.hash || '')) return;   // între timp ai plecat de pe pagină
+    const acct = Pluginuri.account(), on = installed(), a = access(), locked = a >= LOCK_AT;
     app.innerHTML = `<div class="container my-4">
       <div class="ev-kicker">Infern</div>
       <h1 class="ev-title">Magazinul de pluginuri</h1>
-      <p class="text-body-secondary">Extensii verificate de Comisia Infernală. Adică neverificate.</p>
+      <p class="text-body-secondary">Extensii verificate de Comisia Infernală. Adică neverificate. Pluginurile țin de cont: le găsești oriunde intri cu numele tău.</p>
       <div class="card ev-card ev-feature mb-4"><div class="card-body d-flex gap-4 flex-wrap">
         <div class="plug-icon john">${dogSvg()}</div>
         <div class="flex-grow-1" style="min-width:260px">
@@ -1474,23 +1705,24 @@ const John = (() => {
           <p>Un câine vorbitor care te ajută la programare. Te sună video cât timp lucrezi, îți completează codul cu linii ajutătoare și îți cere, politicos, acces complet la dispozitiv. O dată pe minut.</p>
           <div class="small mb-3"><b>Permisiuni cerute:</b> ${['cameră', 'microfon', 'tastatură', 'temele tale', 'sufletul tău', 'tot restul'].map(x => `<span class="badge cat">${x}</span>`).join(' ')}</div>
           ${on ? `<div class="d-flex gap-2 flex-wrap align-items-center"><span class="badge text-bg-success"><i class="bi bi-check2"></i> Instalat</span>
-              <span class="small">Acces acordat: <b>${a}%</b> · Refuzuri: <b>${num(K.no)}</b></span></div>
+              <span class="small">Pe contul <b>${esc(acct)}</b> · Acces acordat: <b>${a}%</b> · Refuzuri: <b>${stat('no')}</b></span></div>
             <div class="jm-lbl jm-top mt-2"><span style="left:${LOCK_AT}%">🔒 ${LOCK_AT}%</span></div>
             <div class="john-meter" role="progressbar" aria-label="Acces acordat" aria-valuenow="${a}" aria-valuemin="0" aria-valuemax="100">
               <div class="jm-fill" style="width:${a}%"></div>${[25, 50, 75].map(m => `<span class="jm-mark" style="left:${m}%"></span>`).join('')}<span class="jm-lock" style="left:${LOCK_AT}%"></span></div>
             <div class="jm-lbl"><span style="left:25%">😈</span><span style="left:50%">😈😈</span><span style="left:75%">😈😈😈</span><span style="left:100%">💀</span></div>
-            <div class="small text-body-secondary">Fiecare „Allow” îi dă mai mult acces: evenimentele devin mai dese și mai rele, iar John îl sună tot mai des pe prietenul lui, Tung Tung Sahur. Peste ${LOCK_AT}%, nu mai poate fi dezinstalat.</div>
+            <div class="small text-body-secondary">Fiecare „Allow” îi dă mai mult acces: evenimentele devin mai dese și mai rele, iar John îl sună tot mai des pe prietenul lui, Tung Tung Sahur. Peste ${LOCK_AT}%, nu mai poate fi dezinstalat normal: doar învins în luptă sau, cu noroc, curățat cu antivirus.</div>
             <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="jvoice" ${voiceOn() ? 'checked' : ''}>
-              <label class="form-check-label" for="jvoice">Vocea și sunetele lui John (vocea browserului)</label></div>
-            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="jnotif" ${localStorage.getItem(K.notif) === '1' && window.Notification?.permission === 'granted' ? 'checked' : ''}>
+              <label class="form-check-label" for="jvoice">Vocile și sunetele lui John și Tung</label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="jnotif" ${Pluginuri.get('john', 'notif') === true && window.Notification?.permission === 'granted' ? 'checked' : ''}>
               <label class="form-check-label" for="jnotif">Notificări pe desktop (te strigă și când pagina e ascunsă)</label></div>
             ${voiceBox()}
             <div class="d-flex gap-2 mt-3 flex-wrap"><button class="btn btn-outline-secondary btn-sm" id="jcall"><i class="bi bi-telephone"></i> Sună-l pe John</button>
               <button class="btn btn-outline-secondary btn-sm" id="jcam">${cam ? '<i class="bi bi-camera-video-off"></i> Oprește camera' : '<i class="bi bi-camera-video"></i> Pornește camera'}</button>
               <button class="btn btn-outline-primary btn-sm ${locked ? 'jlocked' : ''}" id="juninst">${locked ? '<i class="bi bi-lock-fill"></i>' : '<i class="bi bi-trash"></i>'} Dezinstalează</button></div>
-            ${locked ? `<div class="small text-danger mt-2"><i class="bi bi-lock-fill"></i> John are ${a}% din dispozitivul tău. Peste ${LOCK_AT}%, nu mai poate fi dezinstalat.</div>` : ''}
+            ${locked ? escapeBox(a) : ''}
             <div class="small text-body-secondary mt-2"><i class="bi bi-shield-check"></i> Camera e reală, dar imaginea rămâne în browserul tău: nu se trimite și nu se salvează nicăieri.</div>`
-          : `<button class="btn btn-primary" id="jdl"><i class="bi bi-download"></i> Descarcă</button>
+          : `${acct ? '' : '<div class="small text-body-secondary mb-2"><i class="bi bi-person-lock"></i> Pluginurile țin de cont: semnează pactul ca să-l instalezi. John te va găsi apoi din orice browser.</div>'}
+            <button class="btn btn-primary" id="jdl"><i class="bi bi-download"></i> Descarcă</button>
             <div class="progress mt-3 d-none" id="jbarw" style="height:10px"><div class="progress-bar" id="jbar" style="width:0"></div></div>
             <div class="small text-body-secondary mt-1" id="jlbl"></div>`}
         </div></div></div>
@@ -1517,16 +1749,16 @@ const John = (() => {
       return;
     }
     $('jvoice').onchange = e => {
-      localStorage.setItem(K.voice, e.target.checked ? '1' : '0');
-      if (!e.target.checked) { try { speechSynthesis.cancel(); } catch { /* nimic */ } }
+      Pluginuri.set('john', 'voice', e.target.checked);
+      if (!e.target.checked) { ++speakTok; stopVoice(); } else Neural.auto();
       say(e.target.checked ? 'Mă auzi? Perfect!' : 'Bine. Tac. Nu tac.', e.target.checked ? 'happy' : 'sad');
     };
     $('jnotif').onchange = async e => {
-      if (!e.target.checked) { localStorage.removeItem(K.notif); say('Bine, nu te mai strig pe desktop. Doar aici. Tare.'); return; }
+      if (!e.target.checked) { Pluginuri.set('john', 'notif', null); say('Bine, nu te mai strig pe desktop. Doar aici. Tare.'); return; }
       if (!('Notification' in window)) { e.target.checked = false; toast('Browserul tău nu știe ce sunt notificările. Norocosule.'); return; }
       const p = await Notification.requestPermission();
-      if (p === 'granted') { localStorage.setItem(K.notif, '1'); desktopNote('Acum te pot striga și când nu ești pe pagină. 🐶'); say('Gata! Acum te strig și de pe desktop.', 'happy'); }
-      else { e.target.checked = false; localStorage.removeItem(K.notif); toast('Browserul a zis nu. John a zis da. Browserul a câștigat. Deocamdată.'); }
+      if (p === 'granted') { Pluginuri.set('john', 'notif', true); desktopNote('Acum te pot striga și când nu ești pe pagină. 🐶'); say('Gata! Acum te strig și de pe desktop.', 'happy'); }
+      else { e.target.checked = false; Pluginuri.set('john', 'notif', null); toast('Browserul a zis nu. John a zis da. Browserul a câștigat. Deocamdată.'); }
     };
     bindVoiceBox();
     $('jcall').onclick = () => { if (pipVisible()) say('Sunt chiar aici. 🐶'); else { clearTimeout(T.callback); ring(() => showPip('M-ai sunat! Știam eu că mă iubești.')); } };
@@ -1539,11 +1771,29 @@ const John = (() => {
       if (access() < LOCK_AT) { uninstallDialog(); return; }
       const b = $('juninst');
       b.classList.remove('jshake'); void b.offsetWidth; b.classList.add('jshake');
-      toast(`Dezinstalare blocată: Talking John Dog are ${access()}% acces.`);
+      toast(`Dezinstalare blocată: Talking John Dog are ${access()}% acces. Încearcă lupta sau antivirusul.`);
       say(pick(LOCKED_LINES), 'angry');
+      $('jescape')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     };
+    if (locked) {
+      $('jboss').onclick = () => bossFight();
+      $('jscan').onclick = () => deepClean();
+      const tick = setInterval(() => {   // numărătoarea răcirii scanerului
+        const b = $('jscan');
+        if (!b) { clearInterval(tick); return; }
+        const w = scanWait();
+        b.disabled = !!w;
+        b.querySelector('span').textContent = w ? `Scanerul se răcește (${mmss(w)})` : 'Pornește curățarea';
+        if (!w) clearInterval(tick);
+      }, 1000);
+    }
   }
   async function download() {
+    if (!Pluginuri.account()) {   // fără cont nu se instalează nimic
+      loginModal(async () => { await Pluginuri.ready(); await route(); if (!installed()) $('jdl')?.click(); });
+      return;
+    }
+    if (!Pluginuri.usable()) { toast('Nu pot ajunge la contul tău acum. John așteaptă la ușă. Mai încearcă.'); return; }
     const btn = $('jdl'), barw = $('jbarw'), bar = $('jbar'), lbl = $('jlbl');
     btn.disabled = true;
     barw.classList.remove('d-none');
@@ -1555,8 +1805,9 @@ const John = (() => {
       show(p, `Se descarcă... ${Math.floor(p)}% · ${rnd(2, 11).toFixed(1)} MB/s`);
     }
     for (const t of ['99%... aproape gata', '99%... John își face bagajul', '99,9%... încă puțin']) { show(99, t); await sleep(900); }
-    show(100, 'Se instalează... (nu închide pagina, John nu suportă abandonul)');
+    show(100, 'Se instalează pe contul tău... (nu închide pagina, John nu suportă abandonul)');
     await sleep(1300);
+    if (!Pluginuri.usable()) { toast('Contul tău a dispărut în timpul instalării. John e confuz.'); route(); return; }
     install();
     if ((location.hash || '').startsWith('#/pluginuri')) route();
   }
@@ -1592,10 +1843,126 @@ const John = (() => {
     };
   }
 
+  /* ---------- peste 90%: lupta finală (sigur) și curățarea cu antivirus (cu noroc) ---------- */
+  function bossFight() {
+    if (paused || typeof JohnBoss === 'undefined' || JohnBoss.active()) return;
+    paused = true;
+    ++speakTok; stopVoice(); hideBubbles();
+    JohnBoss.start({
+      dogSvg, tungSvg,
+      voice: (text, who, mood) => speak(text, who, mood),
+      onEnd: (result, again, line) => {
+        if (result === 'win') {
+          uninstall();
+          toast('Talking John Dog a fost învins și dezinstalat. Pe bune de data asta.', 6000);
+          route();
+          return;
+        }
+        resume();
+        if (result === 'lose') setStat('access', Math.min(100, access() + LOSE_PENALTY));
+        if (again) { setTimeout(bossFight, 60); return; }
+        if ((location.hash || '').startsWith('#/pluginuri')) route();
+        later(() => say(line || pick(['Revanșa e oricând. Eu nu obosesc. Tu da.', 'Mai vii? Te aștept. Cu Tung.', 'Data viitoare aduc și eu un punct și virgulă.']), 'happy'), 700);
+      },
+    });
+  }
+  const AV_PATHS = ['C:\\Users\\tu\\AppData\\Roaming\\JohnDog\\os.dll', 'C:\\Windows\\System32\\drivers\\woof.sys', '~/.config/john/tung_tung.ini',
+    'C:\\Program Files\\Infern\\pact.exe', 'cache\\biscuiti\\john_te_vede.json', 'Documente\\teme\\tema_nefacuta.cpp', 'HKCU\\Software\\JohnDog\\Acces',
+    '/dev/laba', 'C:\\$Recycle.Bin\\os_vechi.tmp', 'BIOS\\coada.rom', 'memorie 0x6660FF0 (John doarme aici)', 'Imagini\\poze_cu_john (4.211).jpg',
+    'drivers\\mestecat\\router.sys', 'cookies\\evilpbinfo\\pact.txt', 'Descărcări\\talking_john_dog_setup (66).exe', 'Pornire\\john_te_suna.lnk'];
+  const AV_THREATS = ['Trojan.JohnDog.Allow', 'Woof.Persistent.Gen', 'PUP.TalkingDog.Toolbar', 'Backdoor.Os.Ascuns', 'Riskware.Tung.Bata', 'Adware.Biscuiti',
+    'Rootkit.Coada.BIOS', 'Worm.Lins.Ecran', 'Spyware.Nas.Umed'];
+  const AV_FAIL = ['John s-a mutat în BIOS și a schimbat yala.', 'John s-a ascuns în coșul de gunoi și a tras capacul.', 'John a redenumit antivirusul în „john.exe”. Antivirusul s-a șters singur.',
+    'Tung a lovit scanerul cu bâta. Tung.', 'Scanerul l-a găsit, dar John l-a lins. Scanerul s-a înmuiat.', 'John s-a dat drept driver de imprimantă. Nimeni nu se atinge de driverele de imprimantă.'];
+  async function deepClean() {
+    if (paused || scanWait() || !installed()) return;
+    const chance = scanChance(), win = Math.random() < chance;
+    paused = true;
+    const m = modal(`<div class="modal-header"><h5 class="modal-title"><i class="bi bi-shield-shaded text-danger"></i> Exorcistul Antivirus 6.66</h5></div>
+      <div class="modal-body">
+        <div class="d-flex gap-3 align-items-center"><div class="jav-shield" id="javIcon"><i class="bi bi-shield-fill-exclamation"></i></div>
+          <div class="flex-grow-1"><b id="javPhase">Se pregătește curățarea profundă...</b>
+            <div class="small text-body-secondary">Șansa de reușită: ${Math.round(chance * 100)}%. Ține fereastra deschisă.</div></div></div>
+        <div class="progress mt-3" style="height:12px"><div class="progress-bar progress-bar-striped progress-bar-animated bg-danger" id="javBar" style="width:0"></div></div>
+        <div class="d-flex justify-content-between small mt-1 text-body-secondary"><span id="javFiles">0 fișiere scanate</span><span id="javFound">0 amenințări</span></div>
+        <div class="jav-log" id="javLog" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" id="javStop">Oprește</button></div>`, { static: true });
+    const q = s => m.el.querySelector(s);
+    let stop = false, done = false, files = 0, found = 0, result = '';
+    const log = (t, cls = '') => { const d = document.createElement('div'); d.className = cls; d.textContent = t; const l = q('#javLog'); l.prepend(d); while (l.children.length > 40) l.lastChild.remove(); };
+    const johnLine = (t, mood) => { log('🐶 John: ' + t, 'jav-john'); say(t, mood); };
+    const bar = v => { q('#javBar').style.width = clamp(v, 0, 100) + '%'; };
+    q('#javStop').onclick = () => { stop = true; m.close(); };
+    m.el.addEventListener('hidden.bs.modal', () => {
+      stop = true;
+      if (done) return;
+      done = true;
+      if (result === 'win') { uninstall(); toast('Exorcistul Antivirus a șters Talking John Dog. Nu-ți vine să crezi, dar așa e.', 6000); route(); return; }
+      resume();
+      if (result === 'fail') { if ((location.hash || '').startsWith('#/pluginuri')) route(); return; }   // bara de acces și răcirea, actualizate
+      later(() => say(pick(['Ai oprit scanarea? Înțelept. Mă gâdila.', 'Știam că n-ai curaj să mergi până la capăt.']), 'happy'), 500);
+    });
+    const step = async (from, to, ms, phase, every = 420) => {   // umple bara de la from la to în ms, cu fișiere în jurnal
+      q('#javPhase').textContent = phase;
+      const t0 = Date.now();
+      while (!stop && Date.now() - t0 < ms) {
+        await sleep(every * rnd(0.6, 1.4));
+        if (stop) return false;
+        bar(from + (to - from) * Math.min(1, (Date.now() - t0) / ms));
+        files += rndi(40, 380);
+        q('#javFiles').textContent = `${files.toLocaleString('ro-RO')} fișiere scanate`;
+        if (Math.random() < 0.28) { found++; q('#javFound').textContent = `${found} ${found === 1 ? 'amenințare' : 'amenințări'}`; log(`⚠ ${pick(AV_THREATS)} · ${pick(AV_PATHS)}`, 'jav-bad'); }
+        else log(pick(AV_PATHS));
+      }
+      return !stop;
+    };
+    log('Baza de semnături: 4.211 variante de John Dog, 1 Tung Tung Sahur, 0 speranțe.');
+    if (!await step(0, 8, 3000, 'Se actualizează semnăturile...', 700)) return;
+    johnLine(pick(['Ce faci? Mă gâdilă.', 'Un antivirus? Pe mine? Am mâncat trei.', 'Scanează tu. Eu mă mut.']), 'angry');
+    if (!await step(8, 30, 7000, 'Se scanează memoria...')) return;
+    if (!await step(30, 52, 6000, 'Se scanează discul...')) return;
+    log('⚠ Procesul john.exe a mușcat scanerul. Se reia o parte din scanare.', 'jav-bad');
+    johnLine(pick(['Ham! Ți-am mâncat jumătate din scanare.', 'Ups. Am călcat pe cablu. Intenționat.']), 'happy');
+    bar(37);
+    if (!await step(37, 66, 7000, 'Se scanează discul (din nou)...')) return;
+    if (!await step(66, 86, 6500, 'Se scanează registrul și BIOS-ul...')) return;
+    johnLine(pick(['Stai! Hai să negociem!', 'Nu mă pune în carantină, acolo nu e wifi!', 'Tung! TUNG! Vino repede!']), 'sad');
+    if (!await step(86, 99, 6500, 'Se pune John în carantină...')) return;
+    q('#javPhase').textContent = 'John se ține de cablu cu dinții...';
+    await sleep(2600);
+    if (stop) return;
+    q('#javStop').remove();
+    const icon = q('#javIcon'), b = q('#javBar');
+    b.classList.remove('progress-bar-animated', 'progress-bar-striped', 'bg-danger');
+    result = win ? 'win' : 'fail';
+    if (win) {
+      bar(100);
+      b.classList.add('bg-success');
+      icon.innerHTML = '<i class="bi bi-shield-fill-check"></i>'; icon.classList.add('ok');
+      q('#javPhase').textContent = 'Amenințare eliminată: Talking John Dog.';
+      log('✔ Talking John Dog a fost mutat în carantină. Apoi șters. Apoi și carantina.', 'jav-ok');
+      say(pick(['Nu... nu... mi-ai șters biscuiții...', 'Asta... chiar a mers? Nu trebuia să meargă.']), 'sad');
+      q('.modal-footer').innerHTML = '<button class="btn btn-success" data-bs-dismiss="modal">Gata, sunt liber</button>';
+    } else {
+      bar(99);
+      b.classList.add('bg-secondary');
+      icon.innerHTML = '<i class="bi bi-shield-fill-x"></i>'; icon.classList.add('bad');
+      const why = pick(AV_FAIL);
+      q('#javPhase').textContent = 'Curățare eșuată. ' + why;
+      log(`✖ ${why} John mai ia ${SCAN_PENALTY}% acces.`, 'jav-bad');
+      setStat('access', Math.min(100, access() + SCAN_PENALTY));
+      setStat('scanAt', Date.now());
+      say(pick(['Ha! Am supraviețuit. Ca gândacii. Doar că mai drăguț.', 'Antivirusul tău e acum fanul meu.', 'Mai încearcă peste două minute. Mă antrenez între timp.']), 'happy');
+      q('.modal-footer').innerHTML = '<button class="btn btn-secondary" data-bs-dismiss="modal">Închide</button>';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', boot);
   return {
     installed, install, uninstall, say, ask: askPerm, event: runEvent, page: pagePlugins, editor: hookEditor,
-    help: () => maybeHelp(true), camOn, camOff, pet,
+    help: () => maybeHelp(true), camOn, camOff, pet, fight: bossFight, scan: deepClean,
+    voice: { state: () => Neural.state(), load: () => Neural.load(), pick: who => voiceLabel(pickVoice(who || 'john')), audio: () => Neural.audio()?.state || 'fără WebAudio' },
     tung: act => (act && tung?.state === 'in' ? tungAct(tung, act) : callTung()),   // din consolă: John.tung() îl sună, John.tung('bonk') îl pune să lovească
     tungLeave: () => tungLeave(),
     events: Object.keys(EVENTS),
