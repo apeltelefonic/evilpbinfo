@@ -17,8 +17,8 @@
   "intrare": "Fișierul de intrare <code>mars.in</code> conține pe prima linie numerele <code>n</code> și <code>m</code>, apoi <code>m</code> linii cu câte trei numere <code>l r x</code>.",
   "iesire": "Fișierul de ieșire <code>mars.out</code> va conține cele <code>n</code> elemente ale vectorului final, separate prin spații.",
   "restrictii": [
-    "<code>1 ≤ n ≤ 1.000.000</code>",
-    "<code>1 ≤ m ≤ 1.000.000</code>",
+    "<code>1 ≤ n ≤ 200.000</code>",
+    "<code>1 ≤ m ≤ 200.000</code>",
     "<code>1 ≤ l ≤ r ≤ n</code>",
     "<code>-1.000.000.000 ≤ x ≤ 1.000.000.000</code>"
   ],
