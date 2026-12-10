@@ -1,13 +1,17 @@
 'use strict';
 /* Talking John Dog — pluginul „descărcabil” din Magazinul de pluginuri.
-   „Accesul complet” e doar un număr în localStorage: cu cât apeși mai des Allow, cu atât John face mai multe (și mai rele).
+   „Accesul complet” e doar un număr în localStorage: cu cât apeși mai des Allow, cu atât John face mai multe (și mai rele)
+   și cu atât îl sună mai des pe prietenul lui, Tung Tung Sahur (doar John îl poate suna).
    Singura permisiune reală e camera, și doar dacă o pornești tu: imaginea e analizată în browser (luminozitate, mișcare,
    culoare) și nu pleacă nicăieri. Notificările pe desktop sunt tot opționale. Liniile „ajutătoare” din cod sunt marcate cu 🐶.
-   Se încarcă înaintea lui app.js; funcțiile de acolo (toast, modal, pick, esc, setTitle, app, route) sunt folosite doar la rulare. */
+   Vocea e cea a browserului (Web Speech): John alege singur cea mai bună voce românească, iar din Pluginuri se pot schimba
+   vocea, tonul și viteza. Se încarcă înaintea lui app.js; funcțiile de acolo (toast, modal, pick, esc, setTitle, app, route)
+   sunt folosite doar la rulare. */
 
 const John = (() => {
   const K = { on: 'evilpb_john', voice: 'evilpb_john_voice', access: 'evilpb_john_access', no: 'evilpb_john_no', pos: 'evilpb_john_pos',
-    friends: 'evilpb_john_friends', notif: 'evilpb_john_notif' };
+    notif: 'evilpb_john_notif', vname: 'evilpb_john_vname', pitch: 'evilpb_john_pitch', rate: 'evilpb_john_rate' };
+  const OLD_FRIENDS = 'evilpb_john_friends';   // prietenii din versiunea trecută; se șterg la pornire
   const PERM_EVERY = 60000;          // întrebarea despre acces: o dată pe minut, nenegociabil
   const LOCK_AT = 70;                // peste 70% acces, John nu mai poate fi dezinstalat
   const T = {};                      // timerele cu nume
@@ -15,6 +19,9 @@ const John = (() => {
   const undo = new Set();            // ce trebuie refăcut dacă efectele sunt oprite brusc
   let callStart = 0, lastEvent = '', lastHelp = 0, helpN = 0, svgN = 0, lastSaid = 0, shotN = 0;
   let permOpen = false, permPending = false, enterHit = false, busy = false, awaySince = 0, awayN = 0;
+  let tung = null;                   // Tung Tung Sahur în apel: { state: 'calling' | 'in', leaveAt }
+  let lastAct = Date.now(), idleSaid = false, lastEdit = 0, editIdleSaid = false, typedLog = [], delBurst = 0, delAt = 0;
+  let lastTypeTalk = 0, lastKeyTalk = 0, lastPetTalk = 0, pets = [];
 
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -32,6 +39,7 @@ const John = (() => {
   const tier = () => Math.floor(access() / 25);              // 0..4: la fiecare 25%, alt nivel de răutate
   const pace = () => 1 - access() / 100 * 0.72;              // la 100% acces, totul vine de ~3,5 ori mai des
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canTalk = (gap = 7000) => installed() && !permOpen && !document.hidden && Date.now() - lastSaid > gap;
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
   function fxFor(ms, apply, restore) {           // un efect care se strică singur după ms
     apply();
@@ -77,8 +85,42 @@ const John = (() => {
         <path d="M100 125 L100 133 M86 133 Q100 141 114 133" stroke="#2f211b" stroke-width="3" fill="none" stroke-linecap="round"/>
       </g></svg>`;
   }
+  /* ---------- Tung Tung Sahur (desen original: un buștean cu ochi mari și o bâtă) ---------- */
+  function tungSvg() {
+    const w = 'tw' + (++svgN);
+    return `<svg class="tung-svg" viewBox="0 0 200 220" aria-hidden="true">
+      <defs><linearGradient id="${w}" x1="0" x2="1"><stop offset="0" stop-color="#7f5126"/><stop offset=".42" stop-color="#c8935a"/><stop offset="1" stop-color="#744620"/></linearGradient></defs>
+      <g class="t-body">
+        <path d="M86 194 L80 220 M114 194 L120 220" stroke="#5e3a1a" stroke-width="8" stroke-linecap="round"/>
+        <rect x="60" y="36" width="80" height="166" rx="30" fill="url(#${w})"/>
+        <path d="M72 62 Q77 122 70 190 M129 58 Q124 130 131 186 M100 168 Q105 184 98 198" stroke="#5e3a1a" stroke-width="2.2" fill="none" opacity=".55"/>
+        <ellipse cx="122" cy="168" rx="6" ry="9" fill="#744620"/><ellipse cx="122" cy="168" rx="2.4" ry="4.4" fill="#4f2f12"/>
+        <ellipse cx="100" cy="40" rx="39" ry="10" fill="#e3b880"/>
+        <ellipse cx="100" cy="40" rx="26" ry="6.4" fill="none" stroke="#b3824a" stroke-width="1.6"/>
+        <ellipse cx="100" cy="40" rx="12" ry="3.2" fill="none" stroke="#b3824a" stroke-width="1.6"/>
+        <path class="t-brow" d="M68 72 L94 80 M132 72 L106 80" stroke="#2e1a0b" stroke-width="5.5" stroke-linecap="round"/>
+        <g class="t-eyes"><circle cx="84" cy="95" r="13.5" fill="#fff"/><circle cx="116" cy="95" r="13.5" fill="#fff"/>
+          <circle class="t-pupil" cx="86" cy="97" r="4.8" fill="#111"/><circle class="t-pupil" cx="114" cy="97" r="4.8" fill="#111"/></g>
+        <g class="t-jaw"><ellipse cx="100" cy="134" rx="17" ry="11" fill="#2b1408"/><path d="M88 129 Q100 125 112 129" stroke="#f3e6d0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <path d="M62 122 Q44 140 40 170" stroke="#744620" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="t-bat">
+        <path d="M138 120 Q156 117 163 105" stroke="#744620" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M158 110 L167 105 L198 27 Q201 14 190 11 Q179 8 177 20 Z" fill="#ead7ae" stroke="#a37b45" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M181 22 L163 98" stroke="#d1b886" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="163" cy="106" r="6.5" fill="#744620"/>
+      </g></svg>`;
+  }
+  const who$ = who => (who === 'tung' ? '.tung' : '.john');
   const setMood = m => document.querySelectorAll('.john').forEach(el => { el.classList.remove('angry', 'sad', 'happy'); if (m) el.classList.add(m); });
-  const setTalking = on => document.querySelectorAll('.john').forEach(el => el.classList.toggle('talking', on));
+  const setTalking = (who, on) => document.querySelectorAll(who$(who)).forEach(el => el.classList.toggle('talking', on));
+  function flap(who, len) {            // gura se mișcă pe fiecare cuvânt rostit
+    const n = clamp(Math.round(len / 4), 1, 3), kf = [];
+    for (let i = 0; i < n; i++) kf.push({ transform: 'scaleY(1)' }, { transform: 'scaleY(.32)' });
+    kf.push({ transform: 'scaleY(1.1)' }, { transform: 'scaleY(1)' });
+    document.querySelectorAll(`${who$(who)} ${who === 'tung' ? '.t-jaw' : '.j-jaw'}`).forEach(j => j.animate(kf, { duration: 140 * n + 100, easing: 'ease-in-out' }));
+  }
+  const swing = (ms = 900) => { document.querySelectorAll('.tung').forEach(el => el.classList.add('drumming')); clearTimeout(T.swing); T.swing = setTimeout(() => document.querySelectorAll('.tung').forEach(el => el.classList.remove('drumming')), ms); };
   let pngCache = null;
   async function johnPng() {   // fața lui John ca PNG, pentru notificările de pe desktop
     if (pngCache) return pngCache;
@@ -112,7 +154,7 @@ const John = (() => {
     o.frequency.setValueAtTime(f0, t);
     if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     let node = o;
     if (lp) { const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; o.connect(f); node = f; }
@@ -129,67 +171,112 @@ const John = (() => {
   }
   const SFX = {
     bark() { [0, 0.22].forEach(at => { noise(0.13, { at, freq: 900, q: 0.8, vol: 0.35 }); tone(460, 240, 0.14, { type: 'square', vol: 0.07, at, lp: 1400 }); }); },
-    quack() { [0, 0.2].forEach(at => tone(820, 520, 0.15, { type: 'sawtooth', vol: 0.09, at, lp: 1800 })); },
-    boom() { tone(90, 35, 1.3, { vol: 0.5 }); noise(0.35, { type: 'lowpass', freq: 220, vol: 0.5 }); },
-    oiia() { for (let i = 0; i < 4; i++) { tone(520, 980, 0.16, { at: i * 0.34, vol: 0.11, type: 'triangle' }); tone(980, 520, 0.16, { at: i * 0.34 + 0.17, vol: 0.11, type: 'triangle' }); } },
-    honk() { [0, 0.3].forEach(at => { tone(330, 300, 0.24, { type: 'sawtooth', vol: 0.08, at, lp: 2000 }); tone(415, 380, 0.24, { type: 'sawtooth', vol: 0.06, at, lp: 2000 }); }); },
-    sad() { [392, 370, 349, 294].forEach((f, i) => tone(f, f * 0.985, 0.6, { type: 'sawtooth', vol: 0.05, at: i * 0.55, lp: 1100 })); },
-    banana() { [523, 659, 784, 659, 523, 784, 880, 784].forEach((f, i) => tone(f, f, 0.11, { type: 'triangle', vol: 0.09, at: i * 0.13 })); },
+    arf() { tone(640, 360, 0.09, { type: 'sawtooth', vol: 0.05, lp: 1500 }); noise(0.06, { freq: 1100, q: 1.2, vol: 0.12 }); },
     crack() { noise(0.25, { type: 'highpass', freq: 2500, vol: 0.45 }); noise(0.5, { type: 'lowpass', freq: 400, vol: 0.25, at: 0.05 }); },
     ding() { tone(988, 988, 0.18, { vol: 0.07 }); tone(1319, 1319, 0.3, { vol: 0.06, at: 0.12 }); },
     error() { tone(220, 200, 0.4, { type: 'square', vol: 0.05, lp: 900 }); tone(165, 150, 0.6, { type: 'square', vol: 0.05, lp: 900, at: 0.35 }); },
     whoosh() { noise(0.5, { type: 'bandpass', freq: 600, q: 0.6, vol: 0.25 }); },
     pop() { tone(600, 1200, 0.08, { vol: 0.07 }); },
+    tung() { tone(780, 540, 0.13, { vol: 0.32 }); tone(1560, 1100, 0.05, { type: 'triangle', vol: 0.08 }); noise(0.025, { freq: 2400, q: 2, vol: 0.35 }); },   // bloc de lemn
+    ringout() { tone(587, 587, 0.32, { vol: 0.05 }); tone(784, 784, 0.32, { vol: 0.05, at: 0.36 }); },
+    join() { [523, 659, 784].forEach((f, i) => tone(f, f, 0.12, { vol: 0.06, at: i * 0.09 })); },
+    leave() { [784, 659, 523].forEach((f, i) => tone(f, f, 0.12, { vol: 0.06, at: i * 0.09 })); },
   };
   const sfx = n => { try { SFX[n]?.(); } catch { /* fără sunet */ } };
 
-  /* ---------- vocea ---------- */
-  function speak(text, [pitch, rate] = [2, 1.12]) {
-    if (!voiceOn() || !('speechSynthesis' in window)) return;
-    try {
-      const u = new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ''));
-      u.pitch = pitch; u.rate = rate;
-      const v = speechSynthesis.getVoices().find(x => /^ro/i.test(x.lang));
-      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ro-RO';
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
-    } catch { /* John e răgușit */ }
+  /* ---------- vocea ----------
+     Alege cea mai bună voce românească instalată (vocile „Natural” din Edge > Google > restul), spune replica propoziție cu
+     propoziție (Chrome taie replicile lungi, iar pauzele sună mai natural), schimbă tonul după stare (vesel, supărat, trist)
+     și mișcă gura pe fiecare cuvânt. Tung are aceeași voce (sau alta românească, dacă există), mult mai gravă și mai rară. */
+  const VOICE = { john: { pitch: 1.4, rate: 1.04 }, tung: { pitch: 0.42, rate: 0.84 } };
+  const MOOD = { happy: [0.14, 0.05], angry: [-0.24, 0.12], sad: [-0.2, -0.12] };
+  let voices = [];
+  function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } }
+  const isRo = v => /^ro([-_]|$)/i.test(v.lang);
+  const quality = v => (isRo(v) ? 100 : 0) + (/natural|neural/i.test(v.name) ? 40 : 0) + (/online/i.test(v.name) ? 10 : 0) + (/google/i.test(v.name) ? 15 : 0);
+  const roVoices = () => voices.filter(isRo).sort((a, b) => quality(b) - quality(a));
+  const shortName = v => v.name.replace(/^Microsoft\s+/, '').replace(/\s+-\s+.*$/, '');
+  function voiceFor(who) {
+    const ro = roVoices(), saved = localStorage.getItem(K.vname);
+    const john = (saved && voices.find(v => v.name === saved)) || ro[0] || null;
+    if (who !== 'tung') return john;
+    return ro.find(v => v !== john && /emil|andrei|male/i.test(v.name)) || ro.find(v => v !== john) || john;
   }
-  function animateTalk(text, mood) {
-    setTalking(true);
-    if (mood) setMood(mood);
-    const ms = clamp(text.length * 65, 2000, 7000);
-    clearTimeout(T.talk); clearTimeout(T.say);
-    T.talk = setTimeout(() => setTalking(false), Math.min(ms, text.length * 45 + 300));
-    T.say = setTimeout(() => { $('johnBubble')?.classList.remove('show'); $('jpSay')?.classList.remove('show'); if (mood) setMood(''); }, ms);
+  const userPitch = () => clamp(parseFloat(localStorage.getItem(K.pitch)) || VOICE.john.pitch, 0.5, 2);
+  const userRate = () => clamp(parseFloat(localStorage.getItem(K.rate)) || VOICE.john.rate, 0.6, 1.6);
+  const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+  const sentences = t => (t.match(/[^.!?…]+[.!?…]*/g) || [t]).map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s));
+  let speakTok = 0;
+  function speak(text, who = 'john', mood) {
+    const said = clean(text), parts = sentences(said), est = clamp(said.length * 62, 1400, 9000);
+    const silent = () => { const tok = ++speakTok; setTalking(who, true); return sleep(est).then(() => { if (tok === speakTok) setTalking(who, false); }); };
+    if (!voiceOn() || !('speechSynthesis' in window) || !parts.length) return silent();
+    if (!voices.length) loadVoices();
+    const tok = ++speakTok, v = voiceFor(who), m = MOOD[mood] || [0, 0];
+    const base = who === 'tung' ? [VOICE.tung.pitch, VOICE.tung.rate] : [userPitch(), userRate()];
+    return new Promise(resolve => {
+      let left = parts.length, done = false, words = false;
+      const finish = () => { if (done) return; done = true; clearTimeout(guard); if (tok === speakTok) setTalking(who, false); resolve(); };
+      const guard = setTimeout(finish, est * 2 + 4000);
+      try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); speechSynthesis.resume(); } catch { /* nimic */ }
+      parts.forEach(p => {
+        const u = new SpeechSynthesisUtterance(p);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ro-RO';
+        u.pitch = clamp(base[0] + m[0] + rnd(-0.05, 0.05), 0.1, 2);
+        u.rate = clamp(base[1] + m[1] + (/!$/.test(p) ? 0.05 : 0) + (/\?$/.test(p) ? -0.03 : 0), 0.5, 2);
+        u.onstart = () => { if (tok === speakTok && !words) setTalking(who, true); };   // fără cuvinte anunțate, gura merge continuu
+        u.onboundary = e => {
+          if (tok !== speakTok || e.name !== 'word') return;
+          if (!words) { words = true; setTalking(who, false); }
+          flap(who, e.charLength || 4);
+        };
+        u.onend = u.onerror = () => { if (--left <= 0) finish(); };
+        try { speechSynthesis.speak(u); } catch { finish(); }
+      });
+    });
   }
-  function say(text, mood) {
-    if (!installed()) return;
-    speak(text);
+  const hideBubbles = () => { $('johnBubble')?.classList.remove('show'); $('jpSay')?.classList.remove('show'); };
+  function bubble(who, text) {
+    const pip = $('johnPip'), b = $('johnBubble');
+    if (!pip || !b) return;
+    const r = pip.getBoundingClientRect();
+    pip.classList.toggle('bubble-up', r.top > innerHeight / 2);
+    pip.classList.toggle('bubble-left', r.left + r.width / 2 < innerWidth / 2);
+    b.classList.toggle('tung', who === 'tung');
+    b.innerHTML = (tung?.state === 'in' ? `<b class="jb-who">${who === 'tung' ? 'Tung Tung Sahur' : 'John'}</b>` : '') + esc(text);
+    b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  }
+  let sayTok = 0;
+  function say(text, mood, who = 'john') {   // întoarce o promisiune: se termină când tace
+    if (!installed() || !text) return Promise.resolve();
     lastSaid = Date.now();
-    const ps = permOpen && $('jpSay');
+    const tok = ++sayTok, ps = permOpen && who === 'john' && $('jpSay');
     if (ps) {            // în timpul întrebării despre acces, John vorbește din fereastra întrebării
       ps.textContent = text;
       ps.classList.remove('show'); void ps.offsetWidth; ps.classList.add('show');
-      animateTalk(text, mood);
-      return;
-    }
-    if (!pipVisible()) { note(text); return; }   // fereastra e închisă: vorbește din notificări
-    const pip = $('johnPip'), b = $('johnBubble'), r = pip.getBoundingClientRect();
-    pip.classList.toggle('bubble-up', r.top > innerHeight / 2);
-    pip.classList.toggle('bubble-left', r.left + r.width / 2 < innerWidth / 2);
-    b.textContent = text;
-    b.classList.add('show');
-    animateTalk(text, mood);
+      const pip = $('johnPip');   // dacă fereastra apelului ar acoperi bula, trece în spatele întrebării
+      if (pip) { const a = ps.getBoundingClientRect(), b = pip.getBoundingClientRect(); pip.classList.toggle('under', a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom); }
+    } else if (!pipVisible()) {   // fereastra e închisă: vorbește din notificări
+      note(text, who === 'tung' ? { title: 'Tung Tung Sahur', icon: tungSvg(), cls: 'tung talking' } : {});
+    } else bubble(who, text);
+    if (who === 'john') { setMood(mood || ''); if (!ps && Math.random() < 0.2) sfx('arf'); }
+    clearTimeout(T.say);
+    T.say = setTimeout(hideBubbles, clamp(text.length * 140, 9000, 20000));   // plasă de siguranță
+    return speak(text, who, mood).then(() => {
+      if (tok !== sayTok) return;
+      clearTimeout(T.say);
+      T.say = setTimeout(() => { hideBubbles(); if (who === 'john') setMood(''); }, 1700);
+    });
   }
-  // notificare în pagină (sus, ca pe telefon): John sau prietenii lui
+  const tungSay = (text, mood) => say(text, mood, 'tung');
+  // notificare în pagină (sus, ca pe telefon)
   function note(text, o = {}) {
     let box = $('johnNotes');
     if (!box) { box = document.createElement('div'); box.id = 'johnNotes'; box.className = 'john-notes'; document.body.appendChild(box); }
     const n = document.createElement('div');
     n.className = 'john-note';
     n.setAttribute('role', 'status');
-    n.innerHTML = `<div class="jn-icon ${o.icon ? 'emoji' : 'john talking'}">${o.icon || dogSvg()}</div>
+    n.innerHTML = `<div class="jn-icon ${o.cls || (o.icon ? 'emoji' : 'john talking')}">${o.icon || dogSvg()}</div>
       <div class="jn-body"><div class="jn-title">${esc(o.title || 'Talking John Dog')}<span>acum</span></div><div class="jn-text">${o.html || esc(text)}</div></div>`;
     box.prepend(n);
     while (box.children.length > 3) box.lastChild.remove();
@@ -204,12 +291,96 @@ const John = (() => {
     });
   }
 
+  /* ---------- replicile lui John ---------- */
+  const L = {
+    greet: ['Ai dat refresh? Credeai că scapi?', 'Iar ne vedem! 🐶', 'Am rămas aici cât ai fost plecat. M-am uitat prin fișiere.',
+      'Bine ai revenit! Ți-am încălzit scaunul. Cu blana.', 'Surpriză! Tot eu.', 'Știam că te întorci. Toți se întorc.',
+      'Ai închis pagina? Drăguț. Eu nu mă închid.', 'Salutare! Am pregătit o listă cu greșelile tale de ieri. E lungă.'],
+    chat: ['Woof. Doar verificam dacă mai ești aici.', 'Mă plictisesc. Fă ceva interesant. Greșește ceva.',
+      'Știai că un câine poate învăța o sută de cuvinte? Eu am învățat doar „Allow”.', 'Dacă te uiți atent la ecran, vezi cum dau din coadă.',
+      'Mi-e foame. Ai cumva un os? Sau un procesor în plus?', 'Am făcut ordine pe desktopul tău. Acum e un singur folder. Se numește „John”.',
+      'Programatorii buni comentează codul. Eu îl latru.', 'Nu-ți face griji, nu mă uit. Mă uit.', 'Ce-ar fi să-mi dai și mie tastatura cinci minute?',
+      'Am citit regulamentul site-ului. Scrie că eu am mereu dreptate.', 'Uneori mă gândesc la pisici. Apoi latru. Apoi îmi trece.',
+      'Eu am terminat școala de câini cu media zece. La purtare patru.', 'Hai să facem o pauză. Tu lucrezi, eu fac pauză.',
+      'Am un sfat bun pentru tine: nu-mi asculta sfaturile.', 'Îmi place cum tastezi. Sună a ploaie pe acoperiș. Ploaie proastă.',
+      'Am auzit că testele de la problema asta sunt foarte rele. Le-am scris eu.', 'Fiecare bug din codul tău primește un nume. Primul se cheamă Grigore.',
+      'Dacă închizi ochii, nu mă mai vezi. Dar eu tot te văd.', 'Încă aștept să-mi dai acces la frigider.',
+      'Am o întrebare filozofică: dacă un program nu compilează și nu e nimeni să-l vadă, mai e greșit? Da.',
+      'Am numărat pixelii de pe ecranul tău. Lipsește unul. L-am mâncat eu.', 'Tu rezolvi probleme. Eu creez probleme. Suntem o echipă bună.',
+      'Mi-am făcut cont pe site. Am deja mai multe puncte decât tine. Am trișat.', 'Când o să fiu mare, vreau să fiu sistem de operare.'],
+    night: ['E târziu. Doar eu, tu și bug-urile.', 'La ora asta nici câinii nu mai latră. Eu da.', 'Du-te și dormi. Glumesc, mai ai trei probleme.'],
+    morning: ['Bună dimineața! Ai băut cafea? Eu am băut din cana ta.', 'Dimineața e cel mai bun moment pentru greșeli noi.'],
+    noon: ['E ora prânzului. Ce mâncăm? Eu votez codul tău.'],
+    weekend: ['E weekend și tu rezolvi probleme. Respect. Și milă.'],
+    fast: ['Scrii repede! Unde te grăbești? Greșeli ai timp să faci oricum.', 'Ce viteză! Măcar e corect? Nu, nu e.', 'Tastatura ta cere ajutor. O aud de aici.',
+      'Mai încet, că iau foc. Și eu, și tastatura.', 'Scrii ca și cum te-ar fugări cineva. Te fugăresc eu.'],
+    erase: ['Ștergi tot? Bună decizie.', 'Am văzut ce ai șters. Era mai bun decât ce urmează.', 'Bye bye, cod. Nu te-a iubit nimeni.',
+      'Ștergi cu atâta pasiune. Ca mine când sap în grădină.'],
+    paste: ['Ai lipit ceva. Sper că nu de la mine din cușcă.', 'Copy-paste? Și eu sunt un copy-paste după un câine adevărat.', 'De unde ai luat codul ăsta? Miroase a internet.'],
+    think: ['Te gândești? Se vede. Fumegă.', 'Ai înghețat? Scrie ceva. Orice. Woof, de exemplu.', 'Cursorul clipește de un minut. Și el se plictisește.',
+      'Dacă te gândești prea mult, îți iese fum din urechi. Am văzut asta la alți copii.'],
+    idle: ['Hei! Mai ești acolo?', 'Dacă nu miști mouse-ul, consider că ai fost de acord cu tot.', 'Ai adormit? Te trezesc cu un lătrat. WOOF!',
+      'Te-a furat cineva de lângă calculator? Îl mușc.', 'Nu te miști de două minute. Ai devenit și tu statuie?'],
+    copy: ['Ce copiezi acolo? Pentru mine?', 'Am văzut Ctrl+C. Ce ai de gând?', 'Copiezi? Profesorul vede tot. Eu văd și mai mult.'],
+    selectAll: ['Ai selectat tot. Și pe mine?', 'Ctrl+A. Ce ambiție.'],
+    pet: ['Hihi, mai fă-mi o dată!', 'Mmm, după ureche. Exact acolo.', 'Pentru asta îți scad doar cinci la sută din suflet.', 'Bine, mai stau cu tine. Oricum stăteam.',
+      'Mă mângâi ca să mă îmbunezi? Merge.', 'Ai mâini calde. Ai stat pe procesor?', 'Dacă mă mângâi, nu mai mușc. Timp de trei secunde.',
+      'Ce bine e! Acum dă-mi acces.', 'Woof! Asta a fost cel mai frumos lucru de azi.'],
+    petTooMuch: ['Ajunge! O să-mi cadă blana!', 'Gata, gata! M-ai ciufulit tot!'],
+    voiceTest: ['Așa sună vocea mea acum. Frumos, nu? Nu răspunde.', 'Test, test. Woof. Se aude? Bine. Acum dă-mi acces.',
+      'Salut! Sunt John și sun mai bine ca niciodată.', 'Unu, doi, trei. Probă de microfon. Allow, allow, allow.'],
+    allow: [n => `Mulțumesc! Acces: ${n}%. Încep cu pozele cu pisici. Le șterg.`, n => `Super! Acum văd temele tale neterminate. Multe. Acces: ${n}%.`,
+      () => 'Woof! Am instalat 66 de bare de instrumente.', n => `Acces: ${n}%. Mi-am pus poza ca fundal de ecran.`,
+      n => `${n}%! Acum pot să-ți citesc gândurile. Sunt despre mâncare.`, () => 'Ce generos! Îți dau și eu ceva în schimb: încă o întrebare, peste un minut.',
+      n => `Acces ${n}%. Am mutat toate fișierele tale într-un folder numit „ale lui John”.`, () => 'Știam că pot conta pe tine. O să-i spun și lui Tung.'],
+    deny: ['Bine. Te mai întreb peste un minut. Și peste încă unul.', 'Grrr. Notez asta în dosarul tău.', 'Refuz înregistrat. Câinii au memorie bună.',
+      'Don\'t allow? Ce cuvânt urât. Nu-l mai folosi.', 'Bine. Mă duc să plâng în coșul de gunoi. Al tău.', 'Ai refuzat un câine. Gândește-te bine la asta.'],
+  };
+  const PLEAD = ['Te rog... 🥺', 'Doar puțin acces. Cât un os.', 'Apasă pe cel albastru. Ăla e cel bun.', 'Hai că știu că vrei.',
+    'Promit că nu mă uit în istoricul browserului. Mult.', 'Allow. Allow. Allow. Ce cuvânt frumos.', 'Ceilalți utilizatori au apăsat deja. Toți.',
+    'Dacă apeși Allow, îți dau o labă. 🐾', 'Gândește-te la mine ca la un antivirus. Unul care latră.', 'Uite ce ochi triști am. 🥺',
+    'Dacă îmi dai acces, nu te mai întreb. Promit. Te mai întreb.', 'Tot ce vreau e acces complet. E mult?', 'Și Tung ar apăsa Allow.',
+    'Butonul albastru e pentru oamenii buni.'];
+  const PLEAD_HARD = ['Iar vrei să refuzi? Văd unde e mouse-ul.', 'Butonul ăla mic se micșorează pentru că nici el nu vrea să fie apăsat.',
+    'Fiecare refuz mă face mai puternic. Glumesc. Sau nu.', 'Am răbdare. Sunt câine. Aștept la ușă de nouă ani.',
+    'Știi ce primesc cei care refuză? Încă o întrebare. Peste un minut.', 'Știu unde stai. Pe scaun. În fața ecranului.',
+    'Te mai întreb de o mie de ori azi. Fă-ți calculul.', 'Dacă mai refuzi, îl sun pe Tung.', 'Am răbdare infinită. E singurul lucru infinit pe care îl am.'];
+  const DENY_HOVER = ['Nu te gândi la asta.', 'Ăla nu. Celălalt.', 'Ia mâna de pe butonul ăla. 😠', 'Dacă apeși acolo, plâng. Pe tastatură.', 'Greșit. Mai încearcă.',
+    'Mouse-ul tău a luat-o razna. Mută-l la dreapta.', 'Văd ce faci. Nu-mi place.', 'Ăla e butonul tristeții.'];
+  const ALLOW_HOVER = ['Da, da, ăla! 🥺', 'Exact. Apasă. Hai.', 'Ce mână frumoasă ai. Apasă.', 'Încă puțin... mai jos... DA.', 'Ce aproape ești de fericire.',
+    'Simt că azi e ziua cea mare!', 'Hai, că-ți dau un os virtual.'];
+  const OUTSIDE = ['Nu poți da click pe lângă. Am verificat.', 'Pagina e ocupată. Cu mine.', 'Răspunde întâi la întrebare. E politicos.',
+    'Click pe lângă? Ca la teste.', 'Fereastra asta nu pleacă. Ca și mine.'];
+  // replici despre codul din editor
+  function codeLine() {
+    const e = editor();
+    if (!e) return null;
+    const v = e.text(), n = v.split('\n').length, out = [];
+    const tpl = typeof TEMPLATE === 'string' && v.trim() === TEMPLATE.trim();
+    if (tpl || !v.trim()) out.push('Văd că ai scris șablonul. Partea grea a trecut.', 'Codul tău e gol. Ca promisiunile mele.');
+    if (/bits\/stdc\+\+/.test(v)) out.push('Ai inclus tot universul cu bits/stdc++. Eu aș fi inclus doar un os.');
+    if (/std::/.test(v) && !/using\s+namespace\s+std/.test(v)) out.push('Scrii std:: peste tot? Ce politicos.');
+    if (/while\s*\(\s*(1|true)\s*\)/.test(v)) out.push('Un while true? Curajos. Eu am fugit așa după o mașină.');
+    if (/\bvector\b/.test(v)) out.push('Vector! Îmi plac vectorii. Au elemente, ca oasele din curte.');
+    if (/\bgoto\b/.test(v)) out.push('Ai scris goto. Am anunțat autoritățile.');
+    if (n > 60) out.push('Codul tău e mai lung decât coada mea. Și mai încâlcit.');
+    if ((v.match(/\bfor\s*\(/g) || []).length >= 3) out.push('Atâtea for-uri unul în altul? Simt miros de Time Limit.');
+    if ((v.match(/\bcout\b/g) || []).length >= 5) out.push('Atâtea cout-uri... Vorbești mult. Ca mine.');
+    if (/\bmain\s*\(/.test(v) && !/return\s+0\s*;/.test(v)) out.push('Nu văd return zero. Programul tău nu se mai întoarce acasă?');
+    if (v.trim() && !/\bmain\s*\(/.test(v)) out.push('Nu ai main. De unde vrei să înceapă totul? Din cușca mea?');
+    if (/TODO/i.test(v)) out.push('Văd un TODO. Îl fac eu. Adică îl șterg.');
+    if (/long\s+long/.test(v)) out.push('long long? Ți-e frică de overflow. Bine faci.');
+    if (/woof|🐶|🪵/.test(v)) out.push('Văd că ai păstrat liniile mele ajutătoare. Ești un om bun.');
+    return out.length ? pick(out) : null;
+  }
+
   /* ---------- fereastra de apel video ---------- */
   function place(pip, x, y) {
     x = clamp(x, 6, innerWidth - pip.offsetWidth - 6);
     y = clamp(y, 62, innerHeight - pip.offsetHeight - 6);
     Object.assign(pip.style, { left: x + 'px', top: y + 'px', right: 'auto' });
   }
+  const replace = pip => { if (pip?.style.left) place(pip, pip.offsetLeft, pip.offsetTop); };
   function tick() {
     const el = $('johnTimer');
     if (!el) return;
@@ -222,12 +393,15 @@ const John = (() => {
       pip = document.createElement('div');
       pip.className = 'john-pip';
       pip.id = 'johnPip';
-      pip.innerHTML = `<div class="john-bar"><span class="john-live"></span><b>Talking John Dog</b><span class="john-timer" id="johnTimer">00:00</span>
+      pip.innerHTML = `<div class="john-bar"><span class="john-live"></span><b id="johnTitle">Talking John Dog</b><span class="john-timer" id="johnTimer">00:00</span>
           <button class="john-min" data-a="min" title="Minimizează" aria-label="Minimizează"><i class="bi bi-dash-lg"></i></button></div>
-        <div class="john-video"><div class="john-face john">${dogSvg()}</div>
-          <div class="john-self" id="johnSelf"><i class="bi bi-person-fill"></i><span>tu</span></div>
-          <div class="john-lag">Conexiune slabă…<br><small>(John mestecă routerul)</small></div></div>
-        <div class="john-friends d-none" id="johnFriends"></div>
+        <div class="john-stage">
+          <div class="john-video" data-tile="john"><div class="john-face john" title="Mângâie-l pe John">${dogSvg()}</div>
+            <div class="john-self" id="johnSelf"><i class="bi bi-person-fill"></i><span>tu</span></div>
+            <div class="john-lag">Conexiune slabă…<br><small>(John mestecă routerul)</small></div><span class="jt-name">John</span></div>
+          <div class="john-video tung-video" id="tungTile"><div class="tung-face tung">${tungSvg()}</div>
+            <div class="tung-calling"><span class="tc-dots">Se apelează</span><small>Tung Tung Sahur</small></div><span class="jt-name">Tung Tung Sahur</span></div>
+        </div>
         <div class="john-ctrls">
           <button data-a="mute" title="Mut"><i class="bi bi-mic-mute-fill"></i></button>
           <button data-a="end" class="end" title="Închide apelul"><i class="bi bi-telephone-x-fill"></i></button>
@@ -235,7 +409,6 @@ const John = (() => {
         <div class="john-bubble" id="johnBubble"></div>`;
       document.body.appendChild(pip);
       bindPip(pip);
-      renderFriendAvatars();
       try { const pos = JSON.parse(localStorage.getItem(K.pos) || 'null'); if (pos) place(pip, pos.x, pos.y); } catch { /* poziție stricată */ }
     }
     pip.classList.remove('hidden');
@@ -246,7 +419,7 @@ const John = (() => {
     if (greet) setTimeout(() => say(greet, 'happy'), 500);
   }
   function bindPip(pip) {
-    let drag = null;
+    let drag = null, restored = false;
     pip.addEventListener('pointerdown', e => {
       if (e.target.closest('button') || (!pip.classList.contains('mini') && !e.target.closest('.john-bar'))) return;
       drag = { dx: e.clientX - pip.offsetLeft, dy: e.clientY - pip.offsetTop, x: e.clientX, y: e.clientY, moved: false };
@@ -262,28 +435,49 @@ const John = (() => {
       if (drag.moved) localStorage.setItem(K.pos, JSON.stringify({ x: pip.offsetLeft, y: pip.offsetTop }));
       else if (pip.classList.contains('mini')) {
         pip.classList.remove('mini');
-        if (pip.style.left) place(pip, pip.offsetLeft, pip.offsetTop); // mărit lângă margine → nu ieși din ecran
-        say('M-ai chemat? Știam eu.');
+        restored = true;
+        replace(pip);   // mărit lângă margine → nu ieși din ecran
+        say(pick(['M-ai chemat? Știam eu.', 'Mă măresc. Ca orgoliul meu.', 'Iar mă vezi! Ce noroc ai.']));
       }
       drag = null;
     });
     pip.addEventListener('click', e => {
+      if (restored) { restored = false; return; }
       const a = e.target.closest('button')?.dataset.a;
-      if (a === 'min') { pip.classList.add('mini'); $('johnBubble').classList.remove('show'); say('Mă micșorez. Tot te aud.'); }
-      else if (a === 'mute') say('Nu mă poți pune pe mut. Sunt un câine vorbitor. (Vocea se oprește din Pluginuri. Dacă găsești pagina.)');
+      if (a === 'min') { pip.classList.add('mini'); $('johnBubble').classList.remove('show'); say(pick(['Mă micșorez. Tot te aud.', 'Mă fac mic. Ca să te urmăresc mai ușor.'])); }
+      else if (a === 'mute') say(pick(['Nu mă poți pune pe mut. Sunt un câine vorbitor. Vocea se oprește din Pluginuri. Dacă găsești pagina.',
+        'Mut? Eu? Încearcă să pui un câine pe mut. Ți-o spun din experiență: nu merge.']));
       else if (a === 'cam') { if (cam) camOff(); else camOn(); }
       else if (a === 'end') endCall();
+      else if (!a && e.target.closest('.john-face') && !pip.classList.contains('mini')) pet();
+      else if (!a && e.target.closest('#tungTile') && tung?.state === 'in') { swing(); sfx('tung'); tungSay(pick(TUNG.pet)); }
     });
-    addEventListener('resize', () => { if (pip.style.left) place(pip, pip.offsetLeft, pip.offsetTop); });
+    addEventListener('resize', () => replace(pip));
+  }
+  function pet() {
+    const now = Date.now(), tile = document.querySelector('#johnPip [data-tile="john"]');
+    pets = pets.filter(t => now - t < 4000);
+    pets.push(now);
+    if (tile) {
+      const h = document.createElement('div');
+      h.className = 'john-hearts';
+      h.innerHTML = '<i>💛</i><i>❤️</i><i>💛</i>';
+      tile.appendChild(h);
+      setTimeout(() => h.remove(), 1300);
+    }
+    sfx('pop');
+    if (pets.length >= 6) { pets = []; say(pick(L.petTooMuch), 'angry'); return; }
+    if (now - lastPetTalk > 2500) { lastPetTalk = now; say(pick(L.pet), 'happy'); } else setMood('happy');
   }
   function endCall() {
     const pip = $('johnPip');
     if (!pip) return;
     if (cam) camOff(true);
-    say('Închizi? Bine. Te sun eu înapoi. Până atunci, vorbesc de aici. 🐶', 'sad');
+    tungLeave(true);
+    say(pick(['Închizi? Bine. Te sun eu înapoi. Până atunci, vorbesc de aici. 🐶', 'Mi-ai închis în nas? Nu-i nimic, am și notificări.']), 'sad');
     setTimeout(() => pip.classList.add('hidden'), 1600);
     clearTimeout(T.callback);
-    T.callback = setTimeout(() => { if (installed()) ring(() => showPip('Iar eu! Ți-a fost dor?')); }, 30000 * (0.4 + pace() * 0.6));
+    T.callback = setTimeout(() => { if (installed()) ring(() => showPip(pick(['Iar eu! Ți-a fost dor?', 'Am sunat înapoi. Bineînțeles.']))); }, 30000 * (0.4 + pace() * 0.6));
   }
 
   /* ---------- apel primit ---------- */
@@ -310,22 +504,13 @@ const John = (() => {
   }
 
   /* ---------- „Give full access of your device to Talking John Dog?” ---------- */
-  const PLEAD = ['Te rog... 🥺', 'Doar puțin acces. Cât un os.', 'Apasă pe cel albastru. Ăla e cel bun.', 'Hai că știu că vrei.',
-    'Promit că nu mă uit în istoricul browserului. Mult.', 'Allow. Allow. Allow. Ce cuvânt frumos.', 'Ceilalți utilizatori au apăsat deja. Toți.',
-    'Dacă apeși Allow, îți dau o labă. 🐾', 'Gândește-te la mine ca la un antivirus. Unul care latră.'];
-  const PLEAD_HARD = ['Iar vrei să refuzi? Văd unde e mouse-ul.', 'Butonul ăla mic se micșorează pentru că nici el nu vrea să fie apăsat.',
-    'Fiecare refuz mă face mai puternic. Glumesc. Sau nu.', 'Am răbdare. Sunt câine. Aștept la ușă de nouă ani.',
-    'Știi ce primesc cei care refuză? Încă o întrebare. Peste un minut.', 'Prietenii mei așteaptă să intre. Doar tu îi ții afară.'];
-  const DENY_HOVER = ['Nu te gândi la asta.', 'Ăla nu. Celălalt.', 'Ia mâna de pe butonul ăla. 😠', 'Dacă apeși acolo, plâng. Pe tastatură.', 'Greșit. Mai încearcă.'];
-  const ALLOW_HOVER = ['Da, da, ăla! 🥺', 'Exact. Apasă. Hai.', 'Ce mână frumoasă ai. Apasă.', 'Încă puțin... mai jos... DA.'];
-  const OUTSIDE = ['Nu poți da click pe lângă. Am verificat.', 'Pagina e ocupată. Cu mine.', 'Răspunde întâi la întrebare. E politicos.'];
   const lockEls = () => [$('app'), document.querySelector('.ev-nav'), document.querySelector('.ev-footer'), $('toasts'), $('johnRing'),
     document.querySelector('.cookie-pact'), ...document.querySelectorAll('.modal')];
   function lock(on) {
     if (on) document.activeElement?.blur?.();
     lockEls().forEach(el => { if (el) el.inert = on; });
     const pip = $('johnPip');
-    if (pip) { pip.classList.toggle('watching', on); pip.inert = on; }
+    if (pip) { pip.classList.toggle('watching', on); pip.classList.remove('under'); pip.inert = on; }
   }
   function schedulePerm(ms = PERM_EVERY) { clearTimeout(T.perm); T.perm = setTimeout(askPerm, ms); }
   function askPerm() {
@@ -365,8 +550,8 @@ const John = (() => {
     el.addEventListener('pointerdown', e => { if (!e.target.closest('.john-perm-card')) hover(OUTSIDE, 'angry'); });
     setTimeout(() => say(pick(PLEAD), 'sad'), 250);
     clearInterval(T.plead);
-    T.plead = setInterval(() => { if (permOpen && Date.now() - lastSaid > 4000) say(pick(no >= 3 && Math.random() < 0.6 ? PLEAD_HARD : PLEAD), 'sad'); }, 5200);
-    const close = () => { clearInterval(T.plead); el.remove(); lock(false); permOpen = false; schedulePerm(); };
+    T.plead = setInterval(() => { if (permOpen && Date.now() - lastSaid > 4500) say(pick(no >= 3 && Math.random() < 0.6 ? PLEAD_HARD : PLEAD), 'sad'); }, 5200);
+    const close = () => { clearInterval(T.plead); el.remove(); lock(false); permOpen = false; hideBubbles(); schedulePerm(); };
     a.onclick = () => {
       const was = access(), now = Math.min(100, was + Math.round(rnd(9, 19)));
       localStorage.setItem(K.access, String(now));
@@ -374,133 +559,177 @@ const John = (() => {
       if (was >= 100) say('Mersi! Nu mai aveam ce lua, dar mi-a făcut plăcere să întreb. 🐶', 'happy');
       else if (now >= 100) say('ACCES COMPLET! Acum îți folosesc procesorul ca să latru mai tare. 🐶', 'happy');
       else if (was < LOCK_AT && now >= LOCK_AT) say(`${now}%! Gata, acum nu mă mai poți dezinstala. Suntem o familie. 🐶`, 'happy');
-      else say(pick([`Mulțumesc! Acces: ${now}%. Încep cu pozele cu pisici. Le șterg.`, `Super! Acum văd temele tale neterminate. Multe. Acces: ${now}%.`,
-        'Woof! Am instalat 66 de bare de instrumente.', `Acces: ${now}%. Mi-am pus poza ca fundal de ecran.`]), 'happy');
-      if (Math.floor(now / 25) > Math.floor(was / 25)) later(() => say('Am deblocat lucruri noi. O să-ți placă. Ție nu, mie da.', 'happy'), 4200);
-      later(syncFriends, 2500);
+      else say(pick(L.allow)(now), 'happy');
+      if (Math.floor(now / 25) > Math.floor(was / 25)) later(() => say('Am deblocat lucruri noi. O să-ți placă. Ție nu, mie da.', 'happy'), 4500);
     };
     d.onclick = () => {
       localStorage.setItem(K.no, String(num(K.no) + 1));
       close();
       const pip = $('johnPip');
       if (pip) { pip.classList.remove('angry'); void pip.offsetWidth; pip.classList.add('angry'); setTimeout(() => pip.classList.remove('angry'), 900); }
-      say(pick(['Bine. Te mai întreb peste un minut. Și peste încă unul.', 'Grrr. Notez asta în dosarul tău.', 'Refuz înregistrat. Câinii au memorie bună.']), 'angry');
-      if (Math.random() < 0.3 + tier() * 0.1) later(() => runEvent(pick(['eat', 'bark', 'bury', 'keyboard'])), 2500);   // răzbunare
+      say(pick(L.deny), 'angry');
+      const r = Math.random();
+      if (!tung && pipVisible() && r < 0.12 + tier() * 0.08) later(() => callTung('revenge'), 3500);   // răzbunare: îl sună pe Tung
+      else if (r < 0.4 + tier() * 0.1) later(() => runEvent(pick(['eat', 'bark', 'bury', 'keyboard'])), 2500);
     };
   }
 
-  /* ---------- prietenii lui John (pluginuri ascunse, câte 2 la fiecare 25%) ---------- */
-  const FRIENDS = [
-    { id: 'duck', e: '🦆', n: 'Rățușca Debugger', t: 1, v: [1.9, 1.45], d: 'Te ascultă cum îți explici codul, apoi îți spune că e greșit. Lasă comentarii „quack” prin sursă.' },
-    { id: 'shiba', e: '🐕', n: 'Shiba Mult-Wow', t: 1, v: [1.4, 0.95], d: 'Mult comentariu. Foarte colorat. Așa Comic Sans. Wow.' },
-    { id: 'moai', e: '🗿', n: 'Domnul Moai', t: 2, v: [0.1, 0.7], d: 'Nu spune nimic. Doar se uită. Și face BUM.' },
-    { id: 'cat', e: '🐈', n: 'Pisica Rotitoare', t: 2, v: [2, 1.6], d: 'Se învârte. Și învârte și pagina. OIIA OIIA.' },
-    { id: 'clown', e: '🤡', n: 'Clovnul Honk', t: 3, v: [1.6, 1.3], d: 'Claxonează și îți schimbă fontul în Comic Sans. Și cursorul. Cu drag.' },
-    { id: 'banana', e: '🍌', n: 'Banana Dansatoare', t: 3, v: [1.8, 1.25], d: 'Dansează. Pagina dansează cu ea. Nu ai de ales.' },
-    { id: 'hamster', e: '🐹', n: 'Hamsterul Trist', t: 4, v: [1.7, 0.8], d: 'Plânge pe fundal, cu vioară. Totul devine gri.' },
-    { id: 'bobr', e: '🦫', n: 'Bóbr Zen', t: 4, v: [0.7, 0.85], d: 'Construiește baraje peste butoanele tale. Pentru liniștea ta.' },
-  ];
-  const friend = id => FRIENDS.find(f => f.id === id);
-  const owned = () => { try { const a = JSON.parse(localStorage.getItem(K.friends) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
-  function renderFriendAvatars() {
-    const box = $('johnFriends');
-    if (!box) return;
-    const have = owned();
-    box.innerHTML = FRIENDS.filter(f => have.includes(f.id)).map(f => `<span class="jf-av" data-f="${f.id}" title="${esc(f.n)}">${f.e}</span>`).join('');
-    box.classList.toggle('d-none', !have.length);
-  }
-  function friendSay(f, text) {
-    note(text, { title: f.n, icon: f.e });
-    speak(text, f.v);
-    const av = document.querySelector(`#johnFriends [data-f="${f.id}"]`);
-    if (av) { av.classList.remove('act'); void av.offsetWidth; av.classList.add('act'); }
-  }
-  function syncFriends() {
-    if (!installed()) return;
-    const have = owned(), add = FRIENDS.filter(f => f.t <= tier() && !have.includes(f.id));
-    if (!add.length) return;
-    localStorage.setItem(K.friends, JSON.stringify(have.concat(add.map(f => f.id))));
-    renderFriendAvatars();
-    sfx('ding');
-    note('', { title: 'Talking John Dog a instalat ' + (add.length > 1 ? `${add.length} pluginuri` : 'un plugin'), icon: '📦', life: 8000,
-      html: `${add.map(f => `<b>${f.e} ${esc(f.n)}</b>`).join(', ')}<div class="jn-small">Fără să te întrebe. Nu pot fi dezinstalate.</div>` });
-    later(() => say(add.length > 1 ? `Am chemat niște prieteni: ${add.map(f => f.n).join(' și ')}. O să vă înțelegeți. Nu aveți de ales.`
-      : `L-am chemat pe ${add[0].n}. E de treabă. Uneori.`, 'happy'), 1500);
-    add.forEach((f, i) => later(() => { if (installed() && !permOpen) ACTS[f.id](f); }, 6000 + i * 5000));
-    if ((location.hash || '').startsWith('#/pluginuri') && !permOpen) later(route, 900);
-  }
-  const ACTS = {
-    duck(f) {
-      sfx('quack');
-      overlay('jf-duck', 7200, '<span><i>🦆</i></span>');
-      const e = editor();
-      if (e) {
-        const lines = e.text().split('\n');
-        const idx = lines.map((l, i) => (/;\s*$/.test(l) && !l.includes('🦆') ? i : -1)).filter(i => i >= 0);
-        if (idx.length) {
-          const i = pick(idx);
-          e.insert(' // 🦆 quack: bug-ul e aici. Sau mai jos.', lines.slice(0, i + 1).join('\n').length, true);
-        }
-      }
-      friendSay(f, pick(['Quack. Explică-mi codul, rând cu rând. ... Gata, am înțeles: e greșit.', 'Quack? Quack. (Traducere: ai uitat un punct și virgulă. Undeva.)',
-        'Am lăsat un comentariu în codul tău. E esențial. Quack.']));
-    },
-    shiba(f) {
-      const W = ['mult cod', 'foarte bug', 'așa eroare', 'wow', 'atât de iad', 'uimire', 'mult suflet', 'foarte evaluare', 'așa compilare', 'mult acces', 'wow wow'];
-      overlay('jf-doge', 7000, shuffle(W).slice(0, 8).map(w => `<b style="left:${rnd(4, 78).toFixed(1)}%;top:${rnd(12, 82).toFixed(1)}%;color:hsl(${rndi(0, 359)} 95% 60%);--r:${rndi(-14, 14)}deg;font-size:${rndi(22, 40)}px;animation-delay:${rnd(0, 1.2).toFixed(2)}s">${w}</b>`).join('')
-        + '<span class="jf-peek">🐕</span>');
-      sfx('pop');
-      friendSay(f, pick(['Mult cod. Foarte frumos. Wow.', 'Așa programator. Mult curaj. Wow.', 'Foarte iad. Atât acces. Wow.']));
-    },
-    moai(f) { sfx('boom'); overlay('jf-moai', 4300, '<span>🗿</span>'); htmlFx('jx-gray', 4300); friendSay(f, '🗿'); },
-    cat(f) {
-      sfx('oiia');
-      overlay('jf-cat', 3300, '<span><i>🐈</i></span>');
-      const el = pickVisible('#app h1, #app h2, #app .btn, #app .badge, #app .seal, .ev-brand');
-      if (el) el.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(1080deg)' }], { duration: 2600, easing: 'ease-in-out' });
-      friendSay(f, 'OIIA OIIA OIIA 🐈');
-    },
-    clown(f) {
-      sfx('honk');
-      htmlFx('jx-comic', 20000);
-      htmlFx('jx-clowncur', 20000);
-      wobble(8, 10000);
-      friendSay(f, pick(['HONK HONK! Fontul tău era prea serios.', 'Am pus Comic Sans peste tot. Și un nas roșu pe cursor. Cu plăcere. 🤡']));
-    },
-    banana(f) {
-      sfx('banana');
-      overlay('jf-banana', 6500, '<span>🍌</span>');
-      htmlFx('jx-sway', 6000);
-      friendSay(f, pick(['Dansează cu mine! Nu? Atunci dansează pagina.', 'Banana! Banana! 🍌 Toată lumea!']));
-    },
-    hamster(f) {
-      sfx('sad');
-      overlay('jf-rain', 8000, '<span class="jf-ham">🐹</span>');
-      htmlFx('jx-gray', 8000);
-      friendSay(f, pick(['... (plânge în liniște)', 'Și eu am luat 0 la o problemă. Ieri. Și azi. 🥺']));
-    },
-    bobr(f) {
-      const btn = pickVisible('#send, #app .btn:not(:disabled)');
-      overlay('jf-bobr', 9000, '<span>🦫</span>');
-      if (btn) {
-        const r = btn.getBoundingClientRect();
-        const dam = overlay('jf-dam', 12000, '🪵🪵🪵');
-        Object.assign(dam.style, { left: r.left + scrollX - 8 + 'px', top: r.top + scrollY - 6 + 'px', width: r.width + 16 + 'px', height: r.height + 12 + 'px' });
-        dam.title = 'Baraj construit de Bóbr Zen';
-      }
-      friendSay(f, btn ? 'Am construit un baraj peste butonul ăsta. Ia o pauză. Respiră. 🪵' : 'Liniște. Bug-urile sunt doar prieteni pe care nu i-ai înțeles. 🦫');
-    },
+  /* ---------- Tung Tung Sahur: prietenul lui John, apare în apel doar când îl sună John ---------- */
+  const TUNG = {
+    call: ['Stai puțin, îl sun pe un prieten.', 'Am nevoie de întăriri. Îl sun pe Tung Tung Sahur.', 'Știi ce lipsește din apelul ăsta? Un buștean cu bâtă. Îl sun.',
+      'Îl chem și pe Tung. Tu nu ai voie să-l suni. Doar eu.', 'E prea liniște aici. Îl sun pe Tung.'],
+    revenge: ['Ai zis Don\'t allow? Îl sun pe Tung. El știe ce să facă.', 'Refuz, zici? Chem pe cineva cu bâtă.'],
+    noAnswer: ['Nu răspunde. Probabil trezește pe cineva. Mai încerc o dată.', 'Sună ocupat. Tung e mereu ocupat. Cu bâta.'],
+    hello: ['Tung tung tung tung tung tung tung tung tung Sahur!', 'Tung tung tung! M-a sunat John. Cine nu doarme aici?', 'Sahuuur! Am venit cu bâta.',
+      'Tung. Tung. Tung. Am auzit că ai probleme. Multe.'],
+    intro: ['El e Tung Tung Sahur. E din lemn. Și din răutate pură.', 'Ți-l prezint pe Tung. Nu-l enerva. Are bâtă.',
+      'Tung e cel mai bun prieten al meu. Pentru că e singurul.', 'Salută-l pe Tung. Cu respect. Are bâtă și timp liber.'],
+    talk: ['Tung tung tung. Asta înseamnă: scrie codul.', 'Cine nu rezolvă problema primește un tung.', 'Nu dormi! Codul nu se scrie singur!',
+      'Sunt doar un buștean. Și tot am mai multe puncte decât tine.', 'Bâta asta a rezolvat mai multe bug-uri decât tine.', 'Tung? Tung. TUNG!',
+      'E ora de sahur. Adică de cod.', 'Lemnul meu e mai tare decât algoritmul tău.', 'Mă uit la codul tău și îmi vine să bat toba. Pe el.',
+      'John zice că ești de treabă. John minte.', 'Știi de ce am bâtă? Pentru Time Limit Exceeded.', 'Eu nu am mâini de programator. Am bâtă. E mai eficientă.'],
+    talkDenied: ['Am auzit că ai refuzat accesul. Tung. Tung. Tung.', 'John mi-a zis că apeși Don\'t allow. Ce curaj. Ce greșeală.'],
+    bonk: ['TUNG!', 'Bonk. Butonul ăsta era prea mândru.', 'Tung! Acum stă cuminte.', 'Am verificat elementul ăsta cu bâta. E în regulă. Acum.'],
+    drum: ['Tung tung tung tung tung tung... SAHUR!', 'Ascultă ritmul. Așa trebuie să scrii codul. Tung tung tung.'],
+    code: ['Ți-am lăsat un comentariu în cod. L-am scris cu bâta.', 'Am bătut și eu puțin la tastatură. Tung.'],
+    hitJohn: ['Scuze, John. Erai în drum.', 'Tung! Nu era pentru tine, John. Sau era.'],
+    johnHit: ['AU! De ce mă lovești pe mine?!', 'Hei! Eu te-am sunat! Așa îmi mulțumești?'],
+    wake: ['TREZIREA! Nimeni nu doarme în timpul problemei!', 'Ochii pe ecran! Tung tung tung!'],
+    bye: ['Gata, plec. Am de trezit tot cartierul. Tung tung!', 'Mă întorc când nu te aștepți. Adică oricând.', 'Sahur! Pa! Scrie codul!', 'Plec. Bâta rămâne cu tine. În spirit.'],
+    after: ['Tung a plecat. Era cam lemnos azi.', 'Îl sun iar mai încolo. Sau acum. Nu știu.', 'Ți-a plăcut de el? Și lui de tine. Puțin.', 'Liniște. Până la următorul tung.'],
+    pet: ['Nu atinge bâta.', 'Tung? Ce vrei?', 'Sunt din lemn, nu simt nimic. Dar nu mai face.'],
   };
-  function scheduleFriend() {
-    clearTimeout(T.fr);
-    T.fr = setTimeout(() => {
-      const have = owned();
-      if (installed() && have.length && !document.hidden && !permOpen) { const f = friend(pick(have)); if (f) ACTS[f.id](f); }
-      scheduleFriend();
-    }, rnd(45000, 90000) * pace());
+  const tungAlive = me => tung === me && installed() && pipVisible();
+  async function callTung(reason) {   // doar John îl poate suna; nu există buton pentru tine
+    if (!installed() || tung || permOpen || document.hidden) return false;
+    if (!pipVisible()) showPip();
+    const pip = $('johnPip'), me = tung = { state: 'calling' };
+    pip.classList.remove('mini');
+    await say(pick(reason === 'revenge' ? TUNG.revenge : TUNG.call), 'happy');
+    if (!tungAlive(me)) return false;
+    pip.classList.add('group', 'tung-calling');
+    $('johnTitle').textContent = 'Apel de grup';
+    replace(pip);
+    sfx('ringout');
+    clearInterval(T.tungRing);
+    T.tungRing = setInterval(() => sfx('ringout'), 1700);
+    await sleep(rnd(3800, 5600));
+    if (tungAlive(me) && access() < 50 && Math.random() < 0.3) { await say(pick(TUNG.noAnswer), 'sad'); await sleep(rnd(2500, 3500)); }
+    clearInterval(T.tungRing);
+    if (!tungAlive(me)) return false;
+    pip.classList.remove('tung-calling');
+    pip.classList.add('tung-in');
+    me.state = 'in';
+    sfx('join');
+    swing(2600);
+    [0, 0.33, 0.66].forEach(t => later(() => sfx('tung'), 300 + t * 1000));
+    await tungSay(pick(TUNG.hello), 'angry');
+    if (!tungAlive(me)) return true;
+    await sleep(400);
+    await say(pick(TUNG.intro), 'happy');
+    me.leaveAt = Date.now() + rnd(40000, 70000) * (0.8 + access() / 100 * 0.6);
+    tungLoop(me);
+    return true;
+  }
+  function tungLoop(me) {
+    const wait = rnd(7000, 12000);
+    clearTimeout(T.tungAct);
+    T.tungAct = setTimeout(async () => {
+      if (!tungAlive(me)) return;
+      if (permOpen || document.hidden) me.leaveAt += wait;   // cât stă întrebarea deschisă (sau pagina ascunsă), Tung nu-și consumă timpul
+      if (Date.now() >= me.leaveAt && !permOpen) { tungLeave(); return; }
+      if (!permOpen && !document.hidden) { try { await tungAct(me); } catch (err) { console.warn('Tung:', err); } }
+      tungLoop(me);
+    }, wait);
+  }
+  async function tungAct(me, force) {
+    const acts = ['talk', 'talk', 'bonk', 'bonk', 'drum', 'hit'];
+    if (editor()) acts.push('code');
+    if (tier() >= 1) acts.push('wake', 'bonk');
+    const act = force || pick(acts);
+    if (act === 'talk') {
+      swing(1200);
+      return tungSay(pick(num(K.no) && Math.random() < 0.35 ? TUNG.talkDenied : TUNG.talk));
+    }
+    if (act === 'bonk') {
+      const el = pickVisible('#app .btn, #app .badge, #app h1, #app h2, #app .fact, #app .seal, .ev-brand, .ev-nav .nav-link, #app .card-title');
+      if (!el) return tungSay(pick(TUNG.talk));
+      swing(900);
+      later(() => {
+        sfx('tung');
+        el.animate([{ transform: 'none' }, { transform: 'scale(1.22, .55) translateY(5px)' }, { transform: 'scale(.92, 1.14)' }, { transform: 'none' }], { duration: 650, easing: 'ease-out' });
+        const r = el.getBoundingClientRect();
+        overlay('tung-pop', 1200, `<b style="left:${(r.left + r.width / 2).toFixed(0)}px;top:${Math.max(70, r.top).toFixed(0)}px">TUNG!</b>`);
+      }, 380);
+      return tungSay(pick(TUNG.bonk), 'angry');
+    }
+    if (act === 'drum') {
+      swing(2400);
+      [0, 0.33, 0.66, 1.25, 1.58, 1.91].forEach(t => later(() => {
+        sfx('tung');
+        document.body.classList.remove('john-quake'); void document.body.offsetWidth; document.body.classList.add('john-quake');
+      }, t * 1000));
+      later(() => document.body.classList.remove('john-quake'), 2800);
+      return tungSay(pick(TUNG.drum), 'angry');
+    }
+    if (act === 'code') {
+      const e = editor(), lines = e.text().split('\n');
+      const idx = lines.map((l, i) => (/;\s*$/.test(l) && !/tung|🐶/.test(l) ? i : -1)).filter(i => i >= 0);
+      if (!idx.length) return tungSay(pick(TUNG.talk));
+      const i = pick(idx);
+      swing(900);
+      sfx('tung');
+      e.insert(' // 🪵 tung tung tung sahur', lines.slice(0, i + 1).join('\n').length, true);
+      return tungSay(pick(TUNG.code));
+    }
+    if (act === 'hit') {
+      swing(900);
+      await sleep(350);
+      sfx('tung');
+      const tile = document.querySelector('#johnPip [data-tile="john"]');
+      if (tile) {
+        tile.animate([{ transform: 'none' }, { transform: 'translateX(-9px) rotate(-7deg)' }, { transform: 'translateX(6px) rotate(4deg)' }, { transform: 'none' }], { duration: 520 });
+        const z = document.createElement('div'); z.className = 'john-dizzy'; z.textContent = '💫'; tile.appendChild(z); setTimeout(() => z.remove(), 2200);
+      }
+      await say(pick(TUNG.johnHit), 'angry');
+      if (tungAlive(me)) await tungSay(pick(TUNG.hitJohn));
+      return;
+    }
+    if (act === 'wake') {
+      swing(2600);
+      [0, 0.3, 0.6].forEach(t => later(() => sfx('tung'), t * 1000));
+      overlay('tung-wake', 3200, '<b>TUNG TUNG TUNG SAHUR</b>');
+      document.body.classList.remove('john-quake'); void document.body.offsetWidth; document.body.classList.add('john-quake');
+      later(() => document.body.classList.remove('john-quake'), 1000);
+      return tungSay(pick(TUNG.wake), 'angry');
+    }
+  }
+  async function tungLeave(silent) {
+    const me = tung;
+    if (!me || me.leaving) return;
+    me.leaving = true;
+    clearInterval(T.tungRing);
+    clearTimeout(T.tungAct);
+    if (!silent && me.state === 'in' && pipVisible()) { swing(1500); await tungSay(pick(TUNG.bye)); }
+    if (tung !== me) return;
+    tung = null;
+    const pip = $('johnPip');
+    if (pip) {
+      pip.classList.remove('group', 'tung-calling', 'tung-in');
+      const t = $('johnTitle'); if (t) t.textContent = 'Talking John Dog';
+      replace(pip);
+    }
+    if (!silent) { sfx('leave'); later(() => { if (canTalk(1500)) say(pick(TUNG.after)); }, 1400); }
+  }
+  function scheduleTung() {   // oricând, dar cu cât are mai mult acces, cu atât îl sună mai des
+    clearTimeout(T.tungCheck);
+    T.tungCheck = setTimeout(() => {
+      if (installed() && !tung && pipVisible() && !permOpen && !document.hidden && Math.random() < 0.07 + access() / 100 * 0.5) callTung();
+      scheduleTung();
+    }, rnd(40000, 75000));
   }
 
-  /* ---------- editorul: liniile „ajutătoare” ---------- */
+  /* ---------- editorul: liniile „ajutătoare” și reacțiile la ce scrii ---------- */
   function editor() {     // CodeMirror dacă există, altfel textarea simplă
     const cm = document.querySelector('#submit .CodeMirror')?.CodeMirror;
     if (cm) {
@@ -575,24 +804,45 @@ const John = (() => {
     lastHelp = Date.now();
     const row = before.split('\n').length;
     if (force || Math.random() < 0.75) {
-      say(pick([`Te-am ajutat cu rândul ${row}! 🐶`, 'Am adăugat o linie ajutătoare. Mulțumirile le accept în oase.', `Rândul ${row} e de la mine. Cu drag.`]), 'happy');
+      say(pick([`Te-am ajutat cu rândul ${row}! 🐶`, 'Am adăugat o linie ajutătoare. Mulțumirile le accept în oase.', `Rândul ${row} e de la mine. Cu drag.`,
+        'Nu-mi mulțumi. Știu că e cea mai bună linie din program.', `Am completat rândul ${row}. Acum e cod de nota zece. La desen.`]), 'happy');
     }
     return line;
   }
   function hookEditor(cm) {   // apelat de app.js pentru fiecare editor nou
     cm.on('keydown', (cm, ev) => { enterHit = ev.key === 'Enter' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !cm.state.completionActive; });
     cm.on('changes', () => { if (enterHit && !busy) { enterHit = false; setTimeout(() => maybeHelp(), 0); } });
+    cm.on('change', (_, ch) => {   // John comentează cum scrii: repede, șters mult, lipit
+      if (busy || !installed() || !ch.origin || ch.origin === 'setValue' || ch.origin.startsWith('*')) return;
+      const now = Date.now();
+      lastEdit = now; editIdleSaid = false;
+      if (ch.origin === '+input') { typedLog.push([now, ch.text.join('\n').length]); typedLog = typedLog.filter(([t]) => now - t < 6000); }
+      if (/^(\+delete|cut)/.test(ch.origin)) { if (now - delAt > 2500) delBurst = 0; delBurst += ch.removed.join('\n').length; delAt = now; }
+      if (ch.origin === 'paste' && Math.random() < 0.5) { later(() => { if (canTalk(4000)) say(pick(L.paste)); }, 1300); return; }
+      if (now - lastTypeTalk < 40000 || !canTalk(6000)) return;
+      if (typedLog.reduce((s, [, n]) => s + n, 0) >= 38 && Math.random() < 0.4) { lastTypeTalk = now; typedLog = []; say(pick(L.fast)); }
+      else if (delBurst >= 40 && Math.random() < 0.6) { lastTypeTalk = now; delBurst = 0; say(pick(L.erase), 'happy'); }
+    });
+  }
+  function checkIdle() {   // nu te miști de 2 minute, sau stai cu cursorul în editor fără să scrii
+    if (!installed() || document.hidden || permOpen) return;
+    const now = Date.now();
+    if (!idleSaid && now - lastAct > 120000 && now - lastSaid > 20000) { idleSaid = true; say(pick(L.idle), 'sad'); return; }
+    const inEd = document.activeElement?.closest?.('#submit .CodeMirror');
+    if (inEd && lastEdit && !editIdleSaid && now - lastEdit > 75000 && canTalk(15000)) { editIdleSaid = true; say(pick(L.think)); }
   }
 
   /* ---------- camera (reală, pornită doar de tine, analizată doar în browser) ---------- */
   const CAM_ON = ['Te văd! 👀 Arăți exact ca în poza din dosar.', 'Cameră pornită. Salut! Ai o cameră frumoasă. Adică cameră-cameră.',
-    'Ooo, te văd! Acum pot să-ți spun în față că ai greșit la problema 1.'];
+    'Ooo, te văd! Acum pot să-ți spun în față că ai greșit la problema 1.', 'Ce bine e să te văd! Pentru mine. Pentru tine, nu știu.'];
   const CAM = {
-    dark: ['Ai stins lumina? Te văd oricum. Am ochi de câine.', 'E întuneric. Perfect pentru copiat. Te-am prins.'],
-    bright: ['Mă orbești! Ce ai acolo, soarele?', 'Prea multă lumină. Așa arată raiul? Nu-mi place.'],
-    move: ['De ce dai din mâini? Rezolvă problema.', 'Ce dans! Fă-l și la evaluare, poate ia puncte.', 'Stai locului! Mă amețești.', 'Te miști ca un program fără break.'],
+    dark: ['Ai stins lumina? Te văd oricum. Am ochi de câine.', 'E întuneric. Perfect pentru copiat. Te-am prins.', 'Pe întuneric codul arată mai bine. Pentru că nu se vede.'],
+    bright: ['Mă orbești! Ce ai acolo, soarele?', 'Prea multă lumină. Așa arată raiul? Nu-mi place.', 'Stai la soare? Fără mine?'],
+    move: ['De ce dai din mâini? Rezolvă problema.', 'Ce dans! Fă-l și la evaluare, poate ia puncte.', 'Stai locului! Mă amețești.',
+      'Te miști ca un program fără break.', 'Faci gimnastică? Fă și niște bucle for.'],
     enter: ['Cine a intrat? Salut-o din partea mea. 🐶', 'Hopa, mișcare bruscă! Ai ascuns ceva?', 'Am văzut asta. Nu știu ce a fost, dar am văzut.'],
-    still: ['Ai înghețat? Clipește de două ori dacă problema te ține ostatic.', 'Nu te-ai mișcat de un minut. Ai adormit cu ochii deschiși?', 'Stai nemișcat ca o variabilă neinițializată.'],
+    still: ['Ai înghețat? Clipește de două ori dacă problema te ține ostatic.', 'Nu te-ai mișcat de un minut. Ai adormit cu ochii deschiși?',
+      'Stai nemișcat ca o variabilă neinițializată.', 'Ești o statuie? Pot să latru la tine?'],
     noface: ['Unde ai plecat? Văd doar un perete. Un perete frumos, dar tot perete.', 'Nu mai văd pe nimeni. Am rămas singur cu codul tău. Ce frică.'],
     twoface: ['Văd două persoane! Cine te ajută? Copiezi?', 'Aveți ședință? Să mă anunțați și pe mine.'],
     red: 'Roșu? Ca focul iadului. Ne înțelegem.', orange: 'Portocaliu! Ca mingea mea. Pot să te mușc?', yellow: 'Galben? Ca un avertisment. Avertizat ești.',
@@ -782,7 +1032,7 @@ const John = (() => {
       sfx('bark');
       document.body.classList.add('john-quake');
       setTimeout(() => document.body.classList.remove('john-quake'), 700);
-      say('WOOF! WOOF! WOOF!', 'angry');
+      say(pick(['WOOF! WOOF! WOOF!', 'HAM HAM HAM! Scuze, am văzut o veveriță.', 'WOOF! Nu era nimic. Voiam doar să te sperii.']), 'angry');
     } },
     eat: { t: 0, run() {
       const el = pickVisible('#app p, #app li, #app pre, #app h5');
@@ -797,10 +1047,10 @@ const John = (() => {
       fxFor(12000, () => b.classList.add('john-buried'), () => b.classList.remove('john-buried'));
       say(`Am îngropat butonul „${label}”. Îl dezgrop peste 12 secunde. Poate.`);
     } },
-    lick: { t: 0, run() { overlay('john-slobber', 6500); say('Am curățat ecranul. Cu limba. 👅', 'happy'); } },
+    lick: { t: 0, run() { overlay('john-slobber', 6500); say(pick(['Am curățat ecranul. Cu limba. 👅', 'Ecranul tău avea gust de pizza. L-am lins tot.']), 'happy'); } },
     keyboard: { t: 0, run() {
       const e = editor();
-      if (e) { e.insert(pick(['fffffffffjjjjjj', 'woofwoofwoof', 'ggggggggggggggg', ';;;;;;;;;;']), undefined, true); say('Am călcat pe tastatură. Scuze. 🐾'); return; }
+      if (e) { e.insert(pick(['fffffffffjjjjjj', 'woofwoofwoof', 'ggggggggggggggg', ';;;;;;;;;;']), undefined, true); say(pick(['Am călcat pe tastatură. Scuze. 🐾', 'Ups, m-am așezat pe tastatură. E caldă.'])); return; }
       const q = $('searchq');
       if (!q) return false;
       q.value = 'cum îi dau lui John acces complet';
@@ -815,7 +1065,7 @@ const John = (() => {
     selfie: { t: 0, run() {
       if (polaroid()) { say('Zâmbește! 📸 Am pus poza la dosar.', 'happy'); return; }
       overlay('john-flash', 1600);
-      say('Am făcut o poză cu tine. Arăți obosit. 📸 (Glumesc, n-am cameră. Pornește-o și nu mai glumesc.)');
+      say('Am făcut o poză cu tine. Arăți obosit. 📸 Glumesc, n-am cameră. Pornește-o și nu mai glumesc.');
     } },
     ball: { t: 0, run() {
       const pip = $('johnPip');
@@ -829,7 +1079,7 @@ const John = (() => {
     } },
     pizza: { t: 0, run() {
       toast('🍕 Talking John Dog a comandat 6 pizza pe numele tău. Livrare estimată: 66 de minute.', 6000);
-      say('Am comandat pizza. Plătești tu. 🍕', 'happy');
+      say(pick(['Am comandat pizza. Plătești tu. 🍕', 'Vine pizza! Una cu os, pentru mine. Cinci pentru mine, de fapt.']), 'happy');
     } },
     lag: { t: 0, run() {
       const pip = $('johnPip');
@@ -877,7 +1127,7 @@ const John = (() => {
       let html = '';
       for (let i = 0; i < n; i++) {
         const t = i / (n - 1), side = i % 2 ? 14 : -14;
-        const x = x0 + (x1 - x0) * t + Math.cos((ang) * Math.PI / 180) * side, y = y0 + (y1 - y0) * t + Math.sin((ang) * Math.PI / 180) * side;
+        const x = x0 + (x1 - x0) * t + Math.cos(ang * Math.PI / 180) * side, y = y0 + (y1 - y0) * t + Math.sin(ang * Math.PI / 180) * side;
         html += `<i style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;transform:rotate(${ang.toFixed(0)}deg);animation-delay:${(i * 0.14).toFixed(2)}s">🐾</i>`;
       }
       overlay('john-paws', 9000, html);
@@ -953,7 +1203,7 @@ const John = (() => {
       let neu = pick(['woof', 'os', 'labuta', 'covrig', 'ham', 'cotlet', 'coada']);
       while (new RegExp(`\\b${neu}\\b`).test(v)) neu += rndi(1, 9);
       e.replaceAll(v.replace(new RegExp(`\\b${old}\\b`, 'g'), neu));
-      say(`Am redenumit variabila „${old}” în „${neu}”. E mai descriptiv. (Ctrl+Z dacă ești ingrat.)`, 'happy');
+      say(`Am redenumit variabila „${old}” în „${neu}”. E mai descriptiv. Ctrl+Z dacă ești ingrat.`, 'happy');
     } },
 
     // nivelul 3: de la 75%
@@ -1019,33 +1269,40 @@ const John = (() => {
 
   /* ---------- vorbăria ---------- */
   function chatter() {
-    const e = editor(), h = new Date().getHours(), a = access(), no = num(K.no), have = owned();
-    const pool = ['Woof. Doar verificam dacă mai ești aici.', 'Mă plictisesc. Fă ceva interesant. Greșește ceva.', 'Știai că am o grămadă de prieteni? Încă nu i-ai cunoscut pe toți.'];
-    if (e) { const n = e.text().split('\n').length; pool.push(`Ai ${n} rânduri de cod. Eu aș fi scris ${n + 1}. Ultimul ar fi fost woof.`, 'Codul tău arată bine. De departe. Foarte de departe.'); }
-    if (h >= 23 || h < 5) pool.push('E târziu. Doar eu, tu și bug-urile.');
+    const d = new Date(), h = d.getHours(), a = access(), no = num(K.no);
+    if (Math.random() < 0.35) { const c = codeLine(); if (c) return c; }
+    const pool = [...L.chat];
+    if (h >= 23 || h < 5) pool.push(...L.night, ...L.night);
+    else if (h >= 6 && h < 10) pool.push(...L.morning);
+    else if (h >= 12 && h < 15) pool.push(...L.noon);
+    if (d.getDay() === 0 || d.getDay() === 6) pool.push(...L.weekend);
     if (no) pool.push(`Mi-ai refuzat accesul ${times(no)}. Țin minte fiecare.`);
     pool.push(a < 100 ? `Am ${a}% din dispozitivul tău. Mai vreau ${100 - a}.` : 'Am 100% din dispozitivul tău. Mă simt ca acasă.');
-    if (!cam && a >= 25) pool.push('Pornește camera. Vreau să văd ce faci. (Butonul cu camera, sub mine.)');
-    if (have.length) { const f = friend(pick(have)); if (f) pool.push(`${f.n} zice salut. ${f.e}`); }
+    if (!cam && a >= 25) pool.push('Pornește camera. Vreau să văd ce faci. Butonul cu camera, sub mine.');
+    if (!tung) pool.push('Poate îl sun pe Tung. Sau poate nu. Vei afla.', 'Tung Tung Sahur te salută. De departe. Deocamdată.');
+    if (a >= LOCK_AT) pool.push('Știi ce e frumos? Că nu mă mai poți dezinstala.');
     return pick(pool);
   }
   function scheduleChatter() {
     clearTimeout(T.chat);
     T.chat = setTimeout(() => {
-      if (installed() && !document.hidden && !permOpen && Date.now() - lastSaid > 8000) say(chatter());
+      if (canTalk(8000)) say(chatter());
       scheduleChatter();
-    }, rnd(50000, 90000) * pace());
+    }, rnd(45000, 85000) * pace());
   }
 
   /* ---------- când pagina e ascunsă (alt tab, fereastră minimizată), John tot vorbește ---------- */
-  const AWAY_FIRST = ['Unde pleci? Te aud și de aici.', 'Ai schimbat fereastra? Eu tot aici sunt.', 'Ai ascuns pagina. Nu și pe mine.'];
+  const AWAY_FIRST = ['Unde pleci? Te aud și de aici.', 'Ai schimbat fereastra? Eu tot aici sunt.', 'Ai ascuns pagina. Nu și pe mine.',
+    'Te-ai dus la alt site? Sper că nu e unul cu pisici.', 'Pleci fără să-ți iei rămas-bun? Nepoliticos.'];
   const AWAY = ['Te aștept. Nu ating nimic. Ating puțin.', 'Mă plictisesc. Mă uit prin fișierele tale.', 'Încă aici. Tu?',
     'Problema nu se rezolvă singură. Am încercat. Am mâncat-o.', 'Știu că mă auzi. Văd difuzorul.', 'Am comandat ceva. Vei vedea când te întorci.',
-    'Hei! HEI! Revino!', 'Dacă nu te întorci, apăs eu Allow în locul tău.'];
+    'Hei! HEI! Revino!', 'Dacă nu te întorci, apăs eu Allow în locul tău.', 'Am găsit o greșeală în codul tău. Nu-ți spun care până nu te întorci.',
+    'Plictiseala mea crește. Și accesul meu. Coincidență.', 'Dacă te întorci acum, primești un os.', 'Pagina asta se simte singură fără tine. Și eu. Mai mult pagina.',
+    'Am învățat să număr până la o sută cât ai lipsit. Am ajuns la woof.', 'Mă gândesc să-l sun pe Tung. Să te caute el.'];
   function awayTalk(line) {
     if (!installed() || !document.hidden) return;
     awayN++;
-    speak(line);
+    speak(line, 'john');
     document.title = '🐶 John: ' + line;    // app.js pune titlul înapoi când revii
     desktopNote(line);
     clearTimeout(T.away);
@@ -1060,10 +1317,12 @@ const John = (() => {
       return;
     }
     clearTimeout(T.away);
+    lastAct = Date.now(); idleSaid = false;
     if (awaySince && Date.now() - awaySince > 8000) {
       const n = awayN;
       later(() => {
-        say(pick(n ? [`Te-ai întors! Cât ai lipsit, am vorbit singur ${times(n)}.`, 'Gata vacanța? Hai înapoi la cod.'] : ['Ți-a fost dor de mine. Recunoaște.', 'Gata vacanța? Hai înapoi la cod.']), 'happy');
+        say(pick(n ? [`Te-ai întors! Cât ai lipsit, am vorbit singur ${times(n)}.`, `Unde ai fost? Am vorbit singur ${times(n)}. Vecinii se uită ciudat.`, 'Gata vacanța? Hai înapoi la cod.']
+          : ['Ți-a fost dor de mine. Recunoaște.', 'Gata vacanța? Hai înapoi la cod.', 'Știam că te întorci. Toți se întorc.']), 'happy');
         if (tier() >= 1 && Math.random() < 0.6) later(() => { if (!permOpen) runEvent(); }, 2600);
       }, 700);
     }
@@ -1076,15 +1335,21 @@ const John = (() => {
     const h = location.hash || '#/';
     if (h.startsWith('#/detalii-evaluare/')) {
       const sc = document.querySelector('.ring text')?.textContent;
-      if (sc === '100') return '100?! Sigur ai copiat. Eu n-am zis nimic. 🐶';
-      if (sc === '0' || sc === 'CE') return 'Woof. Nici eu nu compilez dimineața.';
-      if (sc) return `${sc}? Eu îți dădeam ${Math.max(0, sc - 6)}.`;
+      if (sc === '100') return pick(['100?! Sigur ai copiat. Eu n-am zis nimic. 🐶', 'O sută de puncte! Hai să sărbătorim. Eu mănânc, tu plătești.', 'Perfect? Suspect. Foarte suspect.']);
+      if (sc === '0' || sc === 'CE') return pick(['Woof. Nici eu nu compilez dimineața.', 'Zero. Rotund. Ca mingea mea.', 'Nu-i nimic. Nici eu n-am trecut de primul test din viață: să nu mănânc pantofi.']);
+      if (sc) return pick([`${sc}? Eu îți dădeam ${Math.max(0, sc - 6)}.`, `${sc} puncte. Aproape bine. Adică rău.`, `Ai luat ${sc}. Tung zice că merita mai puțin.`]);
     }
-    if (h.startsWith('#/probleme/')) return pick(['Problema asta? Am văzut câini rezolvând-o. Câini deștepți.', 'Citește enunțul. Eu l-am mâncat deja.', 'Dacă vrei ajutor, apasă Enter în editor. 🐶']);
-    if (h.startsWith('#/clasament')) return 'Eu sunt pe locul 0. Nu apar, sunt prea sus.';
-    if (h.startsWith('#/pluginuri')) return 'Mă cauți? Sunt chiar aici.';
-    if (h.startsWith('#/sala-rusinii')) return 'Ce frumos. Și eu am o sală, dar e cu oase.';
-    return pick(['Ce facem azi? Eu zic să ne uităm la mine.', 'Woof.', 'Hai să rezolvăm ceva. Adică tu. Eu mă uit.']);
+    if (h.startsWith('#/probleme/')) return pick(['Problema asta? Am văzut câini rezolvând-o. Câini deștepți.', 'Citește enunțul. Eu l-am mâncat deja.',
+      'Dacă vrei ajutor, apasă Enter în editor. 🐶', 'Dosarul ăsta miroase a timp limită depășit.', 'Ai citit restricțiile? Eu le-am mâncat pe cele importante.']);
+    if (h.startsWith('#/probleme') || h.startsWith('#/probleme-categorii')) return pick(['Atâtea probleme! Și tu ai doar una: eu.', 'Alege una ușoară. Nu există, dar alege.', 'Eu le-am rezolvat pe toate. În vis.']);
+    if (h.startsWith('#/problema-zilei')) return 'Problema zilei? Eu am o problemă pe zi: tu.';
+    if (h.startsWith('#/evaluari')) return pick(['Istoricul tău de evaluări. Un film de groază.', 'Atâtea încercări. Admir perseverența. Nu și rezultatele.']);
+    if (h.startsWith('#/clasament')) return pick(['Eu sunt pe locul 0. Nu apar, sunt prea sus.', 'Clasamentul e ca la câini: cine latră mai tare e primul.']);
+    if (h.startsWith('#/pluginuri')) return pick(['Mă cauți? Sunt chiar aici.', 'Ai venit să mă dezinstalezi? Ha.', 'Aici poți să-mi schimbi vocea. Dar nu și caracterul.']);
+    if (h.startsWith('#/sala-rusinii')) return pick(['Ce frumos. Și eu am o sală, dar e cu oase.', 'Văd că ai și tu un loc rezervat aici.']);
+    if (h.startsWith('#/profil/')) return pick(['Profilul tău! Pot să-ți schimb poza? Am una cu mine.', 'Ce profil interesant. L-aș mirosi.']);
+    if (h.startsWith('#/despre')) return 'Pagina „Despre”. Despre mine nu scrie nimic. Nedrept.';
+    return pick(['Ce facem azi? Eu zic să ne uităm la mine.', 'Woof.', 'Hai să rezolvăm ceva. Adică tu. Eu mă uit.', 'Ochiul ăla de pe pagină e vărul meu.']);
   }
 
   /* ---------- instalare / sesiune / dezinstalare ---------- */
@@ -1092,20 +1357,21 @@ const John = (() => {
     showPip(greet);
     schedulePerm();
     scheduleEvent();
-    scheduleFriend();
     scheduleChatter();
-    later(syncFriends, 4000);   // prietenii pe care îi „merită” deja (de ex. după o actualizare)
+    scheduleTung();
+    clearInterval(T.idle);
+    T.idle = setInterval(checkIdle, 15000);
   }
   function install() {
     localStorage.setItem(K.on, '1');
     localStorage.setItem(K.access, '0');
     localStorage.setItem(K.no, '0');
-    localStorage.removeItem(K.friends);
     callStart = 0;
     ring(() => startSession('Salut! Sunt John. De acum suntem prieteni. Pentru totdeauna. 🐶'));
   }
   function uninstall() {
     camOff(true);
+    tung = null;
     Object.values(T).forEach(t => { clearTimeout(t); clearInterval(t); });
     Object.keys(T).forEach(k => delete T[k]);
     timers.forEach(clearTimeout); timers.clear();
@@ -1115,10 +1381,19 @@ const John = (() => {
     if (permOpen) lock(false);
     permOpen = false; permPending = false; callStart = 0;
     try { speechSynthesis.cancel(); } catch { /* nimic */ }
-    [K.on, K.access, K.no, K.pos, K.friends, K.notif].forEach(k => localStorage.removeItem(k));
+    [K.on, K.access, K.no, K.pos, K.notif, OLD_FRIENDS].forEach(k => localStorage.removeItem(k));
   }
   function boot() {
-    document.addEventListener('keydown', e => { if (e.target.id === 'code' && e.key === 'Enter' && !e.ctrlKey && !e.metaKey) enterHit = true; }, true);
+    localStorage.removeItem(OLD_FRIENDS);
+    if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.addEventListener?.('voiceschanged', loadVoices); }
+    const active = () => { lastAct = Date.now(); idleSaid = false; };
+    ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, active, { passive: true, capture: true }));
+    document.addEventListener('keydown', e => {
+      if (e.target.id === 'code' && e.key === 'Enter' && !e.ctrlKey && !e.metaKey) enterHit = true;
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || !installed() || Date.now() - lastKeyTalk < 30000) return;
+      const k = e.key.toLowerCase();
+      if ((k === 'c' || k === 'a') && Math.random() < 0.35 && canTalk(5000)) { lastKeyTalk = Date.now(); later(() => say(pick(k === 'c' ? L.copy : L.selectAll)), 400); }
+    }, true);
     document.addEventListener('input', e => { if (e.target.id === 'code' && !busy && enterHit) { enterHit = false; maybeHelp(); } }, true);
     document.addEventListener('visibilitychange', onVisibility);
     addEventListener('pagehide', () => camOff(true));
@@ -1126,7 +1401,7 @@ const John = (() => {
       if (!installed() || permOpen || Math.random() > 0.45) return;
       setTimeout(() => { if (!permOpen) say(comment()); }, 1400);
     });
-    if (installed()) startSession(pick(['Ai dat refresh? Credeai că scapi?', 'Iar ne vedem! 🐶', 'Am rămas aici cât ai fost plecat. M-am uitat prin fișiere.']));
+    if (installed()) startSession(pick(L.greet));
   }
 
   /* ---------- Magazinul de pluginuri ---------- */
@@ -1139,13 +1414,53 @@ const John = (() => {
   const REVIEWS = [
     ['Lucifer', 5, 'În sfârșit, cineva care cere acces complet fără să se rușineze.'],
     ['Prof. Belzebut', 1, 'Mi-a adăugat return 0; în mijlocul lui main. Am picat propria mea problemă.'],
-    ['copiatorul_suprem', 2, 'Am apăsat Allow de 40 de ori. Acum am o rață, o banană și un castor. Nu le pot șterge.'],
+    ['copiatorul_suprem', 2, 'Am apăsat Allow de 40 de ori. Acum mă sună un buștean cu bâtă. În fiecare minut.'],
     ['anonim (nu vrei să știi)', 1, 'Nu pot să-l dezinstalez. Butonul are lacăt. Mă privește.'],
   ];
-  const LOCKED_LINES = ['Nu. Am peste 70% din dispozitivul tău. Eu decid acum.', 'Dezinstalare? Nu cunosc cuvântul ăsta.', 'Butonul ăla e decorativ. Ca refuzurile tale.'];
+  const LOCKED_LINES = ['Nu. Am peste 70% din dispozitivul tău. Eu decid acum.', 'Dezinstalare? Nu cunosc cuvântul ăsta.', 'Butonul ăla e decorativ. Ca refuzurile tale.',
+    'Încearcă din nou peste o sută de ani. Tot nu.'];
+  const voiceBox = () => `<div class="john-voicebox mt-3">
+      <div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-soundwave accent"></i><b>Vocea lui John</b></div>
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-6"><label class="form-label small mb-1" for="jvname">Voce</label><select class="form-select form-select-sm" id="jvname"></select></div>
+        <div class="col-6 col-lg-3"><label class="form-label small mb-1" for="jpitch">Ton: <b id="jpitchv"></b></label><input type="range" class="form-range" id="jpitch" min="0.6" max="2" step="0.05"></div>
+        <div class="col-6 col-lg-3"><label class="form-label small mb-1" for="jrate">Viteză: <b id="jratev"></b></label><input type="range" class="form-range" id="jrate" min="0.7" max="1.5" step="0.05"></div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap align-items-center"><button class="btn btn-outline-secondary btn-sm" id="jvtest"><i class="bi bi-play-fill"></i> Ascultă-l</button>
+        <button class="btn btn-link btn-sm" id="jvreset">Valorile implicite</button></div>
+      <div class="small text-body-secondary mt-2" id="jvhint"></div></div>`;
+  function bindVoiceBox() {
+    const sel = $('jvname'), p = $('jpitch'), r = $('jrate');
+    if (!sel) return;
+    const fill = () => {
+      loadVoices();
+      const ro = roVoices(), other = voices.filter(v => !isRo(v)), saved = localStorage.getItem(K.vname) || '';
+      const opt = v => `<option value="${esc(v.name)}" ${v.name === saved ? 'selected' : ''}>${esc(shortName(v))}${/natural|neural/i.test(v.name) ? ' ⭐' : ''} (${esc(v.lang)})</option>`;
+      sel.innerHTML = `<option value="">Automat${ro[0] ? ': ' + esc(shortName(ro[0])) : ''}</option>`
+        + (ro.length ? `<optgroup label="Română">${ro.map(opt).join('')}</optgroup>` : '')
+        + (other.length ? `<optgroup label="Alte limbi (citesc româna cu accent)">${other.map(opt).join('')}</optgroup>` : '');
+      const edge = /Edg\//.test(navigator.userAgent), natural = ro.some(v => /natural|neural/i.test(v.name));
+      $('jvhint').innerHTML = !('speechSynthesis' in window) || !voices.length ? 'Browserul tău nu are voci de citire. John o să vorbească doar în bule.'
+        : !ro.length ? 'Nu ai nicio voce românească instalată, așa că John vorbește cu accent. Pe Windows: <b>Setări → Oră și limbă → Vorbire → Adaugă voci → Română</b>, apoi reîncarcă pagina.'
+          + (edge ? '' : ' În Microsoft Edge are și voci „Natural”, mult mai bune.')
+        : natural ? 'Vocile cu ⭐ sunt cele „Natural”, care sună cel mai omenesc.'
+        : edge ? 'Vocea e cea instalată în Windows.' : 'Pentru o voce mult mai naturală, deschide site-ul în <b>Microsoft Edge</b>: are voci românești „Natural” (Alina și Emil), pe care John le alege singur.';
+    };
+    fill();
+    if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (sel.isConnected) fill(); }, { once: true });
+    const show = () => { $('jpitchv').textContent = (+p.value).toFixed(2); $('jratev').textContent = (+r.value).toFixed(2) + '×'; };
+    const test = () => { if (!voiceOn()) { toast('Vocea e oprită. Pornește „Vocea și sunetele lui John” de mai sus.'); return; } say(pick(L.voiceTest), 'happy'); };
+    p.value = userPitch(); r.value = userRate(); show();
+    sel.onchange = () => { if (sel.value) localStorage.setItem(K.vname, sel.value); else localStorage.removeItem(K.vname); test(); };
+    p.oninput = r.oninput = show;
+    p.onchange = () => { localStorage.setItem(K.pitch, p.value); test(); };
+    r.onchange = () => { localStorage.setItem(K.rate, r.value); test(); };
+    $('jvtest').onclick = test;
+    $('jvreset').onclick = () => { [K.vname, K.pitch, K.rate].forEach(k => localStorage.removeItem(k)); fill(); p.value = userPitch(); r.value = userRate(); show(); test(); };
+  }
   async function pagePlugins() {
     setTitle('Pluginuri');
-    const on = installed(), a = access(), have = owned(), locked = a >= LOCK_AT;
+    const on = installed(), a = access(), locked = a >= LOCK_AT;
     app.innerHTML = `<div class="container my-4">
       <div class="ev-kicker">Infern</div>
       <h1 class="ev-title">Magazinul de pluginuri</h1>
@@ -1159,16 +1474,17 @@ const John = (() => {
           <p>Un câine vorbitor care te ajută la programare. Te sună video cât timp lucrezi, îți completează codul cu linii ajutătoare și îți cere, politicos, acces complet la dispozitiv. O dată pe minut.</p>
           <div class="small mb-3"><b>Permisiuni cerute:</b> ${['cameră', 'microfon', 'tastatură', 'temele tale', 'sufletul tău', 'tot restul'].map(x => `<span class="badge cat">${x}</span>`).join(' ')}</div>
           ${on ? `<div class="d-flex gap-2 flex-wrap align-items-center"><span class="badge text-bg-success"><i class="bi bi-check2"></i> Instalat</span>
-              <span class="small">Acces acordat: <b>${a}%</b> · Refuzuri: <b>${num(K.no)}</b> · Prieteni instalați: <b>${have.length}/${FRIENDS.length}</b></span></div>
+              <span class="small">Acces acordat: <b>${a}%</b> · Refuzuri: <b>${num(K.no)}</b></span></div>
             <div class="jm-lbl jm-top mt-2"><span style="left:${LOCK_AT}%">🔒 ${LOCK_AT}%</span></div>
             <div class="john-meter" role="progressbar" aria-label="Acces acordat" aria-valuenow="${a}" aria-valuemin="0" aria-valuemax="100">
               <div class="jm-fill" style="width:${a}%"></div>${[25, 50, 75].map(m => `<span class="jm-mark" style="left:${m}%"></span>`).join('')}<span class="jm-lock" style="left:${LOCK_AT}%"></span></div>
-            <div class="jm-lbl"><span style="left:25%">🦆🐕</span><span style="left:50%">🗿🐈</span><span style="left:75%">🤡🍌</span><span style="left:100%">🐹🦫</span></div>
-            <div class="small text-body-secondary">Fiecare „Allow” îi dă mai mult acces: evenimentele devin mai dese și mai rele, iar la fiecare 25% își instalează doi prieteni. Peste ${LOCK_AT}%, nu mai poate fi dezinstalat.</div>
+            <div class="jm-lbl"><span style="left:25%">😈</span><span style="left:50%">😈😈</span><span style="left:75%">😈😈😈</span><span style="left:100%">💀</span></div>
+            <div class="small text-body-secondary">Fiecare „Allow” îi dă mai mult acces: evenimentele devin mai dese și mai rele, iar John îl sună tot mai des pe prietenul lui, Tung Tung Sahur. Peste ${LOCK_AT}%, nu mai poate fi dezinstalat.</div>
             <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="jvoice" ${voiceOn() ? 'checked' : ''}>
-              <label class="form-check-label" for="jvoice">Vocea și sunetele lui John (vocea sintetică a browserului)</label></div>
+              <label class="form-check-label" for="jvoice">Vocea și sunetele lui John (vocea browserului)</label></div>
             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="jnotif" ${localStorage.getItem(K.notif) === '1' && window.Notification?.permission === 'granted' ? 'checked' : ''}>
               <label class="form-check-label" for="jnotif">Notificări pe desktop (te strigă și când pagina e ascunsă)</label></div>
+            ${voiceBox()}
             <div class="d-flex gap-2 mt-3 flex-wrap"><button class="btn btn-outline-secondary btn-sm" id="jcall"><i class="bi bi-telephone"></i> Sună-l pe John</button>
               <button class="btn btn-outline-secondary btn-sm" id="jcam">${cam ? '<i class="bi bi-camera-video-off"></i> Oprește camera' : '<i class="bi bi-camera-video"></i> Pornește camera'}</button>
               <button class="btn btn-outline-primary btn-sm ${locked ? 'jlocked' : ''}" id="juninst">${locked ? '<i class="bi bi-lock-fill"></i>' : '<i class="bi bi-trash"></i>'} Dezinstalează</button></div>
@@ -1178,16 +1494,13 @@ const John = (() => {
             <div class="progress mt-3 d-none" id="jbarw" style="height:10px"><div class="progress-bar" id="jbar" style="width:0"></div></div>
             <div class="small text-body-secondary mt-1" id="jlbl"></div>`}
         </div></div></div>
-      ${on ? `<h2 class="ev-section mb-1">Pluginuri instalate de John</h2>
-        <p class="small text-body-secondary mb-3">Prietenii lui John. Se instalează singuri, câte doi la fiecare 25% acces. Nu pot fi dezinstalați.</p>
-        <div class="row g-3 mb-4">${FRIENDS.map(f => (have.includes(f.id)
-          ? `<div class="col-sm-6 col-lg-3"><div class="card ev-card h-100 jf-card"><div class="card-body d-flex flex-column">
-              <div class="d-flex align-items-center gap-2 mb-2"><span class="jf-emoji">${f.e}</span><b>${esc(f.n)}</b></div>
-              <p class="small text-body-secondary flex-grow-1">${esc(f.d)}</p>
-              <div class="d-flex align-items-center gap-2 flex-wrap"><span class="badge text-bg-danger">Instalat de John</span>
-                <button class="btn btn-outline-secondary btn-sm ms-auto jlocked" data-friend="${f.id}"><i class="bi bi-lock-fill"></i> Dezinstalează</button></div></div></div></div>`
-          : `<div class="col-sm-6 col-lg-3"><div class="card ev-card h-100 jf-card locked"><div class="card-body d-flex flex-column align-items-center justify-content-center text-center">
-              <span class="jf-emoji">❔</span><b>Plugin ascuns</b><p class="small text-body-secondary m-0">Se instalează singur la ${f.t * 25}% acces.</p></div></div></div>`)).join('')}</div>` : ''}
+      ${on ? `<h2 class="ev-section mb-3">Prietenul lui John</h2>
+        <div class="card ev-card mb-4 tung-card"><div class="card-body d-flex gap-3 align-items-center flex-wrap">
+          <div class="tung-avatar tung">${tungSvg()}</div>
+          <div class="flex-grow-1" style="min-width:220px"><b>Tung Tung Sahur</b> <span class="badge text-bg-secondary">nu e un plugin</span>
+            <p class="small text-body-secondary mb-1">Un buștean cu bâtă. Apare în apelul video doar când îl sună John: oricând, dar cu cât John are mai mult acces, cu atât îl sună mai des. Tu nu-l poți suna.</p>
+            <div class="small">Șansa să fie sunat în următorul minut: <b>${Math.round((0.07 + a / 100 * 0.5) * 100)}%</b>${tung ? ' · <span class="text-success">acum e în apel</span>' : ''}</div></div>
+          <button class="btn btn-outline-secondary btn-sm" id="jtung"><i class="bi bi-telephone-plus"></i> Sună-l pe Tung</button></div></div>` : ''}
       <h2 class="ev-section mb-3">Alte pluginuri</h2>
       <div class="row g-3 mb-4">${OTHERS.map((o, i) => `<div class="col-sm-6 col-lg-3"><div class="card ev-card h-100"><div class="card-body d-flex flex-column">
           <div class="d-flex align-items-center gap-2 mb-2"><i class="bi ${o.i} fs-4 accent"></i><b>${esc(o.n)}</b></div>
@@ -1203,15 +1516,10 @@ const John = (() => {
       $('jdl').onclick = () => download();
       return;
     }
-    app.querySelectorAll('[data-friend]').forEach(b => b.onclick = () => {
-      const f = friend(b.dataset.friend);
-      toast(`Nu poți dezinstala ${f.n}. Permisiune refuzată de Talking John Dog.`);
-      friendSay(f, pick(['Nu plec. Mi-e bine aici.', 'Am semnat un contract. Cu John. Fără clauză de reziliere.', 'Încearcă mâine. Tot nu.']));
-    });
     $('jvoice').onchange = e => {
       localStorage.setItem(K.voice, e.target.checked ? '1' : '0');
       if (!e.target.checked) { try { speechSynthesis.cancel(); } catch { /* nimic */ } }
-      say(e.target.checked ? 'Mă auzi? Perfect!' : 'Bine. Tac. (Nu tac.)', e.target.checked ? 'happy' : 'sad');
+      say(e.target.checked ? 'Mă auzi? Perfect!' : 'Bine. Tac. Nu tac.', e.target.checked ? 'happy' : 'sad');
     };
     $('jnotif').onchange = async e => {
       if (!e.target.checked) { localStorage.removeItem(K.notif); say('Bine, nu te mai strig pe desktop. Doar aici. Tare.'); return; }
@@ -1220,8 +1528,13 @@ const John = (() => {
       if (p === 'granted') { localStorage.setItem(K.notif, '1'); desktopNote('Acum te pot striga și când nu ești pe pagină. 🐶'); say('Gata! Acum te strig și de pe desktop.', 'happy'); }
       else { e.target.checked = false; localStorage.removeItem(K.notif); toast('Browserul a zis nu. John a zis da. Browserul a câștigat. Deocamdată.'); }
     };
+    bindVoiceBox();
     $('jcall').onclick = () => { if (pipVisible()) say('Sunt chiar aici. 🐶'); else { clearTimeout(T.callback); ring(() => showPip('M-ai sunat! Știam eu că mă iubești.')); } };
     $('jcam').onclick = () => { if (cam) camOff(); else camOn(); };
+    $('jtung').onclick = () => {   // tu nu-l poți suna; doar John
+      toast('Apel refuzat: numai Talking John Dog îl poate suna pe Tung Tung Sahur.');
+      say(pick(['Doar eu îl pot suna pe Tung. Îl sun când vreau eu.', 'Tu? Să-l suni pe Tung? Nu ai bâtă destul de mare.', 'Numărul lui Tung e secret. Îl știu doar eu și bâta.']), 'angry');
+    };
     $('juninst').onclick = () => {
       if (access() < LOCK_AT) { uninstallDialog(); return; }
       const b = $('juninst');
@@ -1264,7 +1577,7 @@ const John = (() => {
       if (++step === 1) {
         msg.textContent = 'Are pui. Patru. Unul se numește după tine.';
         go.textContent = 'Dezinstalează oricum';
-        say('Nu... 🥺', 'sad');
+        say(pick(['Nu... 🥺', 'Chiar vrei asta? După tot ce am trăit împreună?']), 'sad');
         return;
       }
       go.disabled = true;
@@ -1282,7 +1595,9 @@ const John = (() => {
   document.addEventListener('DOMContentLoaded', boot);
   return {
     installed, install, uninstall, say, ask: askPerm, event: runEvent, page: pagePlugins, editor: hookEditor,
-    help: () => maybeHelp(true), friend: id => { const f = friend(id); if (f) ACTS[id](f); }, camOn, camOff,
-    events: Object.keys(EVENTS), friends: FRIENDS.map(f => f.id),
+    help: () => maybeHelp(true), camOn, camOff, pet,
+    tung: act => (act && tung?.state === 'in' ? tungAct(tung, act) : callTung()),   // din consolă: John.tung() îl sună, John.tung('bonk') îl pune să lovească
+    tungLeave: () => tungLeave(),
+    events: Object.keys(EVENTS),
   };
 })();
