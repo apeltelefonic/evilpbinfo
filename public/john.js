@@ -43,7 +43,7 @@ const John = (() => {
   const tier = () => Math.floor(access() / 25);              // 0..4: la fiecare 25%, alt nivel de răutate
   const pace = () => 1 - access() / 100 * 0.72;              // la 100% acces, totul vine de ~3,5 ori mai des
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canTalk = (gap = 7000) => installed() && !permOpen && !paused && !document.hidden && Date.now() - lastSaid > gap;
+  const canTalk = (gap = 7000) => installed() && !permOpen && !paused && !document.hidden && free() && Date.now() - lastSaid > gap;
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
   function fxFor(ms, apply, restore) {           // un efect care se strică singur după ms
     apply();
@@ -388,9 +388,69 @@ const John = (() => {
     b.innerHTML = (tung?.state === 'in' ? `<b class="jb-who">${who === 'tung' ? 'Tung Tung Sahur' : 'John'}</b>` : '') + esc(text);
     b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
   }
+  /* ---------- rândul la vorbă ----------
+     Vorbește unul singur, pe rând: nimeni (nici John, nici Tung) nu mai e tăiat de o replică nouă. Replicile noi așteaptă.
+     prio 0 = vorbărie: se aruncă dacă vorbește cineva; 1 = obișnuit: așteaptă, dar se aruncă dacă s-a învechit (12 s) sau e coadă mare;
+     2 = conversație / reacție la ce ai apăsat: așteaptă oricât.
+     Scenele (apelul lui Tung, loviturile lui) țin „scena” ocupată și între replici. Evenimentele, întrebarea despre acces și
+     acțiunile lui Tung pornesc doar cu whenQuiet: când nu vorbește nimeni și nu e nicio scenă în desfășurare.
+     Lupta finală și antivirusul golesc tot (hush): ele au întâietate. */
+  const lines = [], stage = [], scenes = new Set();
+  let current = null;
+  const quiet = () => !current && !lines.length && !scenes.size;
+  const free = () => quiet() && !stage.length;   // liber pentru vorbărie: nici nu așteaptă nimic să intre în scenă
+  function enqueue(item) {
+    return new Promise(resolve => {
+      Object.assign(item, { resolve, at: Date.now(), perm: permOpen });
+      if (item.prio === 0 && !free()) return resolve(false);
+      if (item.prio === 1 && lines.filter(l => l.prio < 2).length >= 2) return resolve(false);
+      lines.push(item);
+      if (!current) nextLine();
+    });
+  }
+  async function nextLine() {
+    if (current) return;
+    let it;
+    while ((it = lines.shift()) && it.prio < 2 && Date.now() - it.at > 12000) it.resolve(false);   // replici învechite
+    if (!it) { pumpSoon(); return; }
+    current = it;
+    try { await it.run(); } catch (err) { console.warn('John:', err); }
+    if (current !== it) { it.resolve(false); return; }   // golit între timp (luptă, antivirus, oprire)
+    current = null;
+    lastSaid = Date.now();
+    it.resolve(true);
+    if (lines.length) { clearTimeout(T.next); T.next = setTimeout(nextLine, 300); } else pumpSoon();
+  }
+  function dropLines(test) {
+    for (let i = lines.length - 1; i >= 0; i--) if (test(lines[i])) lines.splice(i, 1)[0].resolve(false);
+  }
+  function hush() {   // tace tot, pe loc: coada, ce aștepta liniște, scenele
+    dropLines(() => true); stage.length = 0; scenes.clear(); current = null;
+    clearTimeout(T.next); clearTimeout(T.pump);
+    ++speakTok; ++sayTok; stopVoice();
+  }
+  function pump() {   // pornește, pe rând, ce aștepta liniște
+    clearTimeout(T.pump);
+    while (stage.length && quiet()) {
+      const fn = stage.shift();
+      try { Promise.resolve(fn()).catch(err => console.warn('John:', err)); } catch (err) { console.warn('John:', err); }
+    }
+  }
+  const pumpSoon = () => { clearTimeout(T.pump); T.pump = setTimeout(pump, 700); };   // o mică pauză după ce tace cineva
+  const whenQuiet = fn => { stage.push(fn); if (quiet()) pumpSoon(); };
+  async function scene(fn) {   // mai multe replici și pauze care nu trebuie întrerupte
+    const tok = {};
+    scenes.add(tok);
+    try { return await fn(); } finally { scenes.delete(tok); if (quiet()) pumpSoon(); }
+  }
+  function say(text, mood, who = 'john', prio = 1) {   // întoarce o promisiune: se termină când a terminat de vorbit (sau false, dacă replica a fost aruncată)
+    if (!running || !installed() || !text) return Promise.resolve(false);
+    if (typeof JohnBoss !== 'undefined' && JohnBoss.active?.()) return Promise.resolve(false);   // în luptă vorbește doar lupta
+    return enqueue({ who, prio, run: () => sayNow(text, mood, who) });
+  }
   let sayTok = 0;
-  function say(text, mood, who = 'john') {   // întoarce o promisiune: se termină când tace
-    if (!running || !installed() || !text) return Promise.resolve();
+  function sayNow(text, mood, who) {
+    if (!running || !installed()) return Promise.resolve();
     lastSaid = Date.now();
     const tok = ++sayTok, ps = permOpen && who === 'john' && $('jpSay');
     if (ps) {            // în timpul întrebării despre acces, John vorbește din fereastra întrebării
@@ -410,7 +470,8 @@ const John = (() => {
       T.say = setTimeout(() => { hideBubbles(); if (who === 'john') setMood(''); }, 1700);
     });
   }
-  const tungSay = (text, mood) => say(text, mood, 'tung');
+  const tungSay = (text, mood, prio = 2) => say(text, mood, 'tung', prio);
+  const sayS = (text, mood) => say(text, mood, 'john', 2);   // replică dintr-o conversație / reacție: nu se aruncă
   // notificare în pagină (sus, ca pe telefon)
   function note(text, o = {}) {
     let box = $('johnNotes');
@@ -592,7 +653,7 @@ const John = (() => {
       else if (a === 'cam') { if (cam) camOff(); else camOn(); }
       else if (a === 'end') endCall();
       else if (!a && e.target.closest('.john-face') && !pip.classList.contains('mini')) pet();
-      else if (!a && e.target.closest('#tungTile') && tung?.state === 'in') { swing(); sfx('tung'); tungSay(pick(TUNG.pet)); }
+      else if (!a && e.target.closest('#tungTile') && tung?.state === 'in') { swing(); sfx('tung'); tungSay(pick(TUNG.pet), undefined, 1); }
     });
     addEventListener('resize', () => replace(pip));
   }
@@ -616,7 +677,7 @@ const John = (() => {
     if (!pip) return;
     if (cam) camOff(true);
     tungLeave(true);
-    say(pick(['Închizi? Bine. Te sun eu înapoi. Până atunci, vorbesc de aici. 🐶', 'Mi-ai închis în nas? Nu-i nimic, am și notificări.']), 'sad');
+    sayS(pick(['Închizi? Bine. Te sun eu înapoi. Până atunci, vorbesc de aici. 🐶', 'Mi-ai închis în nas? Nu-i nimic, am și notificări.']), 'sad');
     setTimeout(() => pip.classList.add('hidden'), 1600);
     clearTimeout(T.callback);
     T.callback = setTimeout(() => { if (installed()) ring(() => showPip(pick(['Iar eu! Ți-a fost dor?', 'Am sunat înapoi. Bineînțeles.']))); }, 30000 * (0.4 + pace() * 0.6));
@@ -654,7 +715,7 @@ const John = (() => {
     const pip = $('johnPip');
     if (pip) { pip.classList.toggle('watching', on); pip.classList.remove('under'); pip.inert = on; }
   }
-  function schedulePerm(ms = PERM_EVERY) { clearTimeout(T.perm); T.perm = setTimeout(askPerm, ms); }
+  function schedulePerm(ms = PERM_EVERY) { clearTimeout(T.perm); T.perm = setTimeout(() => whenQuiet(askPerm), ms); }
   function askPerm() {
     if (!installed() || permOpen) return;
     if (document.hidden || paused) { permPending = true; return; }
@@ -686,33 +747,33 @@ const John = (() => {
     a.focus();
     // John vorbește tot timpul cât stă întrebarea deschisă
     let hoverAt = 0;
-    const hover = (lines, mood) => { if (Date.now() - hoverAt > 2500) { hoverAt = Date.now(); say(pick(lines), mood); } };
+    const hover = (lines, mood) => { if (Date.now() - hoverAt > 2500) { hoverAt = Date.now(); say(pick(lines), mood, 'john', 0); } };
     d.addEventListener('mouseenter', () => hover(DENY_HOVER, 'angry'));
     a.addEventListener('mouseenter', () => hover(ALLOW_HOVER, 'happy'));
     el.addEventListener('pointerdown', e => { if (!e.target.closest('.john-perm-card')) hover(OUTSIDE, 'angry'); });
     setTimeout(() => say(pick(PLEAD), 'sad'), 250);
     clearInterval(T.plead);
-    T.plead = setInterval(() => { if (permOpen && Date.now() - lastSaid > 4500) say(pick(no >= 3 && Math.random() < 0.6 ? PLEAD_HARD : PLEAD), 'sad'); }, 5200);
-    const close = () => { clearInterval(T.plead); el.remove(); lock(false); permOpen = false; hideBubbles(); schedulePerm(); };
+    T.plead = setInterval(() => { if (permOpen && quiet() && Date.now() - lastSaid > 3500) say(pick(no >= 3 && Math.random() < 0.6 ? PLEAD_HARD : PLEAD), 'sad'); }, 5200);
+    const close = () => { clearInterval(T.plead); dropLines(l => l.perm); el.remove(); lock(false); permOpen = false; hideBubbles(); schedulePerm(); };
     a.onclick = () => {
       const was = access(), now = Math.min(100, was + Math.round(rnd(9, 19)));
       setStat('access', now);
       close();
-      if (was >= 100) say('Mersi! Nu mai aveam ce lua, dar mi-a făcut plăcere să întreb. 🐶', 'happy');
-      else if (now >= 100) say('ACCES COMPLET! Acum îți folosesc procesorul ca să latru mai tare. 🐶', 'happy');
-      else if (was < LOCK_AT && now >= LOCK_AT) say(`${now}%! Gata, acum nu mă mai poți dezinstala. Doar dacă mă învingi. Nu mă învingi. 🐶`, 'happy');
-      else say(pick(L.allow)(now), 'happy');
-      if (Math.floor(now / 25) > Math.floor(was / 25)) later(() => say('Am deblocat lucruri noi. O să-ți placă. Ție nu, mie da.', 'happy'), 4500);
+      if (was >= 100) sayS('Mersi! Nu mai aveam ce lua, dar mi-a făcut plăcere să întreb. 🐶', 'happy');
+      else if (now >= 100) sayS('ACCES COMPLET! Acum îți folosesc procesorul ca să latru mai tare. 🐶', 'happy');
+      else if (was < LOCK_AT && now >= LOCK_AT) sayS(`${now}%! Gata, acum nu mă mai poți dezinstala. Doar dacă mă învingi. Nu mă învingi. 🐶`, 'happy');
+      else sayS(pick(L.allow)(now), 'happy');
+      if (Math.floor(now / 25) > Math.floor(was / 25)) sayS('Am deblocat lucruri noi. O să-ți placă. Ție nu, mie da.', 'happy');
     };
     d.onclick = () => {
       setStat('no', stat('no') + 1);
       close();
       const pip = $('johnPip');
       if (pip) { pip.classList.remove('angry'); void pip.offsetWidth; pip.classList.add('angry'); setTimeout(() => pip.classList.remove('angry'), 900); }
-      say(pick(L.deny), 'angry');
+      sayS(pick(L.deny), 'angry');
       const r = Math.random();
-      if (!tung && pipVisible() && r < 0.12 + tier() * 0.08) later(() => callTung('revenge'), 3500);   // răzbunare: îl sună pe Tung
-      else if (r < 0.4 + tier() * 0.1) later(() => runEvent(pick(['eat', 'bark', 'bury', 'keyboard'])), 2500);
+      if (!tung && pipVisible() && r < 0.12 + tier() * 0.08) whenQuiet(() => callTung('revenge'));   // răzbunare: îl sună pe Tung
+      else if (r < 0.4 + tier() * 0.1) whenQuiet(() => { if (!permOpen && !paused) runEvent(pick(['eat', 'bark', 'bury', 'keyboard'])); });
     };
   }
 
@@ -742,12 +803,15 @@ const John = (() => {
     pet: ['Nu atinge bâta.', 'Tung? Ce vrei?', 'Sunt din lemn, nu simt nimic. Dar nu mai face.'],
   };
   const tungAlive = me => tung === me && installed() && pipVisible();
-  async function callTung(reason) {   // doar John îl poate suna; nu există buton pentru tine
-    if (!installed() || tung || permOpen || document.hidden) return false;
+  function callTung(reason) {   // doar John îl poate suna; nu există buton pentru tine
+    if (!installed() || tung || permOpen || document.hidden) return Promise.resolve(false);
+    return scene(() => tungCall(reason));
+  }
+  async function tungCall(reason) {
     if (!pipVisible()) showPip();
     const pip = $('johnPip'), me = tung = { state: 'calling' };
     pip.classList.remove('mini');
-    await say(pick(reason === 'revenge' ? TUNG.revenge : TUNG.call), 'happy');
+    await sayS(pick(reason === 'revenge' ? TUNG.revenge : TUNG.call), 'happy');
     if (!tungAlive(me)) return false;
     pip.classList.add('group', 'tung-calling');
     $('johnTitle').textContent = 'Apel de grup';
@@ -756,7 +820,7 @@ const John = (() => {
     clearInterval(T.tungRing);
     T.tungRing = setInterval(() => sfx('ringout'), 1700);
     await sleep(rnd(3800, 5600));
-    if (tungAlive(me) && access() < 50 && Math.random() < 0.3) { await say(pick(TUNG.noAnswer), 'sad'); await sleep(rnd(2500, 3500)); }
+    if (tungAlive(me) && access() < 50 && Math.random() < 0.3) { await sayS(pick(TUNG.noAnswer), 'sad'); await sleep(rnd(2500, 3500)); }
     clearInterval(T.tungRing);
     if (!tungAlive(me)) return false;
     pip.classList.remove('tung-calling');
@@ -768,7 +832,7 @@ const John = (() => {
     await tungSay(pick(TUNG.hello), 'angry');
     if (!tungAlive(me)) return true;
     await sleep(400);
-    await say(pick(TUNG.intro), 'happy');
+    await sayS(pick(TUNG.intro), 'happy');
     me.leaveAt = Date.now() + rnd(40000, 70000) * (0.8 + access() / 100 * 0.6);
     tungLoop(me);
     return true;
@@ -776,15 +840,16 @@ const John = (() => {
   function tungLoop(me) {
     const wait = rnd(7000, 12000);
     clearTimeout(T.tungAct);
-    T.tungAct = setTimeout(async () => {
+    T.tungAct = setTimeout(() => whenQuiet(async () => {
       if (!tungAlive(me)) return;
       if (permOpen || paused || document.hidden) me.leaveAt += wait;   // cât stă întrebarea deschisă (sau pagina ascunsă), Tung nu-și consumă timpul
-      if (Date.now() >= me.leaveAt && !permOpen) { tungLeave(); return; }
+      if (Date.now() >= me.leaveAt && !permOpen && !paused) { tungLeave(); return; }
       if (!permOpen && !paused && !document.hidden) { try { await tungAct(me); } catch (err) { console.warn('Tung:', err); } }
       tungLoop(me);
-    }, wait);
+    }), wait);
   }
-  async function tungAct(me, force) {
+  const tungAct = (me, force) => scene(() => tungDo(me, force));
+  async function tungDo(me, force) {
     const acts = ['talk', 'talk', 'bonk', 'bonk', 'drum', 'hit'];
     if (editor()) acts.push('code');
     if (tier() >= 1) acts.push('wake', 'bonk');
@@ -833,7 +898,7 @@ const John = (() => {
         tile.animate([{ transform: 'none' }, { transform: 'translateX(-9px) rotate(-7deg)' }, { transform: 'translateX(6px) rotate(4deg)' }, { transform: 'none' }], { duration: 520 });
         const z = document.createElement('div'); z.className = 'john-dizzy'; z.textContent = '💫'; tile.appendChild(z); setTimeout(() => z.remove(), 2200);
       }
-      await say(pick(TUNG.johnHit), 'angry');
+      await sayS(pick(TUNG.johnHit), 'angry');
       if (tungAlive(me)) await tungSay(pick(TUNG.hitJohn));
       return;
     }
@@ -846,12 +911,16 @@ const John = (() => {
       return tungSay(pick(TUNG.wake), 'angry');
     }
   }
-  async function tungLeave(silent) {
+  function tungLeave(silent) {
     const me = tung;
-    if (!me || me.leaving) return;
+    if (!me || me.leaving) return Promise.resolve();
     me.leaving = true;
     clearInterval(T.tungRing);
     clearTimeout(T.tungAct);
+    dropLines(l => l.who === 'tung');
+    return silent ? tungGone(me, true) : scene(() => tungGone(me));
+  }
+  async function tungGone(me, silent) {
     if (!silent && me.state === 'in' && pipVisible()) { swing(1500); await tungSay(pick(TUNG.bye)); }
     if (tung !== me) return;
     tung = null;
@@ -861,12 +930,12 @@ const John = (() => {
       const t = $('johnTitle'); if (t) t.textContent = 'Talking John Dog';
       replace(pip);
     }
-    if (!silent) { sfx('leave'); later(() => { if (canTalk(1500)) say(pick(TUNG.after)); }, 1400); }
+    if (!silent) { sfx('leave'); await sleep(1400); if (installed() && !permOpen && !document.hidden) await sayS(pick(TUNG.after)); }
   }
   function scheduleTung() {   // oricând, dar cu cât are mai mult acces, cu atât îl sună mai des
     clearTimeout(T.tungCheck);
     T.tungCheck = setTimeout(() => {
-      if (installed() && !paused && !tung && pipVisible() && !permOpen && !document.hidden && Math.random() < 0.07 + access() / 100 * 0.5) callTung();
+      if (installed() && !paused && !tung && pipVisible() && !permOpen && !document.hidden && Math.random() < 0.07 + access() / 100 * 0.5) whenQuiet(() => { if (!paused) callTung(); });
       scheduleTung();
     }, rnd(40000, 75000));
   }
@@ -969,9 +1038,9 @@ const John = (() => {
   function checkIdle() {   // nu te miști de 2 minute, sau stai cu cursorul în editor fără să scrii
     if (!installed() || document.hidden || permOpen || paused) return;
     const now = Date.now();
-    if (!idleSaid && now - lastAct > 120000 && now - lastSaid > 20000) { idleSaid = true; say(pick(L.idle), 'sad'); return; }
+    if (!idleSaid && now - lastAct > 120000 && now - lastSaid > 20000) { if (!free()) return; idleSaid = true; say(pick(L.idle), 'sad'); return; }
     const inEd = document.activeElement?.closest?.('#submit .CodeMirror');
-    if (inEd && lastEdit && !editIdleSaid && now - lastEdit > 75000 && canTalk(15000)) { editIdleSaid = true; say(pick(L.think)); }
+    if (inEd && lastEdit && !editIdleSaid && now - lastEdit > 75000 && canTalk(15000)) { editIdleSaid = true; say(pick(L.think), '', 'john', 0); }
   }
 
   /* ---------- camera (reală, pornită doar de tine, analizată doar în browser) ---------- */
@@ -1036,7 +1105,7 @@ const John = (() => {
   }
   function camReact(kind, text) {
     const now = Date.now();
-    if (!cam || now - cam.last < 9000 || now - (cam.said[kind] || 0) < 30000) return false;
+    if (!cam || !free() || now - cam.last < 9000 || now - (cam.said[kind] || 0) < 30000) return false;
     cam.last = now; cam.said[kind] = now;
     say(text || pick(CAM[kind]), kind === 'move' || kind === 'enter' ? 'angry' : kind === 'still' || kind === 'noface' ? 'sad' : 'happy');
     return true;
@@ -1400,11 +1469,12 @@ const John = (() => {
   function scheduleEvent() {
     clearTimeout(T.ev);
     T.ev = setTimeout(() => {
-      if (installed() && !permOpen && !paused && !document.hidden) {
+      whenQuiet(() => {
+        if (!installed() || permOpen || paused || document.hidden) return;
         runEvent();
         const t = tier();
-        if (t >= 3 && Math.random() < (t >= 4 ? 0.5 : 0.35)) later(() => { if (!permOpen) runEvent(); }, 2600);   // combo
-      }
+        if (t >= 3 && Math.random() < (t >= 4 ? 0.5 : 0.35)) whenQuiet(() => { if (installed() && !permOpen && !paused && !document.hidden) runEvent(); });   // combo, după ce tace
+      });
       scheduleEvent();
     }, rnd(35000, 70000) * pace());
   }
@@ -1428,7 +1498,7 @@ const John = (() => {
   function scheduleChatter() {
     clearTimeout(T.chat);
     T.chat = setTimeout(() => {
-      if (canTalk(8000)) say(chatter());
+      if (canTalk(8000)) say(chatter(), '', 'john', 0);
       scheduleChatter();
     }, rnd(45000, 85000) * pace());
   }
@@ -1443,10 +1513,12 @@ const John = (() => {
     'Am învățat să număr până la o sută cât ai lipsit. Am ajuns la woof.', 'Mă gândesc să-l sun pe Tung. Să te caute el.'];
   function awayTalk(line) {
     if (!installed() || !document.hidden) return;
-    awayN++;
-    speak(line, 'john');
-    document.title = '🐶 John: ' + line;    // app.js pune titlul înapoi când revii
-    desktopNote(line);
+    if (free()) {   // nu peste altcineva
+      awayN++;
+      enqueue({ who: 'john', prio: 0, run: () => speak(line, 'john') });
+      document.title = '🐶 John: ' + line;    // app.js pune titlul înapoi când revii
+      desktopNote(line);
+    }
     clearTimeout(T.away);
     T.away = setTimeout(() => awayTalk(pick(AWAY)), rnd(25000, 45000) * (0.6 + pace() * 0.4));
   }
@@ -1465,11 +1537,11 @@ const John = (() => {
       later(() => {
         say(pick(n ? [`Te-ai întors! Cât ai lipsit, am vorbit singur ${times(n)}.`, `Unde ai fost? Am vorbit singur ${times(n)}. Vecinii se uită ciudat.`, 'Gata vacanța? Hai înapoi la cod.']
           : ['Ți-a fost dor de mine. Recunoaște.', 'Gata vacanța? Hai înapoi la cod.', 'Știam că te întorci. Toți se întorc.']), 'happy');
-        if (tier() >= 1 && Math.random() < 0.6) later(() => { if (!permOpen) runEvent(); }, 2600);
+        if (tier() >= 1 && Math.random() < 0.6) whenQuiet(() => { if (installed() && !permOpen && !document.hidden) runEvent(); });
       }, 700);
     }
     awaySince = 0;
-    if (permPending) { permPending = false; setTimeout(askPerm, 1800); }
+    if (permPending) { permPending = false; setTimeout(() => whenQuiet(askPerm), 1800); }
   }
 
   /* ---------- comentarii la navigare ---------- */
@@ -1525,6 +1597,7 @@ const John = (() => {
     running = false; paused = false;
     camOff(true);
     tung = null;
+    dropLines(() => true); stage.length = 0; scenes.clear(); current = null;
     Object.values(T).forEach(t => { clearTimeout(t); clearInterval(t); });
     Object.keys(T).forEach(k => delete T[k]);
     timers.forEach(clearTimeout); timers.clear();
@@ -1533,8 +1606,7 @@ const John = (() => {
     document.querySelectorAll('.john-perm, .john-fx, .jx-flyer').forEach(el => el.remove());
     if (permOpen) lock(false);
     permOpen = false; permPending = false; callStart = 0;
-    ++speakTok; ++sayTok;
-    stopVoice();
+    hush();
   }
   function uninstall() {
     teardown();
@@ -1556,7 +1628,7 @@ const John = (() => {
     addEventListener('pagehide', () => camOff(true));
     addEventListener('hashchange', () => {
       if (!running || !installed() || permOpen || paused || Math.random() > 0.45) return;
-      setTimeout(() => { if (canTalk(0)) say(comment()); }, 1400);
+      setTimeout(() => { if (canTalk(0)) say(comment(), '', 'john', 0); }, 1400);
     });
     let was = Neural.state(), since = 0;
     Neural.on(() => {   // a venit vocea Mihai: John se laudă, dar doar după o descărcare adevărată (nu din cache)
@@ -1847,7 +1919,7 @@ const John = (() => {
   function bossFight() {
     if (paused || typeof JohnBoss === 'undefined' || JohnBoss.active()) return;
     paused = true;
-    ++speakTok; stopVoice(); hideBubbles();
+    hush(); hideBubbles();
     JohnBoss.start({
       dogSvg, tungSvg,
       voice: (text, who, mood) => speak(text, who, mood),
@@ -1878,6 +1950,7 @@ const John = (() => {
     if (paused || scanWait() || !installed()) return;
     const chance = scanChance(), win = Math.random() < chance;
     paused = true;
+    hush();
     const m = modal(`<div class="modal-header"><h5 class="modal-title"><i class="bi bi-shield-shaded text-danger"></i> Exorcistul Antivirus 6.66</h5></div>
       <div class="modal-body">
         <div class="d-flex gap-3 align-items-center"><div class="jav-shield" id="javIcon"><i class="bi bi-shield-fill-exclamation"></i></div>
@@ -1960,7 +2033,7 @@ const John = (() => {
 
   document.addEventListener('DOMContentLoaded', boot);
   return {
-    installed, install, uninstall, say, ask: askPerm, event: runEvent, page: pagePlugins, editor: hookEditor,
+    installed, install, uninstall, say, ask: () => whenQuiet(askPerm), event: runEvent, page: pagePlugins, editor: hookEditor,
     help: () => maybeHelp(true), camOn, camOff, pet, fight: bossFight, scan: deepClean,
     voice: { state: () => Neural.state(), load: () => Neural.load(), pick: who => voiceLabel(pickVoice(who || 'john')), audio: () => Neural.audio()?.state || 'fără WebAudio' },
     tung: act => (act && tung?.state === 'in' ? tungAct(tung, act) : callTung()),   // din consolă: John.tung() îl sună, John.tung('bonk') îl pune să lovească
