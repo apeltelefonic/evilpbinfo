@@ -21,6 +21,7 @@ const John = (() => {
   let callStart = 0, lastEvent = '', lastHelp = 0, helpN = 0, svgN = 0, lastSaid = 0, shotN = 0;
   let permOpen = false, permPending = false, enterHit = false, busy = false, awaySince = 0, awayN = 0;
   let tung = null;                   // Tung Tung Sahur în apel: { state: 'calling' | 'in', leaveAt }
+  let tungWish = false, tungWaiting = false;   // John a hotărât să-l sune pe Tung / așteaptă liniște ca să-l sune
   let lastAct = Date.now(), idleSaid = false, lastEdit = 0, editIdleSaid = false, typedLog = [], delBurst = 0, delAt = 0;
   let lastTypeTalk = 0, lastKeyTalk = 0, lastPetTalk = 0, pets = [];
   let running = false;               // John e pornit pe pagină (pentru contul curent)
@@ -425,13 +426,13 @@ const John = (() => {
     for (let i = lines.length - 1; i >= 0; i--) if (test(lines[i])) lines.splice(i, 1)[0].resolve(false);
   }
   function hush() {   // tace tot, pe loc: coada, ce aștepta liniște, scenele
-    dropLines(() => true); stage.length = 0; scenes.clear(); current = null;
+    dropLines(() => true); stage.length = 0; tungWaiting = false; scenes.clear(); current = null;
     clearTimeout(T.next); clearTimeout(T.pump);
     ++speakTok; ++sayTok; stopVoice();
   }
   function pump() {   // pornește, pe rând, ce aștepta liniște
     clearTimeout(T.pump);
-    while (stage.length && quiet()) {
+    while (stage.length && quiet() && !permOpen) {   // cât e deschisă întrebarea, nu pornește nimic altceva
       const fn = stage.shift();
       try { Promise.resolve(fn()).catch(err => console.warn('John:', err)); } catch (err) { console.warn('John:', err); }
     }
@@ -754,7 +755,7 @@ const John = (() => {
     setTimeout(() => say(pick(PLEAD), 'sad'), 250);
     clearInterval(T.plead);
     T.plead = setInterval(() => { if (permOpen && quiet() && Date.now() - lastSaid > 3500) say(pick(no >= 3 && Math.random() < 0.6 ? PLEAD_HARD : PLEAD), 'sad'); }, 5200);
-    const close = () => { clearInterval(T.plead); dropLines(l => l.perm); el.remove(); lock(false); permOpen = false; hideBubbles(); schedulePerm(); };
+    const close = () => { clearInterval(T.plead); dropLines(l => l.perm); el.remove(); lock(false); permOpen = false; hideBubbles(); schedulePerm(); pumpSoon(); };
     a.onclick = () => {
       const was = access(), now = Math.min(100, was + Math.round(rnd(9, 19)));
       setStat('access', now);
@@ -935,9 +936,25 @@ const John = (() => {
   function scheduleTung() {   // oricând, dar cu cât are mai mult acces, cu atât îl sună mai des
     clearTimeout(T.tungCheck);
     T.tungCheck = setTimeout(() => {
-      if (installed() && !paused && !tung && pipVisible() && !permOpen && !document.hidden && Math.random() < 0.07 + access() / 100 * 0.5) whenQuiet(() => { if (!paused) callTung(); });
+      if (installed() && !tung && Math.random() < 0.07 + access() / 100 * 0.5) tungWish = true;   // zarul nu ține cont dacă se poate chiar acum
+      tryTung();
       scheduleTung();
     }, rnd(40000, 75000));
+  }
+  function tryTung() {   // a hotărât să-l sune: o face la prima liniște în care se poate (fără întrebare deschisă, fără luptă, cu apelul deschis)
+    clearTimeout(T.tungTry);
+    if (!tungWish || tungWaiting) return;
+    if (!installed() || tung) { tungWish = false; return; }
+    const blocked = () => paused || permOpen || document.hidden || !pipVisible();
+    if (blocked()) { T.tungTry = setTimeout(tryTung, 5000); return; }
+    tungWaiting = true;
+    whenQuiet(() => {
+      tungWaiting = false;
+      if (!tungWish || !installed() || tung) { tungWish = false; return; }
+      if (blocked()) { T.tungTry = setTimeout(tryTung, 5000); return; }
+      tungWish = false;
+      return callTung();
+    });
   }
 
   /* ---------- editorul: liniile „ajutătoare” și reacțiile la ce scrii ---------- */
@@ -1583,6 +1600,7 @@ const John = (() => {
   function resume() {   // după luptă sau după scanare, John își reia obiceiurile
     paused = false;
     if (permPending && running && !document.hidden) { permPending = false; schedulePerm(5000); }
+    T.tungTry = setTimeout(tryTung, 8000);   // dacă voia să-l sune pe Tung înainte de luptă, încă vrea
   }
   function install() {
     Pluginuri.set('john', 'on', true);
@@ -1597,7 +1615,7 @@ const John = (() => {
     running = false; paused = false;
     camOff(true);
     tung = null;
-    dropLines(() => true); stage.length = 0; scenes.clear(); current = null;
+    dropLines(() => true); stage.length = 0; scenes.clear(); current = null; tungWish = tungWaiting = false;
     Object.values(T).forEach(t => { clearTimeout(t); clearInterval(t); });
     Object.keys(T).forEach(k => delete T[k]);
     timers.forEach(clearTimeout); timers.clear();
